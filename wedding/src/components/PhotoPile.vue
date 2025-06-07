@@ -7,7 +7,7 @@
         v-for="(photo, index) in displayedPhotos"
         :key="photo.id"
         class="photo"
-        :style="getPhotoStyle(photo)"
+        :style="getPhotoStyle(photo, index)"
         @mousedown.prevent="startDrag($event, photo.id)"
       >
         <img :src="photo.src" />
@@ -23,18 +23,22 @@ export default {
     return {
       // All available photos
       allPhotos: [
-        { id: 1, src: require('@/assets/images/claude.jpg') },
-        { id: 2, src: require('@/assets/images/sunny.jpg') },
-        { id: 3, src: require('@/assets/images/abstract.jpg') },
-        { id: 4, src: require('@/assets/images/claude.jpg') },
-        { id: 5, src: require('@/assets/images/sunny.jpg') },
-        { id: 6, src: require('@/assets/images/abstract.jpg') },
-        { id: 7, src: require('@/assets/images/claude.jpg') },
-        { id: 8, src: require('@/assets/images/sunny.jpg') },
-        { id: 9, src: require('@/assets/images/abstract.jpg') },
-        { id: 10, src: require('@/assets/images/claude.jpg') },
-        { id: 11, src: require('@/assets/images/sunny.jpg') },
-        { id: 12, src: require('@/assets/images/abstract.jpg') },
+        { id: 1, src: require('@/assets/images/PhotoPile_CarSelfie.jpg') },
+        { id: 2, src: require('@/assets/images/PhotoPile_CarSelfie2.jpg') },
+        { id: 3, src: require('@/assets/images/PhotoPile_FilmSolarEclipse.jpg') },
+        // { id: 4, src: require('@/assets/images/PhotoPile_FirstAnniversary.jpg') },
+        // { id: 5, src: require('@/assets/images/PhotoPile_LightboxPhotoshoot.jpg') },
+        // { id: 6, src: require('@/assets/images/PhotoPile_Oklahoma.jpg') },
+        // { id: 7, src: require('@/assets/images/PhotoPile_OklahomaLedge.jpg') },
+        // { id: 8, src: require('@/assets/images/PhotoPile_PadreIsland.jpg') },
+        // { id: 9, src: require('@/assets/images/PhotoPile_PiadasSecondDate.jpg') },
+        // { id: 10, src: require('@/assets/images/PhotoPile_PumpkinCarving.jpg') },
+        // { id: 11, src: require('@/assets/images/PhotoPile_RubenGraduation.jpg') },
+        // { id: 12, src: require('@/assets/images/PhotoPile_SWM.jpg') },
+        // { id: 13, src: require('@/assets/images/PhotoPile_Tannenbomb.jpg') },
+        // { id: 14, src: require('@/assets/images/PhotoPile_TaylorsEngagementParty.jpg') },
+        // { id: 15, src: require('@/assets/images/PhotoPile_WindowSelfie.jpg') },
+        // { id: 16, src: require('@/assets/images/PhotoPile_ZachAndAbbyWedding.jpg') },
       ],
       // Photos shown on screen with position and rotation
       displayedPhotos: [],
@@ -47,6 +51,12 @@ export default {
     this.animatePhotos(); // Begin photo appearance
     window.addEventListener("mousemove", this.onDrag);
     window.addEventListener("mouseup", this.endDrag);
+  },
+  created(){
+    this.allPhotos.forEach(photo => {
+      photo.zIndex = photo.id;
+    })
+
   },
   beforeDestroy() {
     window.removeEventListener("mousemove", this.onDrag);
@@ -101,14 +111,47 @@ export default {
     getRandomRotation() {
       return Math.floor(Math.random() * 50 - 25);
     },
+    bringToFront (clickedId) {
+      const N = this.displayedPhotos.length;
+      const clicked = this.displayedPhotos.find(p => p.id === clickedId);
+      const oldZ = clicked.zIndex; // remember where it was
 
+      // put the clicked photo on top
+      clicked.zIndex = N;
+
+      // pull everything that was above it down by one step
+      this.displayedPhotos.forEach(p => {
+        if (p.id !== clickedId && p.zIndex > oldZ) {
+          p.zIndex -= 1;
+        }
+      });
+    },
     // Compute the style used to position each photo
-    getPhotoStyle(photo) {
-      const isDragging = this.draggingId === photo.id;
+    getPhotoStyle(currentPhoto, index) {
+      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
+
+      // let maxZIndex = this.allPhotos.length;
+      // if(isDraggingCurrentPhoto)
+      //   currentPhoto.zIndex = maxZIndex;
+      // else if(this.draggingId != null){
+      //    if(currentPhoto.zIndex >= maxZIndex)
+      //       currentPhoto.zIndex = (maxZIndex - index)
+      // }
+    
+      // if(isDragging && currentPhoto.zIndex != maxZIndex){
+
+      //   currentPhoto.zIndex = maxZIndex;
+      //   let photosToSendBackwards = this.allPhotos.filter(photo => photo.id != currentPhoto.id);
+      //   photosToSendBackwards.forEach(((p,index=1) => {
+      //     if(p.zIndex >= maxZIndex)
+      //       p.zIndex -= (maxZIndex - index)
+      //   }))
+      // }
+
       return {
-        transform: `translate(-50%, -50%) translate(${photo.x}px, ${photo.y}px) rotate(${photo.rotate}deg)`,
-        zIndex: isDragging ? 999 : photo.id, // bring to top if dragging
-        cursor: isDragging ? 'grabbing' : 'grab',
+        transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
+        zIndex: currentPhoto.zIndex, // bring to top if dragging
+        cursor: isDraggingCurrentPhoto ? 'grabbing' : 'grab',
       };
     },
 
@@ -125,6 +168,8 @@ export default {
       this.draggingId = id;
       this.dragStart = { x: event.clientX, y: event.clientY };
       this.offsetsStart = { x: photo.x, y: photo.y };
+
+      this.bringToFront(this.draggingId);
 
       // Bring dragged photo to front
       this.$set(this.displayedPhotos, photoIndex, {
@@ -194,9 +239,9 @@ export default {
 .photo img {
   width: 320px;
   height: auto;
-  border: 2px solid #ddd;
+  /*border: 2px solid #ddd;*/
   box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.15);
-  border-radius: 8px;
+  /*border-radius: 8px;*/
   background: white;
   pointer-events: none; /* Ensure drag happens only on outer div */
   user-select: none;
