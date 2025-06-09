@@ -23,23 +23,30 @@ export default {
     return {
       // All available photos
       allPhotos: [
-        { id: 1, src: require('@/assets/images/PhotoPile_CarSelfie.jpg') },
-        { id: 2, src: require('@/assets/images/PhotoPile_CarSelfie2.jpg') },
-        { id: 3, src: require('@/assets/images/PhotoPile_FilmSolarEclipse.jpg') },
-        // { id: 4, src: require('@/assets/images/PhotoPile_FirstAnniversary.jpg') },
-        // { id: 5, src: require('@/assets/images/PhotoPile_LightboxPhotoshoot.jpg') },
-        // { id: 6, src: require('@/assets/images/PhotoPile_Oklahoma.jpg') },
-        // { id: 7, src: require('@/assets/images/PhotoPile_OklahomaLedge.jpg') },
-        // { id: 8, src: require('@/assets/images/PhotoPile_PadreIsland.jpg') },
-        // { id: 9, src: require('@/assets/images/PhotoPile_PiadasSecondDate.jpg') },
-        // { id: 10, src: require('@/assets/images/PhotoPile_PumpkinCarving.jpg') },
-        // { id: 11, src: require('@/assets/images/PhotoPile_RubenGraduation.jpg') },
-        // { id: 12, src: require('@/assets/images/PhotoPile_SWM.jpg') },
-        // { id: 13, src: require('@/assets/images/PhotoPile_Tannenbomb.jpg') },
-        // { id: 14, src: require('@/assets/images/PhotoPile_TaylorsEngagementParty.jpg') },
-        // { id: 15, src: require('@/assets/images/PhotoPile_WindowSelfie.jpg') },
-        // { id: 16, src: require('@/assets/images/PhotoPile_ZachAndAbbyWedding.jpg') },
+          { id: 1, src: require('@/assets/images/PhotoPile_CarSelfie.jpg') },
+          { id: 2, src: require('@/assets/images/PhotoPile_CarSelfie2.jpg') },
+          { id: 3, src: require('@/assets/images/PhotoPile_FilmSolarEclipse.jpg') },
+          { id: 4, src: require('@/assets/images/PhotoPile_FirstAnniversary.jpg') },
+          { id: 5, src: require('@/assets/images/PhotoPile_LightboxPhotoshoot.jpg') },
+          { id: 6, src: require('@/assets/images/PhotoPile_Oklahoma.jpg') },
+          { id: 7, src: require('@/assets/images/PhotoPile_OklahomaLedge.jpg') },
+          { id: 8, src: require('@/assets/images/PhotoPile_PadreIsland.jpg') },
+          { id: 9, src: require('@/assets/images/PhotoPile_PiadasSecondDate.jpg') },
+          { id: 10, src: require('@/assets/images/PhotoPile_PumpkinCarving.jpg') },
+          { id: 11, src: require('@/assets/images/PhotoPile_RubenGraduation.jpg') },
+          { id: 12, src: require('@/assets/images/transparent_letter1.png') },
+          { id: 13, src: require('@/assets/images/PhotoPile_SWM.jpg') },
+          { id: 14, src: require('@/assets/images/transparent_bobaReceipt.png') },
+          { id: 15, src: require('@/assets/images/PhotoPile_Tannenbomb.jpg') },
+          { id: 16, src: require('@/assets/images/PhotoPile_TaylorsEngagementParty.jpg') },
+          { id: 17, src: require('@/assets/images/PhotoPile_WindowSelfie.jpg') },
+          { id: 18, src: require('@/assets/images/transparent_piadaReceipt.png') },
+          { id: 19, src: require('@/assets/images/transparent_azalea.png') },
+          { id: 20, src: require('@/assets/images/PhotoPile_ZachAndAbbyWedding.jpg') },
+          { id: 21, src: require('@/assets/images/transparent_letter2.png') },
+          { id: 22, src: require('@/assets/images/transparent_bracelet.png') }
       ],
+
       // Photos shown on screen with position and rotation
       displayedPhotos: [],
       draggingId: null,
@@ -93,8 +100,8 @@ export default {
 
     // Return a more spread-out horizontal offset
     getCenteredOffsetX() {
-      let offsetCenter = window.innerWidth / 2 - 300;
-      let xCap = 350; 
+      let offsetCenter = window.innerWidth / 2 - 50;
+      let xCap = 400; 
       const maxX = Math.min(offsetCenter, xCap); // prevent maxX from exceeding 300
       return Math.floor(Math.random() * (2 * maxX) - maxX); // [-maxX, maxX)
     },
@@ -240,10 +247,10 @@ export default {
   width: 320px;
   height: auto;
   /*border: 2px solid #ddd;*/
-  box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.15);
+  /*box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.15);
   /*border-radius: 8px;*/
-  background: white;
+ /* background: white;
   pointer-events: none; /* Ensure drag happens only on outer div */
-  user-select: none;
+  
 }
 </style>
