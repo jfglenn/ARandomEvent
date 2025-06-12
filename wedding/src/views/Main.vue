@@ -9,8 +9,8 @@
       <!-- <div class="spacer-top"></div> -->
 
       <div class="frame-container">
-        <!-- <img :src="currentFrameSrc" class="frame-image" ref="image" /> -->
-         <h1>hi</h1>
+        <img :src="currentFrameSrc" class="frame-image" ref="image" />
+        <h1>hi</h1>
       </div>
 
       <!-- <div class="spacer-bottom"></div> -->
@@ -43,35 +43,37 @@ export default {
 
         let timeline = gsap.timeline({
           scrollTrigger:{
-            trigger: this.$el,
+            trigger: '.frame-scroll-wrapper',
             start: "top top",
-            end: "bottom bottom",
+            end: "bottom top",
             scrub: true,
+            markers: true
           }
         })
 
-
-        timeline.to()
-
-        gsap.to(obj, {
-          frame: this.totalFrames - 1,
-          snap: "frame",
+         // Animate the frame object
+        timeline.to(obj, {
+          frame: frameCount - 1, // Animate from 0 to your max frame
+          duration: 1,
           ease: "none",
-          scrollTrigger: {
-            trigger: this.$el,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-          },
           onUpdate: () => {
+            // Update the frame source on each animation tick
             this.frameIndex = obj.frame;
-          },
+          }
         });
+
+
+        timeline.to('.frame-scroll-wrapper', {
+          x: 200,
+        }, 0)
+
+
       });
     }
   },
   computed: {
     currentFrameSrc() {
+      // debugger
       const paddedNumber = this.frameIndex.toString().padStart(2, "0");
       return require(`@/assets/images/animation_${paddedNumber}.jpg`);
     },
@@ -101,9 +103,11 @@ this.initScrollAnimation();
 }
 
 .frame-image {
-  max-width: 100%;
+  width: 500px;
   height: auto;
   display: block;
+  position: sticky;
+  top: 10%;
 }
 
 h1{
