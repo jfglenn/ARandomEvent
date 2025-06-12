@@ -6,13 +6,14 @@
 
 
     <div class="frame-scroll-wrapper">
-      <div class="spacer-top"></div>
+      <!-- <div class="spacer-top"></div> -->
 
       <div class="frame-container">
-        <img :src="currentFrameSrc" class="frame-image" ref="image" />
+        <!-- <img :src="currentFrameSrc" class="frame-image" ref="image" /> -->
+         <h1>hi</h1>
       </div>
 
-      <div class="spacer-bottom"></div>
+      <!-- <div class="spacer-bottom"></div> -->
     </div>
 
 
@@ -39,6 +40,18 @@ export default {
     initScrollAnimation() {
       this.$nextTick(() => {
         const obj = { frame: 0 };
+
+        let timeline = gsap.timeline({
+          scrollTrigger:{
+            trigger: this.$el,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+          }
+        })
+
+
+        timeline.to()
 
         gsap.to(obj, {
           frame: this.totalFrames - 1,
@@ -74,6 +87,7 @@ this.initScrollAnimation();
 <style scoped>
 .frame-scroll-wrapper {
   width: 100%;
+  height:2000px;
 }
 
 .spacer-top,
@@ -83,15 +97,17 @@ this.initScrollAnimation();
 }
 
 .frame-container {
-  height: 600px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  height: 100%;
 }
 
 .frame-image {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+h1{
+  position: sticky;
+  top: 50%;
 }
 </style>
