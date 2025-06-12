@@ -23,28 +23,38 @@ export default {
     return {
       // All available photos
       allPhotos: [
-          { id: 1, src: require('@/assets/images/PhotoPile_CarSelfie.jpg') },
-          { id: 2, src: require('@/assets/images/PhotoPile_CarSelfie2.jpg') },
-          { id: 3, src: require('@/assets/images/PhotoPile_FilmSolarEclipse.jpg') },
-          { id: 4, src: require('@/assets/images/PhotoPile_FirstAnniversary.jpg') },
-          { id: 5, src: require('@/assets/images/PhotoPile_LightboxPhotoshoot.jpg') },
-          { id: 6, src: require('@/assets/images/PhotoPile_Oklahoma.jpg') },
-          { id: 7, src: require('@/assets/images/PhotoPile_OklahomaLedge.jpg') },
-          { id: 8, src: require('@/assets/images/PhotoPile_PadreIsland.jpg') },
-          { id: 9, src: require('@/assets/images/PhotoPile_PiadasSecondDate.jpg') },
-          { id: 10, src: require('@/assets/images/PhotoPile_PumpkinCarving.jpg') },
-          { id: 11, src: require('@/assets/images/PhotoPile_RubenGraduation.jpg') },
-          { id: 12, src: require('@/assets/images/transparent_letter1.png') },
-          { id: 13, src: require('@/assets/images/PhotoPile_SWM.jpg') },
-          { id: 14, src: require('@/assets/images/transparent_bobaReceipt.png') },
-          { id: 15, src: require('@/assets/images/PhotoPile_Tannenbomb.jpg') },
-          { id: 16, src: require('@/assets/images/PhotoPile_TaylorsEngagementParty.jpg') },
-          { id: 17, src: require('@/assets/images/PhotoPile_WindowSelfie.jpg') },
-          { id: 18, src: require('@/assets/images/transparent_piadaReceipt.png') },
-          { id: 19, src: require('@/assets/images/transparent_azalea.png') },
-          { id: 20, src: require('@/assets/images/PhotoPile_ZachAndAbbyWedding.jpg') },
-          { id: 21, src: require('@/assets/images/transparent_letter2.png') },
-          { id: 22, src: require('@/assets/images/transparent_bracelet.png') }
+        // { id: 1, src: require('@/assets/images/December2023_JessieGraduation.jpg') },
+        { id: 2, src: require('@/assets/images/May2024_BikingDay.jpg') },
+        // { id: 3, src: require('@/assets/images/December2022_Christmas.jpg') },
+        { id: 4, src: require('@/assets/images/April2023_ThirdAnniversaryZooSelfie.jpg') },
+        // { id: 5, src: require('@/assets/images/September2021_BeaversBend.jpg') },
+        // { id: 6, src: require('@/assets/images/October2022_PumpkinCarving.jpg') },
+        // { id: 7, src: require('@/assets/images/June2024_TaylorAndJohnEngagementParty.jpg') },
+        { id: 8, src: require('@/assets/images/December2021_ZachAndAbbyWeddingGettingReady.jpg') },
+        { id: 9, src: require('@/assets/images/March2025_LightboxHorsePhotoshoot.jpg') },
+        { id: 10, src: require('@/assets/images/April2022_SecondAnniversaryKayak.jpg') },
+        { id: 11, src: require('@/assets/images/January2025_SWM.jpg') },
+        { id: 12, src: require('@/assets/images/May2023_RubenGraduation.jpg') },
+        { id: 13, src: require('@/assets/images/August2022_CarSelfie.jpg') },
+        { id: 14, src: require('@/assets/images/August2022_PadreIsland.jpg') },
+        { id: 15, src: require('@/assets/images/March2021_PiadaDate.jpg') },
+        { id: 16, src: require('@/assets/images/December2024_Tannenbomb.jpg') },
+        { id: 17, src: require('@/assets/images/Transparent_December2024_Christmas.png') },
+        { id: 18, src: require('@/assets/images/Transparent_October2021_MirrorSelfie.png') },
+        { id: 19, src: require('@/assets/images/Transparent_letter2.png') },
+        { id: 20, src: require('@/assets/images/Transparent_chaosWalking.png') },
+        { id: 21, src: require('@/assets/images/Transparent_June2021_SwimDay.png') },
+        { id: 22, src: require('@/assets/images/Transparent_November2024_TurkeyHillBlurry.png') },
+        { id: 23, src: require('@/assets/images/Transparent_piadaReceipt.png') },
+        { id: 24, src: require('@/assets/images/Transparent_letter1.png') },
+        { id: 25, src: require('@/assets/images/Transparent_November2024_TulsaFarmersMarket.png') },
+        { id: 26, src: require('@/assets/images/Transparent_November2024_TurkeyHill.png') },
+        { id: 27, src: require('@/assets/images/Transparent_bobaReceipt.png') },
+        { id: 28, src: require('@/assets/images/Transparent_azalea.png') },
+        { id: 29, src: require('@/assets/images/Transparent_bracelet.png') },
+        { id: 30, src: require('@/assets/images/Transparent_LemanceWedding.png') },
+        { id: 31, src: require('@/assets/images/Transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
+        { id: 32, src: require('@/assets/images/Transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') }
       ],
 
       // Photos shown on screen with position and rotation
@@ -84,7 +94,7 @@ export default {
             rotate: this.getRandomRotation(),
           });
         }, delay);
-        delay += 200;
+        delay += 100;
       });
     },
 
@@ -101,7 +111,7 @@ export default {
     // Return a more spread-out horizontal offset
     getCenteredOffsetX() {
       let offsetCenter = window.innerWidth / 2 - 50;
-      let xCap = 400; 
+      let xCap = 500; 
       const maxX = Math.min(offsetCenter, xCap); // prevent maxX from exceeding 300
       return Math.floor(Math.random() * (2 * maxX) - maxX); // [-maxX, maxX)
     },
@@ -154,11 +164,12 @@ export default {
       //       p.zIndex -= (maxZIndex - index)
       //   }))
       // }
-
+// debugger
       return {
         transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
         zIndex: currentPhoto.zIndex, // bring to top if dragging
         cursor: isDraggingCurrentPhoto ? 'grabbing' : 'grab',
+        // maskImage: `url(${currentPhoto.src})`
       };
     },
 
@@ -225,7 +236,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  /*background-image: url("@/assets/images/lined_notebook_paper.jpg");*/
+  background-image: url("@/assets/images/Background_green_paper.jpg");
 }
 
 /* Relative container for transition-group */
@@ -244,7 +255,7 @@ export default {
 
 /* Photo image styles */
 .photo img {
-  width: 320px;
+  width: 250px;
   height: auto;
   /*border: 2px solid #ddd;*/
   /*box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.15);
