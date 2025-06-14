@@ -39,13 +39,13 @@ export default {
   methods:{
     initScrollAnimation() {
       this.$nextTick(() => {
-        const obj = { frame: 0 };
+        const obj = { frame: 1 };
 
         let timeline = gsap.timeline({
           scrollTrigger:{
             trigger: '.frame-scroll-wrapper',
             start: "top top",
-            end: "bottom top",
+            end: "+=2000",
             scrub: true,
             markers: true
           }
@@ -53,18 +53,18 @@ export default {
 
          // Animate the frame object
         timeline.to(obj, {
-          frame: frameCount - 1, // Animate from 0 to your max frame
+          frame: this.totalFrames - 1, // Animate from 0 to your max frame
           duration: 1,
           ease: "none",
           onUpdate: () => {
             // Update the frame source on each animation tick
-            this.frameIndex = obj.frame;
+            this.frameIndex =  Math.floor(obj.frame);;
           }
         });
 
 
         timeline.to('.frame-scroll-wrapper', {
-          x: 200,
+          // x: 200,
         }, 0)
 
 
@@ -86,10 +86,16 @@ this.initScrollAnimation();
   }
 }
 </script>
-<style scoped>
+<style>
+body {
+  margin: 0px;
+  padding: 0px;
+}
+
+
 .frame-scroll-wrapper {
   width: 100%;
-  height:2000px;
+  height:4000px;
 }
 
 .spacer-top,
@@ -99,15 +105,17 @@ this.initScrollAnimation();
 }
 
 .frame-container {
-  height: 100%;
+  width:100%;
+  display:flex;
+  justify-content: center;
+  position: sticky;
+  top: 10%;
 }
 
 .frame-image {
   width: 500px;
   height: auto;
   display: block;
-  position: sticky;
-  top: 10%;
 }
 
 h1{
