@@ -9,7 +9,7 @@
       <!-- <div class="spacer-top"></div> -->
 
       <div class="frame-container">
-        <img :src="currentFrameSrc" class="frame-image" ref="image" />
+        <img :src="currentFrameSrc" class="frame-image" ref="image"/>
         <h1>hi</h1>
       </div>
 

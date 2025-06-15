@@ -10,7 +10,7 @@
         :style="getPhotoStyle(photo, index)"
         @mousedown.prevent="startDrag($event, photo.id)"
       >
-        <img :src="photo.src" />
+        <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
       </div>
     </transition-group>
   </div>
@@ -62,6 +62,10 @@ export default {
       draggingId: null,
       dragStart: { x: 0, y: 0 },
       offsetsStart: { x: 0, y: 0 },
+      mouseDragStart: { x: 0, y: 0},
+      mouseDragEnd: { x: 0, y: 0},
+      focusedId : null,
+      focusedPhotoOriginalStyle: null
     };
   },
   mounted() {
@@ -80,6 +84,34 @@ export default {
     window.removeEventListener("mouseup", this.endDrag);
   },
   methods: {
+    focusOnPhoto(imgId){
+      this.focusedId = imgId;
+      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
+      let currentPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
+
+      const index = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
+      if (index === -1) return;
+
+
+      this.focusedPhotoOriginalStyle = {
+        transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
+        zIndex: currentPhoto.zIndex, // bring to top if dragging
+        cursor: isDraggingCurrentPhoto ? 'grabbing' : 'grab',
+      }
+
+      this.$set(this.displayedPhotos, index, {
+        ...currentPhoto,
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+        rotate: 0, // Optional: flatten rotation while dragging
+        zIndex: currentPhoto.zIndex
+      });
+
+      console.log("focus, focus on me")
+    },
+    preventRightClick(){
+      console.log("f off")
+    },
     // Animate each photo with staggered timing and random position
     animatePhotos() {
       if (this.displayedPhotos.length > 0) return;
@@ -146,30 +178,12 @@ export default {
     // Compute the style used to position each photo
     getPhotoStyle(currentPhoto, index) {
       const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
+      const isFocused = this.focusedId == currentPhoto.id;
 
-      // let maxZIndex = this.allPhotos.length;
-      // if(isDraggingCurrentPhoto)
-      //   currentPhoto.zIndex = maxZIndex;
-      // else if(this.draggingId != null){
-      //    if(currentPhoto.zIndex >= maxZIndex)
-      //       currentPhoto.zIndex = (maxZIndex - index)
-      // }
-    
-      // if(isDragging && currentPhoto.zIndex != maxZIndex){
-
-      //   currentPhoto.zIndex = maxZIndex;
-      //   let photosToSendBackwards = this.allPhotos.filter(photo => photo.id != currentPhoto.id);
-      //   photosToSendBackwards.forEach(((p,index=1) => {
-      //     if(p.zIndex >= maxZIndex)
-      //       p.zIndex -= (maxZIndex - index)
-      //   }))
-      // }
-// debugger
       return {
         transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
         zIndex: currentPhoto.zIndex, // bring to top if dragging
         cursor: isDraggingCurrentPhoto ? 'grabbing' : 'grab',
-        // maskImage: `url(${currentPhoto.src})`
       };
     },
 
@@ -182,6 +196,9 @@ export default {
 
       // If photo hasn't been positioned yet, abort
       if (typeof photo.x !== 'number' || typeof photo.y !== 'number') return;
+
+      this.mouseDragStart.x = event.clientX;
+      this.mouseDragStart.y = event.clientY;
 
       this.draggingId = id;
       this.dragStart = { x: event.clientX, y: event.clientY };
@@ -219,8 +236,18 @@ export default {
 
 
     // End dragging
-    endDrag() {
+    endDrag(event) {
+      this.mouseDragEnd.x = event.clientX;
+      this.mouseDragEnd.y = event.clientY;
+      let photoIdToFocusOn = this.draggingId;
+
       this.draggingId = null;
+      // debugger;
+      
+      let xDelta = this.mouseDragEnd.x - this.mouseDragStart.x;
+      let yDelta = this.mouseDragEnd.y - this.mouseDragStart.y;
+      if(xDelta == 0 || yDelta == 0)
+        this.focusOnPhoto(photoIdToFocusOn)
     },
   },
 };
