@@ -95,6 +95,24 @@ export default {
   },
   methods: {
     focusOnPhoto(imgId){
+      if(this.focusedPhotoOriginalStyle)
+      {
+        let previousFocusedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
+        const indexOfPreviouslyFocusedPhoto = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
+        if (indexOfPreviouslyFocusedPhoto === -1) return;
+// debugger;
+        // Update the style of the focused photo
+        this.$set(this.displayedPhotos, indexOfPreviouslyFocusedPhoto, {
+          ...previousFocusedPhoto,
+          x: this.focusedPhotoOriginalStyle.x,
+          y: this.focusedPhotoOriginalStyle.y,
+          rotate: this.focusedPhotoOriginalStyle.rotate, // Optional: flatten rotation while dragging
+          zIndex: this.focusedPhotoOriginalStyle.zIndex
+        });
+
+
+        
+      }
       this.focusedId = imgId;
       let clickedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
       const isDraggingCurrentPhoto = this.draggingId === clickedPhoto.id;
@@ -102,7 +120,7 @@ export default {
 
       const index = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
       if (index === -1) return;
-
+// debugger;
       // Once we're done focusing on this photo, 
       // we want to return it to its original position and rotation,
       // so save them in variable
@@ -110,7 +128,7 @@ export default {
         x: clickedPhoto.x,
         y: clickedPhoto.y,
         rotate: clickedPhoto.rotate,
-        zIndex: clickedPhoto.zIndex,
+        // zIndex was already set in startDrag right before it was brought to the top
       }
 
       // Update the style of the focused photo
@@ -150,7 +168,7 @@ export default {
 
           });
         }, delay);
-        delay += 0;
+        delay += 100;
       });
     },
 
@@ -231,6 +249,7 @@ export default {
       this.draggingId = id;
       this.dragStart = { x: event.clientX, y: event.clientY };
       this.offsetsStart = { x: photo.x, y: photo.y };
+      this.focusedPhotoOriginalStyle.zIndex = photo.zIndex;
 
       // 3. Bring the clicked/dragged photo to the top of the pile
       this.bringToFront(this.draggingId);
