@@ -82,42 +82,35 @@ export default {
     }
   },
   watch:{
-    // photosInitDone(newVal, oldVal){
-    //   if(newVal == true)
-    //     this.animatePhotos();
-    // }
   },
   methods: {
     focusOnPhoto(imgId){
-      if(this.focusedPhotoOriginalStyle)
-      {
-        let previousFocusedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
-        const indexOfPreviouslyFocusedPhoto = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
-        if (indexOfPreviouslyFocusedPhoto === -1) return;
-// debugger;
-        // Update the style of the focused photo
-        this.$set(this.displayedPhotos, indexOfPreviouslyFocusedPhoto, {
-          ...previousFocusedPhoto,
-          x: this.focusedPhotoOriginalStyle.x,
-          y: this.focusedPhotoOriginalStyle.y,
-          rotate: this.focusedPhotoOriginalStyle.rotate, // Optional: flatten rotation while dragging
-          zIndex: this.focusedPhotoOriginalStyle.zIndex
-        });
+//       if(this.focusedPhotoOriginalStyle)
+//       {
+//         let previousFocusedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
+//         const indexOfPreviouslyFocusedPhoto = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
+//         if (indexOfPreviouslyFocusedPhoto === -1) return;
+// // debugger;
+//         // Update the style of the focused photo
+//         this.$set(this.displayedPhotos, indexOfPreviouslyFocusedPhoto, {
+//           ...previousFocusedPhoto,
+//           x: this.focusedPhotoOriginalStyle.x,
+//           y: this.focusedPhotoOriginalStyle.y,
+//           rotate: this.focusedPhotoOriginalStyle.rotate, // Optional: flatten rotation while dragging
+//           zIndex: this.focusedPhotoOriginalStyle.zIndex
+//         });
+//       }
 
-
-        
-      }
       this.focusedId = imgId;
-      let clickedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
-      const isDraggingCurrentPhoto = this.draggingId === clickedPhoto.id;
-      
+      let clickedPhoto = this.getPhotoById(this.focusedId)
+  
 
       const index = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
       if (index === -1) return;
-// debugger;
+
       // Once we're done focusing on this photo, 
       // we want to return it to its original position and rotation,
-      // so save them in variable
+      // so save its styling before updating it
       this.focusedPhotoOriginalStyle = {
         x: clickedPhoto.x,
         y: clickedPhoto.y,
@@ -228,29 +221,26 @@ export default {
 
     // Begin dragging a photo
     startDrag(event, id) {
-
-      const photoIndex = this.displayedPhotos.findIndex((p) => p.id === id);
-      if (photoIndex === -1) return;
-
-      const photo = this.displayedPhotos[photoIndex];
+      // 1. Get photo data
+      const tgtIndex = this.getPhotoIndexFromId(id);
+      const tgtPhoto = this.getPhotoById(id);
 
       // If photo hasn't been positioned yet, abort
-      if (typeof photo.x !== 'number' || typeof photo.y !== 'number') return;
+      if (typeof tgtPhoto.x !== 'number' || typeof tgtPhoto.y !== 'number') return;
 
       // 2. Init dragging data
       this.draggingId = id;
       this.dragStart = { x: event.clientX, y: event.clientY };
-      this.offsetsStart = { x: photo.x, y: photo.y };
-      // this.focusedPhotoOriginalStyle.zIndex = photo.zIndex;
+      this.offsetsStart = { x: tgtPhoto.x, y: tgtPhoto.y };
 
       // 3. Bring the clicked/dragged photo to the top of the pile
       this.bringToFront(this.draggingId);
 
       // 4. Set the x and y display data to current photo position
-      this.$set(this.displayedPhotos, photoIndex, {
-        ...photo,
-        x: photo.x,
-        y: photo.y,
+      this.$set(this.displayedPhotos, tgtIndex, {
+        ...tgtPhoto,
+        x: tgtPhoto.x,
+        y: tgtPhoto.y,
       });
     },
     // Handle drag movement
@@ -278,7 +268,7 @@ export default {
     endDrag(event) {
       this.dragEnd.x = event.clientX;
       this.dragEnd.y = event.clientY;
-      let photoIdToFocusOn = this.draggingId;
+      let tgtPhoto = this.draggingId;
 
       this.draggingId = null;
       // debugger;
@@ -288,9 +278,9 @@ export default {
 
       // If there was no change in mouse position,
       // user simply clicked the photo to see it better, 
-      // not drug it to move it.
-      // if(xDelta == 0 || yDelta == 0)
-      //   this.focusOnPhoto(photoIdToFocusOn)
+      // not drug/moved it.
+      if(xDelta == 0 || yDelta == 0)
+        this.focusOnPhoto(tgtPhoto)
     },
     initPhotos(){
         // set zIndex 
