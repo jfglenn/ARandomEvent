@@ -1,16 +1,18 @@
 <template>
   <div class="collage-container">
+    
     <!-- Animated group of photos using transition-group -->
     <transition-group name="photo" tag="div" class="photo-group">
       <!-- Render each photo with position and drag handlers -->
       <div
-        v-for="(photo, index) in displayedPhotos"
+        v-for="(photo, index) in getDisplayedPhotos"
         :key="photo.id"
         class="photo"
         :style="getPhotoStyle(photo, index)"
         @mousedown.prevent="startDrag($event, photo.id)"
       >
         <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
+
       </div>
     </transition-group>
   </div>
@@ -61,11 +63,11 @@ export default {
       displayedPhotos: [],
       draggingId: null,
       dragStart: { x: 0, y: 0 },
+      dragEnd: { x: 0, y: 0},
       offsetsStart: { x: 0, y: 0 },
-      mouseDragStart: { x: 0, y: 0},
-      mouseDragEnd: { x: 0, y: 0},
       focusedId : null,
-      focusedPhotoOriginalStyle: null
+      focusedPhotoOriginalStyle: null,
+      photosInitDone: false
     };
   },
   mounted() {
@@ -74,59 +76,81 @@ export default {
     window.addEventListener("mouseup", this.endDrag);
   },
   created(){
-    this.allPhotos.forEach(photo => {
-      photo.zIndex = photo.id;
-    })
-
+    // this.initPhotos();
   },
   beforeDestroy() {
     window.removeEventListener("mousemove", this.onDrag);
     window.removeEventListener("mouseup", this.endDrag);
   },
+  computed:{
+    getDisplayedPhotos(){
+      return this.displayedPhotos;
+    }
+  },
+  watch:{
+    // photosInitDone(newVal, oldVal){
+    //   if(newVal == true)
+    //     this.animatePhotos();
+    // }
+  },
   methods: {
     focusOnPhoto(imgId){
       this.focusedId = imgId;
-      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
-      let currentPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
+      let clickedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
+      const isDraggingCurrentPhoto = this.draggingId === clickedPhoto.id;
+      
 
       const index = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
       if (index === -1) return;
 
-
+      // Once we're done focusing on this photo, 
+      // we want to return it to its original position and rotation,
+      // so save them in variable
       this.focusedPhotoOriginalStyle = {
-        transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
-        zIndex: currentPhoto.zIndex, // bring to top if dragging
-        cursor: isDraggingCurrentPhoto ? 'grabbing' : 'grab',
+        x: clickedPhoto.x,
+        y: clickedPhoto.y,
+        rotate: clickedPhoto.rotate,
+        zIndex: clickedPhoto.zIndex,
       }
 
+      // Update the style of the focused photo
       this.$set(this.displayedPhotos, index, {
-        ...currentPhoto,
-        x: window.innerWidth / 2,
-        y: window.innerHeight / 2,
+        ...clickedPhoto,
+        x: 0,
+        y: 0,
         rotate: 0, // Optional: flatten rotation while dragging
-        zIndex: currentPhoto.zIndex
+        zIndex: clickedPhoto.zIndex
       });
 
       console.log("focus, focus on me")
     },
     preventRightClick(){
-      console.log("f off")
+      console.log("respectfully, please don't creep.")
     },
     // Animate each photo with staggered timing and random position
     animatePhotos() {
+      // if(!this.photosInitDone)
+      //   return
+
       if (this.displayedPhotos.length > 0) return;
 
+      this.displayedPhotos = []
+
       let delay = 0;
-      this.allPhotos.forEach((photo) => {
+      this.allPhotos.forEach((photo) => {   
+        // debugger;
+        this.$refs 
         setTimeout(() => {
+          // debugger;
           this.displayedPhotos.push({
             ...photo,
             x: this.getCenteredOffsetX(),
             y: this.getCenteredOffsetY(),
             rotate: this.getRandomRotation(),
+
           });
         }, delay);
-        delay += 100;
+        delay += 0;
       });
     },
 
@@ -142,7 +166,8 @@ export default {
 
     // Return a more spread-out horizontal offset
     getCenteredOffsetX() {
-      let offsetCenter = window.innerWidth / 2 - 50;
+      let photoPileWidthSpread = 50; // how wide you want the photos to be displayed
+      let offsetCenter = window.innerWidth / 2 - photoPileWidthSpread;
       let xCap = 500; 
       const maxX = Math.min(offsetCenter, xCap); // prevent maxX from exceeding 300
       return Math.floor(Math.random() * (2 * maxX) - maxX); // [-maxX, maxX)
@@ -150,7 +175,8 @@ export default {
 
     // Return a more spread-out vertical offset
     getCenteredOffsetY() {
-      let offsetCenter = window.innerHeight / 2 - 100;
+      let photoPileHeightSpread = 100; // how high/low you want the photos to be displayed
+      let offsetCenter = window.innerHeight / 2 - photoPileHeightSpread;
       let yCap = 500;
       const maxY = Math.min(offsetCenter, yCap);
       return Math.floor(Math.random() * (2 * maxY) - maxY);
@@ -177,18 +203,22 @@ export default {
     },
     // Compute the style used to position each photo
     getPhotoStyle(currentPhoto, index) {
-      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
       const isFocused = this.focusedId == currentPhoto.id;
-
+      
+      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
       return {
+        // (-50%, -50%) simulates center origin of img, not top left origin
         transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
         zIndex: currentPhoto.zIndex, // bring to top if dragging
-        cursor: isDraggingCurrentPhoto ? 'grabbing' : 'grab',
+        cursor: isDraggingCurrentPhoto ? 'grabbing' : (isFocused ? 'zoom-in' : 'grab'),
       };
     },
 
     // Begin dragging a photo
     startDrag(event, id) {
+      // 1. We have the photo id, but not the index.
+      // Technically, index is only id - 1 because of how I set it up,
+      // but we're going to be a good programmer and not depend on that always being right.
       const photoIndex = this.displayedPhotos.findIndex((p) => p.id === id);
       if (photoIndex === -1) return;
 
@@ -197,21 +227,19 @@ export default {
       // If photo hasn't been positioned yet, abort
       if (typeof photo.x !== 'number' || typeof photo.y !== 'number') return;
 
-      this.mouseDragStart.x = event.clientX;
-      this.mouseDragStart.y = event.clientY;
-
+      // 2. Init dragging data
       this.draggingId = id;
       this.dragStart = { x: event.clientX, y: event.clientY };
       this.offsetsStart = { x: photo.x, y: photo.y };
 
+      // 3. Bring the clicked/dragged photo to the top of the pile
       this.bringToFront(this.draggingId);
 
-      // Bring dragged photo to front
+      // 4. Set the x and y display data to current photo position
       this.$set(this.displayedPhotos, photoIndex, {
         ...photo,
         x: photo.x,
         y: photo.y,
-        // rotate: 0, // Optional: flatten rotation while dragging
       });
     },
     // Handle drag movement
@@ -237,18 +265,45 @@ export default {
 
     // End dragging
     endDrag(event) {
-      this.mouseDragEnd.x = event.clientX;
-      this.mouseDragEnd.y = event.clientY;
+      this.dragEnd.x = event.clientX;
+      this.dragEnd.y = event.clientY;
       let photoIdToFocusOn = this.draggingId;
 
       this.draggingId = null;
       // debugger;
       
-      let xDelta = this.mouseDragEnd.x - this.mouseDragStart.x;
-      let yDelta = this.mouseDragEnd.y - this.mouseDragStart.y;
+      let xDelta = this.dragEnd.x - this.dragStart.x;
+      let yDelta = this.dragEnd.y - this.dragStart.y;
+
+      // If there was no change in mouse position,
+      // user simply clicked the photo to see it better, 
+      // not drug it to move it.
       if(xDelta == 0 || yDelta == 0)
         this.focusOnPhoto(photoIdToFocusOn)
     },
+    // initPhotos(){
+    //   let loadedCount = 0;
+
+    //     // set zIndex 
+    //   this.allPhotos.forEach(photo => {
+    //     photo.zIndex = photo.id;
+
+    //     // Load image to get dimensions
+    //     const img = new Image()
+    //     img.src = photo.src;  
+    //     img.onload = () => {
+    //       // debugger;
+    //       photo.width = img.width;
+    //       photo.height = img.height;
+
+    //       loadedCount++;
+
+    //       if (loadedCount === this.allPhotos.length) {
+    //         this.photosInitDone = true; // ✅ set your flag here
+    //       }
+    //     };
+    //   })
+    // }
   },
 };
 </script>
@@ -282,7 +337,7 @@ export default {
 
 /* Photo image styles */
 .photo img {
-  width: 250px;
+  width: 200px;
   height: auto;
   /*border: 2px solid #ddd;*/
   /*box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.15);
