@@ -76,7 +76,7 @@ export default {
     window.addEventListener("mouseup", this.endDrag);
   },
   created(){
-    // this.initPhotos();
+    this.initPhotos();
   },
   beforeDestroy() {
     window.removeEventListener("mousemove", this.onDrag);
@@ -249,7 +249,7 @@ export default {
       this.draggingId = id;
       this.dragStart = { x: event.clientX, y: event.clientY };
       this.offsetsStart = { x: photo.x, y: photo.y };
-      this.focusedPhotoOriginalStyle.zIndex = photo.zIndex;
+      // this.focusedPhotoOriginalStyle.zIndex = photo.zIndex;
 
       // 3. Bring the clicked/dragged photo to the top of the pile
       this.bringToFront(this.draggingId);
@@ -297,32 +297,32 @@ export default {
       // If there was no change in mouse position,
       // user simply clicked the photo to see it better, 
       // not drug it to move it.
-      if(xDelta == 0 || yDelta == 0)
-        this.focusOnPhoto(photoIdToFocusOn)
+      // if(xDelta == 0 || yDelta == 0)
+      //   this.focusOnPhoto(photoIdToFocusOn)
     },
-    // initPhotos(){
-    //   let loadedCount = 0;
+    initPhotos(){
+      let loadedCount = 0;
 
-    //     // set zIndex 
-    //   this.allPhotos.forEach(photo => {
-    //     photo.zIndex = photo.id;
+        // set zIndex 
+      this.allPhotos.forEach(photo => {
+        photo.zIndex = photo.id;
 
-    //     // Load image to get dimensions
-    //     const img = new Image()
-    //     img.src = photo.src;  
-    //     img.onload = () => {
-    //       // debugger;
-    //       photo.width = img.width;
-    //       photo.height = img.height;
+        // // Load image to get dimensions
+        // const img = new Image()
+        // img.src = photo.src;  
+        // img.onload = () => {
+        //   // debugger;
+        //   photo.width = img.width;
+        //   photo.height = img.height;
 
-    //       loadedCount++;
+        //   loadedCount++;
 
-    //       if (loadedCount === this.allPhotos.length) {
-    //         this.photosInitDone = true; // ✅ set your flag here
-    //       }
-    //     };
-    //   })
-    // }
+        //   if (loadedCount === this.allPhotos.length) {
+        //     this.photosInitDone = true; // ✅ set your flag here
+        //   }
+        // };
+      })
+    }
   },
 };
 </script>
