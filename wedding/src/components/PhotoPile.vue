@@ -25,38 +25,32 @@ export default {
     return {
       // All available photos
       allPhotos: [
-        // { id: 1, src: require('@/assets/images/December2023_JessieGraduation.jpg') },
-        { id: 2, src: require('@/assets/images/May2024_BikingDay.jpg') },
-        // { id: 3, src: require('@/assets/images/December2022_Christmas.jpg') },
-        { id: 4, src: require('@/assets/images/April2023_ThirdAnniversaryZooSelfie.jpg') },
-        // { id: 5, src: require('@/assets/images/September2021_BeaversBend.jpg') },
-        // { id: 6, src: require('@/assets/images/October2022_PumpkinCarving.jpg') },
-        // { id: 7, src: require('@/assets/images/June2024_TaylorAndJohnEngagementParty.jpg') },
-        { id: 8, src: require('@/assets/images/December2021_ZachAndAbbyWeddingGettingReady.jpg') },
-        { id: 9, src: require('@/assets/images/March2025_LightboxHorsePhotoshoot.jpg') },
-        { id: 10, src: require('@/assets/images/April2022_SecondAnniversaryKayak.jpg') },
-        { id: 11, src: require('@/assets/images/January2025_SWM.jpg') },
-        { id: 12, src: require('@/assets/images/May2023_RubenGraduation.jpg') },
-        { id: 13, src: require('@/assets/images/August2022_CarSelfie.jpg') },
-        { id: 14, src: require('@/assets/images/August2022_PadreIsland.jpg') },
-        { id: 15, src: require('@/assets/images/March2021_PiadaDate.jpg') },
-        { id: 16, src: require('@/assets/images/December2024_Tannenbomb.jpg') },
-        { id: 17, src: require('@/assets/images/transparent_December2024_Christmas.png') },
-        { id: 18, src: require('@/assets/images/transparent_October2021_MirrorSelfie.png') },
-        { id: 19, src: require('@/assets/images/transparent_letter2.png') },
-        { id: 20, src: require('@/assets/images/transparent_chaosWalking.png') },
-        { id: 21, src: require('@/assets/images/transparent_June2021_SwimDay.png') },
-        { id: 22, src: require('@/assets/images/transparent_November2024_TurkeyHillBlurry.png') },
-        { id: 23, src: require('@/assets/images/transparent_piadaReceipt.png') },
-        { id: 24, src: require('@/assets/images/transparent_letter1.png') },
-        { id: 25, src: require('@/assets/images/transparent_November2024_TulsaFarmersMarket.png') },
-        { id: 26, src: require('@/assets/images/transparent_November2024_TurkeyHill.png') },
-        { id: 27, src: require('@/assets/images/transparent_bobaReceipt.png') },
-        { id: 28, src: require('@/assets/images/transparent_azalea.png') },
-        { id: 29, src: require('@/assets/images/transparent_bracelet.png') },
-        { id: 30, src: require('@/assets/images/transparent_LemanceWedding.png') },
-        { id: 31, src: require('@/assets/images/transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
-        { id: 32, src: require('@/assets/images/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') }
+        { id: 1, src: require('@/assets/images/May2024_BikingDay.jpg') },
+        { id: 2, src: require('@/assets/images/April2023_ThirdAnniversaryZooSelfie.jpg') },
+        { id: 3, src: require('@/assets/images/December2021_ZachAndAbbyWeddingGettingReady.jpg') },
+        { id: 4, src: require('@/assets/images/March2025_LightboxHorsePhotoshoot.jpg') },
+        { id: 5, src: require('@/assets/images/April2022_SecondAnniversaryKayak.jpg') },
+        { id: 6, src: require('@/assets/images/January2025_SWM.jpg') },
+        { id: 7, src: require('@/assets/images/May2023_RubenGraduation.jpg') },
+        { id: 8, src: require('@/assets/images/August2022_CarSelfie.jpg') },
+        { id: 9, src: require('@/assets/images/August2022_PadreIsland.jpg') },
+        { id: 10, src: require('@/assets/images/March2021_PiadaDate.jpg') },
+        { id: 11, src: require('@/assets/images/December2024_Tannenbomb.jpg') },
+        { id: 12, src: require('@/assets/images/transparent_December2024_Christmas.png') },
+        { id: 13, src: require('@/assets/images/transparent_October2021_MirrorSelfie.png') },
+        { id: 14, src: require('@/assets/images/transparent_letter2.png') },
+        { id: 15, src: require('@/assets/images/transparent_chaosWalking.png') },
+        { id: 16, src: require('@/assets/images/transparent_June2021_SwimDay.png') },
+        { id: 17, src: require('@/assets/images/transparent_November2024_TurkeyHillBlurry.png') },
+        { id: 18, src: require('@/assets/images/transparent_piadaReceipt.png') },
+        { id: 19, src: require('@/assets/images/transparent_letter1.png') },
+        { id: 20, src: require('@/assets/images/transparent_November2024_TulsaFarmersMarket.png') },
+        { id: 21, src: require('@/assets/images/transparent_November2024_TurkeyHill.png') },
+        { id: 22, src: require('@/assets/images/transparent_bobaReceipt.png') },
+        { id: 23, src: require('@/assets/images/transparent_azalea.png') },
+        { id: 24, src: require('@/assets/images/transparent_bracelet.png') },
+        { id: 25, src: require('@/assets/images/transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
+        { id: 26, src: require('@/assets/images/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') }
       ],
 
       // Photos shown on screen with position and rotation
@@ -168,7 +162,7 @@ export default {
 
           });
         }, delay);
-        delay += 100;
+        delay += 50;
       });
     },
 
@@ -234,9 +228,7 @@ export default {
 
     // Begin dragging a photo
     startDrag(event, id) {
-      // 1. We have the photo id, but not the index.
-      // Technically, index is only id - 1 because of how I set it up,
-      // but we're going to be a good programmer and not depend on that always being right.
+
       const photoIndex = this.displayedPhotos.findIndex((p) => p.id === id);
       if (photoIndex === -1) return;
 
@@ -301,27 +293,19 @@ export default {
       //   this.focusOnPhoto(photoIdToFocusOn)
     },
     initPhotos(){
-      let loadedCount = 0;
-
         // set zIndex 
       this.allPhotos.forEach(photo => {
         photo.zIndex = photo.id;
-
-        // // Load image to get dimensions
-        // const img = new Image()
-        // img.src = photo.src;  
-        // img.onload = () => {
-        //   // debugger;
-        //   photo.width = img.width;
-        //   photo.height = img.height;
-
-        //   loadedCount++;
-
-        //   if (loadedCount === this.allPhotos.length) {
-        //     this.photosInitDone = true; // ✅ set your flag here
-        //   }
-        // };
       })
+    },
+    getPhotoById(id){
+      return this.displayedPhotos.find(p => p.id == id);
+    },
+    getPhotoByIndex(index){
+      return this.displayedPhotos[index]
+    },
+    getPhotoIndexFromId(id){
+      return this.displayedPhotos.findIndex(p => p.id == id)
     }
   },
 };
