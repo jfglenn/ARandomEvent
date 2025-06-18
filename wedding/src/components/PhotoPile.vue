@@ -15,6 +15,16 @@
 
       </div>
     </transition-group>
+
+    <div v-if="lightboxActive" class="lightbox" @click="closeLightbox">
+      <img
+        :src="getPhotoById(focusedId).src"
+        class="lightbox-image"
+        :class="{ zoomed: isZoomed }"
+        @click.stop="toggleZoom"
+      />
+    </div>
+
   </div>
 </template>
 
@@ -61,7 +71,9 @@ export default {
       offsetsStart: { x: 0, y: 0 },
       focusedId : null,
       focusedPhotoOriginalStyle: null,
-      photosInitDone: false
+      photosInitDone: false,
+      lightboxActive: false,
+      isZoomed: false
     };
   },
   mounted() {
@@ -84,6 +96,16 @@ export default {
   watch:{
   },
   methods: {
+    openLightbox() {
+      this.lightboxActive = true;
+    },
+    closeLightbox(){
+      this.lightboxActive = false;
+      this.isZoomed = false;
+    },
+    toggleZoom() {
+      this.isZoomed = !this.isZoomed;
+    },
     focusOnPhoto(imgId){
 //       if(this.focusedPhotoOriginalStyle)
 //       {
@@ -100,6 +122,9 @@ export default {
 //           zIndex: this.focusedPhotoOriginalStyle.zIndex
 //         });
 //       }
+
+      if(this.focusedId == imgId)
+        this.openLightbox();
 
       this.focusedId = imgId;
       let clickedPhoto = this.getPhotoById(this.focusedId)
@@ -338,5 +363,31 @@ export default {
  /* background: white;
   pointer-events: none; /* Ensure drag happens only on outer div */
   
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.lightbox-image {
+  max-width: 80%;
+  max-height: 80%;
+  transition: transform 0.3s ease;
+  cursor: zoom-in;
+  transform: none;
+}
+
+.lightbox-image.zoomed {
+  transform: scale(2);
+  cursor: zoom-out;
 }
 </style>
