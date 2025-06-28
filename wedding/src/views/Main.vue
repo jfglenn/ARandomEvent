@@ -32,7 +32,7 @@ export default {
   },
   data() {
     return {
-      totalFrames: 4, // Change to match your image count
+      totalFrames: 10, // Change to match your image count
       frameIndex: 1,
     };
   },
@@ -74,8 +74,8 @@ export default {
   computed: {
     currentFrameSrc() {
       // debugger
-      const paddedNumber = this.frameIndex.toString().padStart(2, "0");
-      return require(`@/assets/images/animation_${paddedNumber}.jpg`);
+      const paddedNumber = this.frameIndex.toString().padStart(3, "0");
+      return require(`@/assets/images/envelopeFrames/Envelope_Bottom_${paddedNumber}.png`);
     },
   },
   mounted(){

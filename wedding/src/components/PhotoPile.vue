@@ -337,6 +337,7 @@ export default {
   justify-content: center;
   align-items: center;
   background-image: url("@/assets/images/Background_green_paper.jpg");
+  overflow: hidden;
 }
 
 /* Relative container for transition-group */
