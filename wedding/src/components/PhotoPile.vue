@@ -197,10 +197,19 @@ export default {
     // Return a more spread-out horizontal offset
     getCenteredOffsetX() {
       let photoPileWidthSpread = 50; // how wide you want the photos to be displayed
-      let offsetCenter = window.innerWidth / 2 - photoPileWidthSpread;
+      let windowCenterX = window.innerWidth / 2;
+      
+      let offsetCenter = windowCenterX - photoPileWidthSpread;
       let xCap = 500; 
-      const maxX = Math.min(offsetCenter, xCap); // prevent maxX from exceeding 300
-      return Math.floor(Math.random() * (2 * maxX) - maxX); // [-maxX, maxX)
+
+      const maxX = Math.min(offsetCenter, xCap);  // max allowed X
+      const minX = -offsetCenter/2  // min allowed X (symmetric around 0)
+
+      // Generate a random integer between minX and maxX (inclusive of minX, exclusive of maxX)
+      const randomX = Math.floor(Math.random() * (maxX - minX)) + minX;
+
+      return randomX;
+      // return Math.floor(Math.random() * (2 * maxX) - maxX); // [-maxX, maxX)
     },
 
     // Return a more spread-out vertical offset

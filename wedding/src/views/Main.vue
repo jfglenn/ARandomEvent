@@ -1,6 +1,6 @@
 <template>
   <div class="scrapbook">
-
+    <NavBar id="navBar"></NavBar>
 
     <PhotoPile></PhotoPile>
 
@@ -20,6 +20,7 @@
   </div>
 </template>
 <script>
+import NavBar from '@/components/NavBar.vue';
 import PhotoPile from '@/components/PhotoPile.vue'
 
 import { gsap } from "gsap";
@@ -28,7 +29,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default {
   components:{
-    PhotoPile
+    PhotoPile,
+    NavBar
   },
   data() {
     return {
@@ -121,5 +123,9 @@ body {
 h1{
   position: sticky;
   top: 50%;
+}
+
+#navBar{
+  
 }
 </style>
