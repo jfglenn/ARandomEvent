@@ -6,14 +6,10 @@
 
 
     <div class="frame-scroll-wrapper">
-      <!-- <div class="spacer-top"></div> -->
-
       <div class="frame-container">
         <img :src="currentFrameSrc" class="frame-image" ref="image"/>
         <h1>hi</h1>
       </div>
-
-      <!-- <div class="spacer-bottom"></div> -->
     </div>
 
 
@@ -89,21 +85,10 @@ this.initScrollAnimation();
 }
 </script>
 <style>
-body {
-  margin: 0px;
-  padding: 0px;
-}
-
-
 .frame-scroll-wrapper {
   width: 100%;
   height:4000px;
-}
-
-.spacer-top,
-.spacer-bottom {
-  height: 100vh;
-  background: #f0f0f0;
+  background-color: blue;
 }
 
 .frame-container {
@@ -123,9 +108,5 @@ body {
 h1{
   position: sticky;
   top: 50%;
-}
-
-#navBar{
-  
 }
 </style>

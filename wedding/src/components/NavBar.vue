@@ -39,6 +39,8 @@ export default{
 <style scoped>
 .nav{
     position:fixed;
+    right: 10px;
     z-index: 50;
+    margin: 10px;
 }
 </style>

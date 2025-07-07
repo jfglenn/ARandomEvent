@@ -1,9 +1,10 @@
 <template>
     <div class="btn-wrapper">
-        <button type="button" class="btn" @click="$emit('setActive', $el.id)">
+        <img v-if="isActive" class="active-link-icon" :src="activeSrc"/>
+        <button type="button" class="btn scribble-hover" @click="$emit('setActive', $el.id)">
             <img class="img" :src="src"/>
         </button>
-        <img v-if="isActive" class="activeLinkIcon" :src="activeSrc"/>
+
     </div>
 </template>
 <script>
@@ -18,17 +19,35 @@ export default {
 }
 </script>
 <style scoped>
+.btn-wrapper{
+    display:flex;
+    justify-content: end;
+}
+
 .btn{
     background: none;
     border: none;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
 }
+
+.btn{
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.btn:hover {
+  border-color: white;
+  
+}
+
 .img{
-    width: 100px;
+    width: 90px;
     height: auto;
 }
-.activeLinkIcon{
-    width: 30px;
+.active-link-icon{
+    width: 40px;
     height:auto;
 }
 </style>

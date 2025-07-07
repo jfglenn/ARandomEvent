@@ -1,0 +1,51 @@
+body {
+  margin: 0px;
+  padding: 0px;
+  overflow-x: hidden;
+  width: 100%; /* prevent horizontal scroll*/
+}
+
+.transparent{
+    background: none;
+    border: none;
+}
+
+@layer main {
+  :root {
+    --clr-white: #fff;
+    --clr-black: #000;
+    --clr-transparent: rgba(255, 255, 255, 0);
+    --clr-neutral-10: #161a1d;
+    --clr-neutral-20: #2b333b;
+    --clr-neutral-30: #414d58;
+    --clr-neutral-40: #576675;
+    --clr-neutral-50: #6c8093;
+    --clr-neutral-60: #8599ad;
+    --clr-neutral-65: #94a6b8;
+    --clr-neutral-70: #a3b3c2;
+    --clr-neutral-80: #bfccd9;
+    --clr-neutral-85: #cfd9e2;
+    --clr-neutral-90: #dee7ed;
+    --clr-neutral-95: #eef3f6;
+    --clr-accent1-20: #004d1a;
+    --clr-accent1-30: #062;
+    --clr-accent1-40: #00802b;
+    --clr-accent1-50: #093;
+    --clr-accent1-60: #00b33c;
+    --clr-accent1-70: #40bf6a;
+    --clr-accent1-80: #8cd9aa;
+    --clr-accent1-85: #a7e2be;
+    --clr-accent1-90: #c2f0d3;
+    --clr-accent1-95: #e2f8eb;
+    --clr-danger-40: #b82e2e;
+    --clr-danger-50: #c33;
+    --clr-danger-60: #d65c5c;
+    --clr-danger-90: #f5d6d6;
+    --clr-warning-40: #c2660a;
+    --clr-warning-50: #e4780c;
+    --clr-warning-90: #fce6cf;
+    --clr-success-40: var(--clr-accent1-40);
+    --clr-success-50: var(--clr-accent1-50);
+    --clr-success-90: var(--clr-accent1-90);
+  }
+}

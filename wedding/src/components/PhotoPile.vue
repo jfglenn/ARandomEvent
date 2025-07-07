@@ -60,7 +60,8 @@ export default {
         { id: 23, src: require('@/assets/images/transparent_azalea.png') },
         { id: 24, src: require('@/assets/images/transparent_bracelet.png') },
         { id: 25, src: require('@/assets/images/transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
-        { id: 26, src: require('@/assets/images/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') }
+        { id: 26, src: require('@/assets/images/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') },
+        { id: 27, src: require('@/assets/images/transparent_LemanceWedding.png') },
       ],
 
       // Photos shown on screen with position and rotation
@@ -202,8 +203,8 @@ export default {
       let offsetCenter = windowCenterX - photoPileWidthSpread;
       let xCap = 500; 
 
-      const maxX = Math.min(offsetCenter, xCap);  // max allowed X
-      const minX = -offsetCenter/2  // min allowed X (symmetric around 0)
+      const maxX = offsetCenter/2  // max allowed X
+      const minX = - Math.min(offsetCenter, xCap);
 
       // Generate a random integer between minX and maxX (inclusive of minX, exclusive of maxX)
       const randomX = Math.floor(Math.random() * (maxX - minX)) + minX;
