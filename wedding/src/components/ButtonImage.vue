@@ -1,20 +1,34 @@
 <template>
-    <div class="btn-wrapper">
+    <div class="btn-wrapper" v-if="!opensNewTab">
         <img v-if="isActive" class="active-link-icon" :src="activeSrc"/>
         <button type="button" class="btn scribble-hover" @click="$emit('setActive', $el.id)">
-            <img class="img" :src="src"/>
+            <a :href="href">
+                <img class="img" :src="src"/>
+            </a>
+            
         </button>
-
+    </div>
+    <div class="btn-wrapper" v-else>
+        <button type="button" class="btn scribble-hover">
+            <a :href="href" target="_blank">
+                <img class="img" :src="src"/>
+            </a>
+        </button>
     </div>
 </template>
 <script>
 export default {
-    props: ["src", "isActive"],
+    props: ["src", "isActive", "href"],
     data(){
         return{
             activeSrc: require('@/assets/images/menu_white/menu_white_ring.png')
         }
         
+    },
+    computed:{
+        opensNewTab(){
+            return this.href.includes(".com") 
+        }
     }
 }
 </script>

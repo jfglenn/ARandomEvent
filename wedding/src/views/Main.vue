@@ -1,18 +1,17 @@
 <template>
   <div class="scrapbook">
-    <NavBar id="navBar"></NavBar>
-
-    <PhotoPile></PhotoPile>
-
-
-    <div class="frame-scroll-wrapper">
-      <div class="frame-container">
-        <img :src="currentFrameSrc" class="frame-image" ref="image"/>
-        <h1>hi</h1>
+    <NavBar id="navBar" @scrollTo="scrollToSection"></NavBar>
+    <section id="homeSection">
+      <PhotoPile></PhotoPile> 
+    </section>
+    <section id="rsvpSection">
+      <div class="frame-scroll-wrapper">
+        <div class="frame-container">
+          <img :src="currentFrameSrc" class="frame-image" ref="image"/>
+          <h1>hi</h1>
+        </div>
       </div>
-    </div>
-
-
+    </section>
   </div>
 </template>
 <script>
@@ -21,7 +20,8 @@ import PhotoPile from '@/components/PhotoPile.vue'
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default {
   components:{
@@ -35,6 +35,18 @@ export default {
     };
   },
   methods:{
+    scrollToSection(page) {
+      const sectionId = `#${page}Section`
+      // const pageSectionElement = document.getElementById(sectionId);
+      // const rect = pageSectionElement.getBoundingClientRect();
+      // const elYPos = rect.top + window.scrollY
+
+      gsap.to(window, {
+        duration: 2,
+        scrollTo: { y: sectionId, autoKill: true },
+        ease: "power1.inOut",
+      });
+    },
     initScrollAnimation() {
       this.$nextTick(() => {
         const obj = { frame: 1 };
@@ -77,10 +89,10 @@ export default {
     },
   },
   mounted(){
-let urboobs = 2
-if (urboobs >= 2)
-console.log ("nice")
-this.initScrollAnimation();
+  let urboobs = 2
+  if (urboobs >= 2)
+  console.log ("nice")
+  this.initScrollAnimation();
   }
 }
 </script>
