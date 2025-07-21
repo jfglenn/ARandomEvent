@@ -12,6 +12,9 @@
         </div>
       </div>
     </section>
+    <section id="thebigdaySection">
+      <p>hello hello hello</p>
+    </section>
   </div>
 </template>
 <script>
@@ -42,9 +45,9 @@ export default {
       // const elYPos = rect.top + window.scrollY
 
       gsap.to(window, {
-        duration: 2,
+        duration: 1,
         scrollTo: { y: sectionId, autoKill: true },
-        ease: "power1.inOut",
+        ease: "power1.out",
       });
     },
     initScrollAnimation() {
