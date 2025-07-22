@@ -205,7 +205,7 @@ export default {
 
     // Return a more spread-out vertical offset
     getCenteredOffsetY() {
-      let photoPileHeightSpread = window.innerWidth < 480 ? 200 : 100; // how high/low you want the photos to be displayed
+      let photoPileHeightSpread = window.innerWidth <= 1024 ? 200 : 100; // how high/low you want the photos to be displayed
       let offsetCenter = window.innerHeight / 2 - photoPileHeightSpread;
       let yCap = 500;
       const maxY = Math.min(offsetCenter, yCap);
