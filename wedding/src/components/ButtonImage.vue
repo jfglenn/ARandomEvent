@@ -33,35 +33,57 @@ export default {
 }
 </script>
 <style scoped>
-.btn-wrapper{
-    display:flex;
+.btn-wrapper {
+    display: flex;
     justify-content: end;
+    align-items: center;
 }
 
-.btn{
+/* Allow wrapping and spacing for horizontal nav bar */
+@media screen and (max-width: 768px) {
+    .btn-wrapper {
+        justify-content: center;
+        margin: 0 5px;
+    }
+}
+
+.btn {
     background: none;
     border: none;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-}
-
-.btn{
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.3s;
+    padding: 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
 }
 
 .btn:hover {
-  border-color: white;
-  
+    border-color: white;
 }
 
-.img{
+.img {
     width: 90px;
     height: auto;
 }
-.active-link-icon{
+
+/* Shrink icon size on phones */
+@media screen and (max-width: 768px) {
+    .img {
+        width: 60px;
+    }
+}
+
+.active-link-icon {
     width: 40px;
-    height:auto;
+    height: auto;
+    margin-right: 5px;
+}
+
+/* Optional: Adjust active icon size for small screens */
+@media screen and (max-width: 768px) {
+    .active-link-icon {
+        width: 30px;
+    }
 }
 </style>

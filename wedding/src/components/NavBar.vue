@@ -42,10 +42,30 @@ export default{
 
 </script>
 <style scoped>
-.nav{
-    position:fixed;
+.nav {
+    position: fixed;
     right: 10px;
+    top: 10px;
     z-index: 50;
     margin: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Phones (screen width ≤ 768px): horizontal nav bar at the top */
+@media (max-width: 1024px) {
+    .nav {
+        top: 0;
+        right: 0;
+        left: 0;
+        bottom: auto;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        margin: 0;
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.6); /* optional, for contrast */
+    }
 }
 </style>
