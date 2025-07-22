@@ -10,6 +10,7 @@
         class="photo"
         :style="getPhotoStyle(photo, index)"
         @mousedown.prevent="startDrag($event, photo.id)"
+        @touchstart.prevent="startTouch($event, photo.id)"  
       >
         <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
 
@@ -81,6 +82,9 @@ export default {
     this.animatePhotos(); // Begin photo appearance
     window.addEventListener("mousemove", this.onDrag);
     window.addEventListener("mouseup", this.endDrag);
+
+    window.addEventListener("touchmove", this.onTouchMove, { passive: false });
+    window.addEventListener("touchend", this.endTouch);
   },
   created(){
     this.initPhotos();
@@ -88,6 +92,8 @@ export default {
   beforeDestroy() {
     window.removeEventListener("mousemove", this.onDrag);
     window.removeEventListener("mouseup", this.endDrag);
+    window.removeEventListener("touchmove", this.onTouchMove);
+    window.removeEventListener("touchend", this.endTouch);
   },
   computed:{
     getDisplayedPhotos(){
@@ -108,22 +114,6 @@ export default {
       this.isZoomed = !this.isZoomed;
     },
     focusOnPhoto(imgId){
-//       if(this.focusedPhotoOriginalStyle)
-//       {
-//         let previousFocusedPhoto = this.displayedPhotos.find(p => p.id == this.focusedId);
-//         const indexOfPreviouslyFocusedPhoto = this.displayedPhotos.findIndex((p) => p.id === this.focusedId);
-//         if (indexOfPreviouslyFocusedPhoto === -1) return;
-// // debugger;
-//         // Update the style of the focused photo
-//         this.$set(this.displayedPhotos, indexOfPreviouslyFocusedPhoto, {
-//           ...previousFocusedPhoto,
-//           x: this.focusedPhotoOriginalStyle.x,
-//           y: this.focusedPhotoOriginalStyle.y,
-//           rotate: this.focusedPhotoOriginalStyle.rotate, // Optional: flatten rotation while dragging
-//           zIndex: this.focusedPhotoOriginalStyle.zIndex
-//         });
-//       }
-
       if(this.focusedId == imgId)
         this.openLightbox();
 
@@ -317,6 +307,27 @@ export default {
       if(xDelta == 0 || yDelta == 0)
         this.focusOnPhoto(tgtPhoto)
     },
+    startTouch(event, id) {
+      if (event.touches.length !== 1) return;
+
+      const touch = event.touches[0];
+      this.startDrag({ clientX: touch.clientX, clientY: touch.clientY }, id);
+    },
+    onTouchMove(event) {
+      if (event.touches.length !== 1) return;
+
+      event.preventDefault(); // prevent scrolling while dragging
+      const touch = event.touches[0];
+      this.onDrag({ clientX: touch.clientX, clientY: touch.clientY });
+    },
+    endTouch(event) {
+      // Just reuse the existing logic
+      const touch = event.changedTouches[0];
+      if (touch) {
+        this.endDrag({ clientX: touch.clientX, clientY: touch.clientY });
+      }
+    },
+
     initPhotos(){
         // set zIndex 
       this.allPhotos.forEach(photo => {
@@ -337,54 +348,50 @@ export default {
 </script>
 
 <style scoped>
-/* Container fills screen and centers content */
+/* ========== Layout Containers ========== */
 .collage-container {
   width: 100vw;
   height: 100vh;
-  overflow: visible;
   position: relative;
+  overflow: visible;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* Relative container for transition-group */
 .photo-group {
   position: relative;
 }
 
-/* Absolute positioning of each photo */
+/* ========== Photo Styles ========== */
 .photo {
   position: absolute;
   top: 50%;
   left: 50%;
   transform-origin: center center;
   transition: transform 0.3s ease-out;
+  touch-action: none; /* Prevent scrolling while dragging */
+  user-select: none;  /* Prevent text/image selection */
 }
 
-/* Photo image styles */
 .photo img {
-  width: 200px;
+  width: 20vw;         /* Responsive size */
+  max-width: 200px;    /* Prevent over-scaling */
   height: auto;
-  /*border: 2px solid #ddd;*/
-  /*box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.15);
-  /*border-radius: 8px;*/
- /* background: white;
-  pointer-events: none; /* Ensure drag happens only on outer div */
-  
 }
 
+/* ========== Lightbox ========== */
 .lightbox {
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 1000;
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.8);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
 }
 
 .lightbox-image {
@@ -399,4 +406,36 @@ export default {
   transform: scale(2);
   cursor: zoom-out;
 }
+
+/* ========== Responsive Media Queries ========== */
+
+/* Tablets & small laptops */
+@media (max-width: 1024px) {
+  .photo img {
+    width: 25vw;
+    max-width: 180px;
+  }
+}
+
+/* Mobile landscape & large phones */
+@media (max-width: 768px) {
+  .photo img {
+    width: 30vw;
+    max-width: 150px;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .photo img {
+    width: 40vw;
+    max-width: 120px;
+  }
+
+  .lightbox-image {
+    max-width: 95%;
+    max-height: 70%;
+  }
+}
 </style>
+
