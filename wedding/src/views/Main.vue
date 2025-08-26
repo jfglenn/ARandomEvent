@@ -76,7 +76,7 @@ export default {
           scrollTrigger:{
             trigger: '.frame-scroll-wrapper',
             start: "top top",
-            end: "+=2000",
+            end: "+=3000",
             scrub: true,
             markers: true
           }

@@ -12,7 +12,8 @@
         @mousedown.prevent="startDrag($event, photo.id)"
         @touchstart.prevent="startTouch($event, photo.id)"  
       >
-        <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
+      {{ index }}
+        <img :style="index == getDisplayedPhotos.length - 1 ? getLastImageStyle(photo, index) : ''" :src="photo.src" @contextmenu.prevent="preventRightClick"/>
 
       </div>
     </transition-group>
@@ -235,11 +236,33 @@ export default {
         }
       });
     },
+    getLastImageStyle(currentPhoto, index){
+      if(!currentPhoto)
+        return ''
+
+      const isFocused = this.focusedId == currentPhoto.id;
+      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
+
+      return {
+          zIndex: currentPhoto.zIndex,
+          cursor: isDraggingCurrentPhoto ? 'grabbing' : (isFocused ? 'zoom-in' : 'grab'),
+          width: `40vh`,
+          maxWidth: `500px`,
+      }
+    },
     // Compute the style used to position each photo
     getPhotoStyle(currentPhoto, index) {
       const isFocused = this.focusedId == currentPhoto.id;
       
       const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
+
+      // if(index == this.displayedPhotos.length - 1){
+      //   return {
+      //     zIndex: currentPhoto.zIndex,
+      //     cursor: isDraggingCurrentPhoto ? 'grabbing' : (isFocused ? 'zoom-in' : 'grab'),
+      //   }
+      // }
+
       return {
         // (-50%, -50%) simulates center origin of img, not top left origin
         transform: `translate(-50%, -50%) translate(${currentPhoto.x}px, ${currentPhoto.y}px) rotate(${currentPhoto.rotate}deg)`,
