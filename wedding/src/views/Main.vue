@@ -4,8 +4,12 @@
     <section id="homeSection">
       <PhotoPile></PhotoPile> 
     </section>
-    <section id="rsvpSection">
-      <img :src="require('@/assets/images/August2025_EngagementRings.jpg')" style="width:100%;height:auto;"></img>
+    <section id="filler">
+      <span style="display:block;overflow:hidden;line-height: 0;">
+        <img :src="require('@/assets/images/August2025_EngagementRings.jpg')" style="width:100%"></img>
+      </span>
+    </section>
+    <section id="rsvpSection"> 
       <!-- <div class="background-content">
         <img :src="require(`@/assets/images/transparent_star_pile.png`)"  style="width: 30%;height: auto;"/>
         <img :src="require(`@/assets/images/transparent_pencil_shaving.png`)" style="width: 30%;height: auto;transform:rotate(30deg);right:40"/>
@@ -144,7 +148,9 @@ export default {
   display:flex;
   justify-content: center;
   position: sticky;
-  top: 2%;
+  /* top: 50%; phones */
+  top: 20%; /* computers */ 
+
 }
 
 .frame-image {
