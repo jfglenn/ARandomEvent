@@ -163,16 +163,18 @@ export default {
       this.displayedPhotos = []
 
       let delay = 0;
-      this.allPhotos.forEach((photo) => {   
-        // debugger;
-        this.$refs 
+      this.allPhotos.forEach((photo, index) => {   
         setTimeout(() => {
-          // debugger;
+          let isLastPhoto = index == this.allPhotos.length - 1
+          let x = isLastPhoto ? 0 : this.getCenteredOffsetX();
+          let y = isLastPhoto ? 0 : this.getCenteredOffsetY();
+          let rotation = isLastPhoto ? 0 : this.getRandomRotation();
+
           this.displayedPhotos.push({
             ...photo,
-            x: this.getCenteredOffsetX(),
-            y: this.getCenteredOffsetY(),
-            rotate: this.getRandomRotation(),
+            x: x,
+            y: y,
+            rotate: rotation,
 
           });
         }, delay);
@@ -189,7 +191,6 @@ export default {
         rotate: this.getRandomRotation(),
       }));
     },
-
     // Return a more spread-out horizontal offset
     getCenteredOffsetX() {
       let photoPileWidthSpread = 50; // how wide you want the photos to be displayed
@@ -245,8 +246,7 @@ export default {
 
       return {
           zIndex: currentPhoto.zIndex,
-          cursor: isDraggingCurrentPhoto ? 'grabbing' : (isFocused ? 'zoom-in' : 'grab'),
-          width: `40vh`,
+          width: `50vh`,
           maxWidth: `500px`,
       }
     },
@@ -255,13 +255,7 @@ export default {
       const isFocused = this.focusedId == currentPhoto.id;
       
       const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
-
-      // if(index == this.displayedPhotos.length - 1){
-      //   return {
-      //     zIndex: currentPhoto.zIndex,
-      //     cursor: isDraggingCurrentPhoto ? 'grabbing' : (isFocused ? 'zoom-in' : 'grab'),
-      //   }
-      // }
+      const isLastPhoto = index = this.displayedPhotos.length - 1;
 
       return {
         // (-50%, -50%) simulates center origin of img, not top left origin
