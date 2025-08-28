@@ -53,6 +53,9 @@ export default {
     return {
       totalFrames: 10, // Change to match your image count
       frameIndex: 1,
+      // envelopeFrames: [
+      //   {frame: '000', top: '', body: require(`@/assets/images/envelopeFrames/Envelope_Bottom_000.png`)}
+      // ]
     };
   },
   methods:{
@@ -103,6 +106,9 @@ export default {
     }
   },
   computed: {
+    currentEvenlopeTopSrc(){
+
+    },
     currentFrameSrc() {
       // debugger
       const paddedNumber = this.frameIndex.toString().padStart(3, "0");
