@@ -10,12 +10,7 @@
       </span>
     </section>
     <section id="rsvpSection"> 
-      <!-- <div class="background-content">
-        <img :src="require(`@/assets/images/transparent_star_pile.png`)"  style="width: 30%;height: auto;"/>
-        <img :src="require(`@/assets/images/transparent_pencil_shaving.png`)" style="width: 30%;height: auto;transform:rotate(30deg);right:40"/>
-      </div> -->
       <div class="frame-scroll-wrapper">
-         
         <div class="frame-container">
           <img :src="currentFrameSrc" class="frame-image" ref="image"/>
           <h1>hi</h1>
@@ -42,12 +37,16 @@ import PhotoPile from '@/components/PhotoPile.vue'
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import EmbeddedRsvp from '@/components/EmbeddedRsvp.vue';
+
+import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default {
   components:{
     PhotoPile,
-    NavBar
+    NavBar,
+    EmbeddedRsvp
   },
   data() {
     return {
@@ -59,6 +58,9 @@ export default {
     };
   },
   methods:{
+    ...mapMutations('store',[
+      'updateUserContext'
+    ]),
     scrollToSection(page) {
       const sectionId = `#${page}Section`
       // const pageSectionElement = document.getElementById(sectionId);
@@ -103,6 +105,13 @@ export default {
 
 
       });
+    },
+    initContext(){
+      let isWeddingParty = localStorage.getItem('isSilva2026WeddingParty');
+      if(isWeddingParty){
+       isWeddingParty = JSON.parse(isWeddingParty);
+        this.updateUserContext(isWeddingParty);
+      }
     }
   },
   computed: {
@@ -116,10 +125,11 @@ export default {
     },
   },
   mounted(){
-  let urboobs = 2
-  if (urboobs >= 2)
-  console.log ("nice")
-  this.initScrollAnimation();
+    let urboobs = 2
+    if (urboobs >= 2)
+    console.log ("nice")
+    this.initScrollAnimation();
+    this.initContext();
   }
 }
 </script>
