@@ -11,10 +11,14 @@
     </section>
     <section id="rsvpSection"> 
       <div class="frame-scroll-wrapper">
-        <div class="frame-container">
-          <img :src="currentFrameSrc" class="frame-image" ref="image"/>
-          <h1>hi</h1>
+        <div class="pin-wrapper">
+          <div class="frame-container">
+            <Envelope class="frame-image" :top="envelopeTop" :background="envelopeBackground" :bottom="envelopeBottom"></Envelope>
+            <!-- <img :src="paddedFrameIndex" class="frame-image" ref="image"/> -->
+            <h1>hi</h1>
+          </div>
         </div>
+        
       </div>
     </section>
     <section id="thebigdaySection">
@@ -40,27 +44,48 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import EmbeddedRsvp from '@/components/EmbeddedRsvp.vue';
 
 import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
+import Envelope from '@/components/Envelope.vue';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default {
   components:{
     PhotoPile,
     NavBar,
-    EmbeddedRsvp
+    EmbeddedRsvp,
+    Envelope
   },
   data() {
     return {
       totalFrames: 10, // Change to match your image count
       frameIndex: 1,
-      // envelopeFrames: [
-      //   {frame: '000', top: '', body: require(`@/assets/images/envelopeFrames/Envelope_Bottom_000.png`)}
-      // ]
+      envelopeFrames: [
+        {frame: '001', top: '', background: '', bottom: this.envelopeBottomSrc('001')},
+        {frame: '002', top: '', background: '', bottom: this.envelopeBottomSrc('002')},
+        {frame: '003', top: '', background: '', bottom: this.envelopeBottomSrc('003')},
+        {frame: '004', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('004')},
+        {frame: '005', top: this.envelopeTopSrc('002'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('005')},
+        {frame: '006', top: this.envelopeTopSrc('003'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('006')},
+        {frame: '007', top: this.envelopeTopSrc('004'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('007')},
+        {frame: '008', top: this.envelopeTopSrc('005'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('008')},
+        {frame: '009', top: this.envelopeTopSrc('006'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('009')},
+        {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010')},
+      ],
+      
     };
   },
   methods:{
     ...mapMutations('store',[
       'updateUserContext'
     ]),
+    envelopeTopSrc(frame){
+      return require(`@/assets/images/envelopeFrames/envelope_top/Envelope_Top_${frame}.png`);
+    },
+    envelopeBackgroundSrc(){
+      return require(`@/assets/images/envelopeFrames/Envelope_Background.png`);
+    },
+    envelopeBottomSrc(frame){
+      return require(`@/assets/images/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`);
+    },
     scrollToSection(page) {
       const sectionId = `#${page}Section`
       // const pageSectionElement = document.getElementById(sectionId);
@@ -81,8 +106,9 @@ export default {
           scrollTrigger:{
             trigger: '.frame-scroll-wrapper',
             start: "top top",
-            end: "+=3000",
+            end: "+=2000",
             scrub: true,
+            pin: '.pin-wrapper',
             markers: true
           }
         })
@@ -94,7 +120,7 @@ export default {
           ease: "none",
           onUpdate: () => {
             // Update the frame source on each animation tick
-            this.frameIndex =  Math.floor(obj.frame);;
+            this.frameIndex =  Math.floor(obj.frame);
           }
         });
 
@@ -115,13 +141,31 @@ export default {
     }
   },
   computed: {
-    currentEvenlopeTopSrc(){
+    envelopeTop(){
+      let paddedFrameIndex = this.paddedFrameIndex;
 
+      let envelopeFrame = this.envelopeFrames.find(ef => ef.frame == paddedFrameIndex);
+      return envelopeFrame.top;
+    },
+    envelopeBackground(){
+      let paddedFrameIndex = this.paddedFrameIndex;
+
+      let envelopeFrame = this.envelopeFrames.find(ef => ef.frame == paddedFrameIndex);
+      return envelopeFrame.background;
+    },
+    envelopeBottom(){
+      let paddedFrameIndex = this.paddedFrameIndex;
+
+      let envelopeFrame = this.envelopeFrames.find(ef => ef.frame == paddedFrameIndex);
+      return envelopeFrame.bottom;
+    },
+    paddedFrameIndex(){
+      const paddedNumber = this.frameIndex.toString().padStart(3, "0");
+      // return require(`@/assets/images/envelopeFrames/Envelope_Bottom_${paddedNumber}.png`);
+      return paddedNumber;
     },
     currentFrameSrc() {
-      // debugger
-      const paddedNumber = this.frameIndex.toString().padStart(3, "0");
-      return require(`@/assets/images/envelopeFrames/Envelope_Bottom_${paddedNumber}.png`);
+      
     },
   },
   mounted(){
@@ -152,22 +196,27 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:4000px;
+  height:3000px;
   background-image: url("@/assets/images/background_blue_paper.jpg");
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
 }
 
-.frame-container {
-  width:100%;
-  display:flex;
-  justify-content: center;
-  position: sticky;
-  /* top: 50%; phones */
-  top: 20%; /* computers */ 
-
+.pin-wrapper {
+  position: relative; /* establishes a positioning context */
+     /* or however tall you want the pinned element to be */
 }
+
+.frame-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative; /* NOT sticky */
+  top: auto; /* Remove this */
+  /* top: 50%; phones */
+}
+
 
 .frame-image {
   width: 50%;
