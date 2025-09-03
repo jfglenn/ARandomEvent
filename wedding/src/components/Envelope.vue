@@ -2,8 +2,10 @@
   <div class="envelope-container">
     <img v-if="top" id="top" :src="top" class="layer top-layer"/>
     <img v-if="background" id="background" :src="background" class="layer background-layer"/>
-    <span class="letterWrapper">
-        <img ref="lettertest" id="letter" class="layer letter-layer" :src="letter"/>
+    <span class="letter-wrapper">
+        <!-- <img ref="lettertest" id="letter" class="layer letter-layer" :src="letter"/>
+        <EmbeddedRsvp></EmbeddedRsvp> -->
+        <Letter ref="lettertest" id="letter" class="layer letter-layer"/>
     </span>
        
 
@@ -11,8 +13,8 @@
   </div>
 </template>
 <script>
-import { api } from '@/api.js'
-import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
+import EmbeddedRsvp from './EmbeddedRsvp.vue';
+import Letter from './Letter.vue';
 export default {
     props: {
         top: String,
@@ -20,10 +22,20 @@ export default {
         bottom: String,
         showLetter: Boolean,
     },
+    components:{
+      Letter,
+      EmbeddedRsvp
+    },
     data(){
         return{
-            letter: require(`@/assets/images/envelopeFrames/Envelope_Letter.jpg`)
+            letter: require(`@/assets/images/envelopeFrames/Envelope_Letter.png`)
         }
+    },
+    methods:{
+
+    },
+    mounted(){
+     
     }
     
 }
@@ -59,7 +71,13 @@ export default {
 
 .letter-layer{
     z-index: 3;
-    left: 25%;
-    width:50%;
+    left: 20%;
+    width:60%;
+    margin-top:80%
+}
+
+.letter-wrapper{
+  /* padding-top: 50%; */
+  overflow: hidden;
 }
 </style>

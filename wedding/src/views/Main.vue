@@ -41,7 +41,6 @@ import PhotoPile from '@/components/PhotoPile.vue'
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import EmbeddedRsvp from '@/components/EmbeddedRsvp.vue';
 
 import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
 import Envelope from '@/components/Envelope.vue';
@@ -51,7 +50,6 @@ export default {
   components:{
     PhotoPile,
     NavBar,
-    EmbeddedRsvp,
     Envelope
   },
   data() {
@@ -106,7 +104,7 @@ export default {
           scrollTrigger:{
             trigger: '.frame-scroll-wrapper',
             start: "top top",
-            end: "+=2000",
+            end: "+=1000",
             scrub: true,
             pin: '.pin-wrapper',
             markers: true
@@ -124,10 +122,17 @@ export default {
           }
         });
 
-        timeline.to(this.$refs.envelope.$refs.lettertest, {
-          y: -100,  // adjust how far up you want it to move
-          ease: "none"
-        }, 0); // 👈 '0' means it starts at the same time as the frame animation
+        gsap.to(this.$refs.envelope.$refs.lettertest, {
+          yPercent: -100,  // adjust how far up you want it to move
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".frame-scroll-wrapper",
+            start: "top top",
+            end: "+=1000",  
+            scrub: true,        
+          }
+        }, 0); 
+        
 
 
 
@@ -203,7 +208,7 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:3000px;
+  height:2000px;
   background-image: url("@/assets/images/background_blue_paper.jpg");
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
