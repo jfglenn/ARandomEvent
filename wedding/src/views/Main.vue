@@ -13,7 +13,7 @@
       <div class="frame-scroll-wrapper">
         <div class="pin-wrapper">
           <div class="frame-container">
-            <Envelope class="frame-image" :top="envelopeTop" :background="envelopeBackground" :bottom="envelopeBottom"></Envelope>
+            <Envelope ref="envelope" class="frame-image" :top="envelopeTop" :background="envelopeBackground" :bottom="envelopeBottom" :showLetter="shouldShowLetter"></Envelope>
             <!-- <img :src="paddedFrameIndex" class="frame-image" ref="image"/> -->
             <h1>hi</h1>
           </div>
@@ -59,16 +59,16 @@ export default {
       totalFrames: 10, // Change to match your image count
       frameIndex: 1,
       envelopeFrames: [
-        {frame: '001', top: '', background: '', bottom: this.envelopeBottomSrc('001')},
-        {frame: '002', top: '', background: '', bottom: this.envelopeBottomSrc('002')},
-        {frame: '003', top: '', background: '', bottom: this.envelopeBottomSrc('003')},
-        {frame: '004', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('004')},
-        {frame: '005', top: this.envelopeTopSrc('002'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('005')},
-        {frame: '006', top: this.envelopeTopSrc('003'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('006')},
-        {frame: '007', top: this.envelopeTopSrc('004'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('007')},
-        {frame: '008', top: this.envelopeTopSrc('005'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('008')},
-        {frame: '009', top: this.envelopeTopSrc('006'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('009')},
-        {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010')},
+        {frame: '001', top: '', background: '', bottom: this.envelopeBottomSrc('001'), showLetter: false},
+        {frame: '002', top: '', background: '', bottom: this.envelopeBottomSrc('002'), showLetter: false},
+        {frame: '003', top: '', background: '', bottom: this.envelopeBottomSrc('003'), showLetter: false},
+        {frame: '004', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('004'), showLetter: true},
+        {frame: '005', top: this.envelopeTopSrc('002'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('005'), showLetter: true},
+        {frame: '006', top: this.envelopeTopSrc('003'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('006'), showLetter: true},
+        {frame: '007', top: this.envelopeTopSrc('004'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('007'), showLetter: true},
+        {frame: '008', top: this.envelopeTopSrc('005'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('008'), showLetter: true},
+        {frame: '009', top: this.envelopeTopSrc('006'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('009'), showLetter: true},
+        {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010'), showLetter: true},
       ],
       
     };
@@ -124,10 +124,11 @@ export default {
           }
         });
 
+        timeline.to(this.$refs.envelope.$refs.lettertest, {
+          y: -100,  // adjust how far up you want it to move
+          ease: "none"
+        }, 0); // 👈 '0' means it starts at the same time as the frame animation
 
-        timeline.to('.frame-scroll-wrapper', {
-          // x: 200,
-        }, 0)
 
 
       });
@@ -158,6 +159,12 @@ export default {
 
       let envelopeFrame = this.envelopeFrames.find(ef => ef.frame == paddedFrameIndex);
       return envelopeFrame.bottom;
+    },
+    shouldShowLetter(){
+      let paddedFrameIndex = this.paddedFrameIndex;
+
+      let show = this.envelopeFrames.find(ef => ef.frame == paddedFrameIndex).showLetter;
+      return show;
     },
     paddedFrameIndex(){
       const paddedNumber = this.frameIndex.toString().padStart(3, "0");

@@ -2,6 +2,11 @@
   <div class="envelope-container">
     <img v-if="top" id="top" :src="top" class="layer top-layer"/>
     <img v-if="background" id="background" :src="background" class="layer background-layer"/>
+    <span class="letterWrapper">
+        <img ref="lettertest" id="letter" class="layer letter-layer" :src="letter"/>
+    </span>
+       
+
     <img id="bottom" :src="bottom" class="layer bottom-layer"/>
   </div>
 </template>
@@ -12,9 +17,13 @@ export default {
     props: {
         top: String,
         background: String,
-        bottom: String
+        bottom: String,
+        showLetter: Boolean,
     },
-    data:{
+    data(){
+        return{
+            letter: require(`@/assets/images/envelopeFrames/Envelope_Letter.jpg`)
+        }
     }
     
 }
@@ -41,10 +50,16 @@ export default {
 }
 
 .bottom-layer {
-  z-index: 2;
+  z-index: 4;
 }
 
 .top-layer {
-  z-index: 3;
+  z-index: 2;
+}
+
+.letter-layer{
+    z-index: 3;
+    left: 25%;
+    width:50%;
 }
 </style>
