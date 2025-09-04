@@ -13,7 +13,7 @@
         @touchstart.prevent="startTouch($event, photo.id)"  
       >
       {{ index }}
-        <img :style="index == getDisplayedPhotos.length - 1 ? getLastImageStyle(photo, index) : ''" :src="photo.src" @contextmenu.prevent="preventRightClick"/>
+        <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
 
       </div>
     </transition-group>
