@@ -2,7 +2,7 @@
   <div class="envelope-container">
     <img v-if="top" id="top" :src="top" class="layer top-layer"/>
     <img v-if="background" id="background" :src="background" class="layer background-layer"/>
-    <span id="overflow" class="layer letter-layer" style="height:500px;">
+    <span id="overflow" class="layer letter-layer">
       <span ref="lettertest" class="letter-wrapper layer letter-layer">
         <!-- <img ref="letterBody" id="letter" class="layer letter-layer" :src="letter"/>
         <EmbeddedRsvp ref="letterRsvp"></EmbeddedRsvp> -->
@@ -46,6 +46,39 @@ export default {
 <style scoped>
 #overflow{
     clip-path: polygon(-1000% -1000%, 1000% -1000%, 1000% 100%, -1000% 100%);
+    /* height:500px; */
+    height:500px;
+    background-color:blue;
+}
+
+@media (max-width: 1024px) {
+  #overflow{
+    height:700px;
+  } 
+}
+
+@media (max-width: 820px) {
+  #overflow{
+    height:500px;
+  } 
+}
+
+@media (max-width: 480px) {
+  #overflow{
+      height:300px;
+  }
+}
+
+@media (max-width: 450px) {
+  #overflow{
+      height:350px;
+  }
+}
+
+@media (max-width: 415px) {
+  #overflow{
+      height:300px;
+  }
 }
 
 .envelope-container {
