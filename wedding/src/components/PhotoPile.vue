@@ -62,11 +62,12 @@ export default {
         { id: 23, src: require('@/assets/images/transparents/transparent_bobaReceipt.png') },
         { id: 24, src: require('@/assets/images/transparents/transparent_azalea.png') },
         { id: 25, src: require('@/assets/images/August2025_EngagementPrep.jpg') },
-        { id: 26, src: require('@/assets/images/transparents/transparent_bracelet.png') },
-        { id: 27, src: require('@/assets/images/transparents/transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
-        { id: 28, src: require('@/assets/images/transparents/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') },
-        { id: 29, src: require('@/assets/images/transparents/transparent_LemanceWedding.png') },
-        { id: 30, src: require('@/assets/images/August2025_Proposal.jpg') },
+        { id: 26, src: require('@/assets/images/transparents/transparent_star_pile.png') },
+        { id: 27, src: require('@/assets/images/transparents/transparent_bracelet.png') },
+        { id: 28, src: require('@/assets/images/transparents/transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
+        { id: 29, src: require('@/assets/images/transparents/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') },
+        { id: 30, src: require('@/assets/images/transparents/transparent_LemanceWedding.png') },
+        { id: 31, src: require('@/assets/images/August2025_Proposal.jpg') },
 
       ],
 
