@@ -80,7 +80,7 @@ export default {
 
 .letter-wrapper{
 
-  margin-top:80%;
+  margin-top:90%;
   /* width:100%; */
 
 }

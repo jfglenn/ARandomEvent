@@ -37,4 +37,18 @@ export default {
     margin-top: 40%;
     width: 50%;
 }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .rsvp-wrapper{
+    width: 60%;
+  }
+}
+
+@media (max-width: 480px) {
+  .rsvp-wrapper{
+    width: 70%;
+    margin-top: 35%;
+  }
+}
 </style>

@@ -123,12 +123,12 @@ export default {
         });
 
         gsap.to(this.$refs.envelope.$refs.lettertest, {
-          yPercent: -100,  // adjust how far up you want it to move
-          ease: "none",
+          yPercent: -130,  // adjust how far up you want it to move
+          ease: "power3.in",
           scrollTrigger: {
             trigger: ".frame-scroll-wrapper",
             start: "top top",
-            end: "+=1000",  
+            end: "+=900",  
             scrub: true,        
           }
         }, 0); 
@@ -249,7 +249,7 @@ export default {
 @media (max-width: 768px) {
   .frame-image {
     width: 90%;
-    margin-top:30%;
+    margin-top:40%;
   }
 }
 
