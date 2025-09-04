@@ -2,10 +2,10 @@
   <div class="envelope-container">
     <img v-if="top" id="top" :src="top" class="layer top-layer"/>
     <img v-if="background" id="background" :src="background" class="layer background-layer"/>
-    <span class="letter-wrapper">
-        <!-- <img ref="lettertest" id="letter" class="layer letter-layer" :src="letter"/>
-        <EmbeddedRsvp></EmbeddedRsvp> -->
-        <Letter ref="lettertest" id="letter" class="layer letter-layer"/>
+    <span ref="lettertest" class="letter-wrapper layer letter-layer">
+        <!-- <img ref="letterBody" id="letter" class="layer letter-layer" :src="letter"/>
+        <EmbeddedRsvp ref="letterRsvp"></EmbeddedRsvp> -->
+       <Letter ref="letterBody" id="letter" class=""/>
     </span>
        
 
@@ -59,25 +59,29 @@ export default {
 /* Z-index order */
 .background-layer {
   z-index: 1;
+  pointer-events: none;
 }
 
 .bottom-layer {
   z-index: 4;
+  pointer-events: none;
 }
 
 .top-layer {
   z-index: 2;
+  pointer-events: none;
 }
 
 .letter-layer{
     z-index: 3;
-    left: 20%;
-    width:60%;
-    margin-top:80%
+    
+    
 }
 
 .letter-wrapper{
-  /* padding-top: 50%; */
-  overflow: hidden;
+
+  margin-top:80%;
+  /* width:100%; */
+
 }
 </style>

@@ -50,7 +50,7 @@ export default {
   components:{
     PhotoPile,
     NavBar,
-    Envelope
+    Envelope,
   },
   data() {
     return {
@@ -132,6 +132,17 @@ export default {
             scrub: true,        
           }
         }, 0); 
+
+        // gsap.to(this.$refs.envelope.$refs.letterRsvp, {
+        //   yPercent: -100,  // adjust how far up you want it to move
+        //   ease: "none",
+        //   scrollTrigger: {
+        //     trigger: ".frame-scroll-wrapper",
+        //     start: "top top",
+        //     end: "+=500",  
+        //     scrub: true,        
+        //   }
+        // }, 0); 
         
 
 

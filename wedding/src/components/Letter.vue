@@ -1,31 +1,40 @@
 <template>
   <div class="letter-container">
-    <!-- <img :src="letter" class="letter-img" /> -->
-    <EmbeddedRsvp class="embedded-rsvp" />
+    <!-- Background image -->
+    <img :src="letter" style="width:70%;"/>
+
+    <!-- Absolute overlay -->
+    <div class="rsvp-wrapper">
+      <!-- Your RSVP component -->
+      <EmbeddedRsvp />
+    </div>
   </div>
 </template>
 
 <script>
-import EmbeddedRsvp from './EmbeddedRsvp.vue';
+
+import EmbeddedRsvp from "./EmbeddedRsvp.vue";
 
 export default {
-  components: {
-    EmbeddedRsvp
-  },
+  components: { EmbeddedRsvp },
   data() {
     return {
       letter: require(`@/assets/images/envelopeFrames/Envelope_Letter.png`)
     }
   }
-}
+};
 </script>
 
 <style scoped>
 .letter-container{
-    background-image: url("@/assets/images/envelopeFrames/Envelope_Letter.png");
-    background-size: contain; /* scale image to fit container */
-    background-repeat: no-repeat;
-    /* background-position: top left; */
-    display: inline-block; /* shrink-wrap width to image */
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rsvp-wrapper{
+    position: absolute;
+    margin-top: 40%;
+    width: 50%;
 }
 </style>

@@ -85,7 +85,7 @@ export default {
             return;
           }
       debugger
-          if(guest.rsvpCode == this.guest.rsvpCode){
+          if(guest.info.rsvpCode == this.guest.rsvpCode){
             debugger
             this.guestFound = true;
             this.guestId = guest.id
@@ -124,13 +124,61 @@ export default {
 </script>
 
 <style scoped>
-.rsvp-widget { max-width: 480px; margin: 0 auto; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-.card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-label { display:block; margin-top:12px; font-weight:600; }
-input, select, textarea { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:10px; margin-top:6px; box-sizing: border-box; }
-button { margin-top:16px; padding:10px 14px; border-radius:12px; border:0; background:#111827; color:#fff; cursor:pointer; width: 100%; }
-.error { color:#b91c1c; margin-top:8px; }
-.debug { margin-top:12px; padding:8px; background:#f3f4f6; border-radius:6px; font-size:12px; }
+.rsvp-widget { 
+  margin: 0 auto; 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; 
+  padding: 1rem; /* ensures spacing on mobile edges */
+}
+
+.card { 
+  border: 1px solid #e5e7eb; 
+  border-radius: 12px; 
+  padding: 16px; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+  max-width: 500px;   /* prevents it from being too wide on desktop */
+  width: 100%;        /* ensures it shrinks on mobile */
+  margin: 0 auto;     /* centers the card */
+  box-sizing: border-box;
+}
+
+label { 
+  display:block; 
+  margin-top:12px; 
+  font-weight:600; 
+}
+
+input, select, textarea { 
+  width:100%; 
+  padding:10px; 
+  border:1px solid #d1d5db; 
+  border-radius:10px; 
+  margin-top:6px; 
+  box-sizing: border-box; 
+}
+
+button { 
+  margin-top:16px; 
+  padding:10px 14px; 
+  border-radius:12px; 
+  border:0; 
+  background:#111827; 
+  color:#fff; 
+  cursor:pointer; 
+  width: 100%; 
+}
+
+.error { 
+  color:#b91c1c; 
+  margin-top:8px; 
+}
+
+.debug { 
+  margin-top:12px; 
+  padding:8px; 
+  background:#f3f4f6; 
+  border-radius:6px; 
+  font-size:12px; 
+}
 
 .radio-group { 
   display: flex; 
