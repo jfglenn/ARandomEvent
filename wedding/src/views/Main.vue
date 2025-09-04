@@ -246,7 +246,7 @@ export default {
   display: block;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .frame-image {
     width: 90%;
     margin-top:40%;
