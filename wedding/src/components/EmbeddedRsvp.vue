@@ -1,7 +1,6 @@
 <template>
   <div v-if="!guestFound" class="rsvp-widget">
     <div class="card">
-      <h3>Find your invitation</h3>
       <h4 v-if="showInvitationNotFoundError">Sorry, we could not find your invitation. </h4>
       <form @submit.prevent="authUser">
         <!-- <label>First & Last Name</label>
