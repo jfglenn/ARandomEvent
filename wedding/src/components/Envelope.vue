@@ -47,8 +47,8 @@ export default {
 #overflow{
     clip-path: polygon(-1000% -1000%, 1000% -1000%, 1000% 100%, -1000% 100%);
     /* height:500px; */
-    height:500px;
-    background-color:blue;
+    height:800px;
+    /* background-color:blue; */
 }
 
 @media (max-width: 1024px) {

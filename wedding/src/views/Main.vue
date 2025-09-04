@@ -219,7 +219,7 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:2000px;
+  height:2500px;
   background-image: url("@/assets/images/background_blue_paper.jpg");
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
