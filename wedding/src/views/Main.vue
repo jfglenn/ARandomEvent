@@ -237,14 +237,27 @@ export default {
   justify-content: center;
   position: relative; /* NOT sticky */
   top: auto; /* Remove this */
-  /* top: 50%; phones */
 }
 
 
 .frame-image {
-  width: 50%;
+  width: 55%;
   height: auto;
   display: block;
+}
+
+@media (max-width: 768px) {
+  .frame-image {
+    width: 90%;
+    margin-top:30%;
+  }
+}
+
+@media (max-width: 480px) {
+  .frame-image {
+    width: 100%;
+    margin-top:80%;
+  }
 }
 
 h1{
