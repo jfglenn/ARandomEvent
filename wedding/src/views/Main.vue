@@ -202,7 +202,7 @@ export default {
 </script>
 <style scoped>
 #homeSection{
-    background-image: url('~@/assets/images/background_green_paper.jpg');
+    background-image: url('../assets/images/background_green_paper.jpg');
     overflow: hidden;
     background-repeat:repeat; /* prevents tiling */
     image-rendering: auto;        /* improves rendering */
@@ -220,7 +220,7 @@ export default {
 .frame-scroll-wrapper {
   width: 100%;
   height:2500px;
-  background-image: url("~@/assets/images/background_blue_paper.jpg");
+  background-image: url("../assets/images/background_blue_paper.jpg");
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
