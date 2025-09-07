@@ -202,7 +202,7 @@ export default {
 </script>
 <style scoped>
 #homeSection{
-    background-image: url("@/assets/images/background_green_paper.jpg");
+    background-image: url('~@/assets/images/background_green_paper.jpg');
     overflow: hidden;
     background-repeat:repeat; /* prevents tiling */
     image-rendering: auto;        /* improves rendering */
@@ -246,11 +246,18 @@ export default {
   display: block;
 }
 
-@media (max-width: 1500px) {
+/* @media (max-width: 1024px) {
+  .frame-scroll-wrapper {
+    height:2000px;
+  }
+} */
+
+@media (max-width: 800px) {
   .frame-scroll-wrapper {
     height:2000px;
   }
 }
+
 
 @media (max-width: 1024px) {
   .frame-image {

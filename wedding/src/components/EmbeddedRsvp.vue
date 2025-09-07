@@ -1,10 +1,10 @@
 <template>
-  <div v-if="!guestFound" class="rsvp-widget">
+  <div v-if="false && !guestFound" class="rsvp-widget">
     <div class="card">
       <h4 v-if="showInvitationNotFoundError">Sorry, we could not find your invitation.</h4>
       <form @submit.prevent="authUser">
           
-          <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
+          <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
             <label>Code</label>
             <input v-model.trim="guest.rsvpCode" type="text" placeholder="e.g. SMITH274" required style="margin:0px 5% 0% 5%">
           </span>
@@ -15,16 +15,19 @@
     </div>
   </div>
 
-  <div v-else style="text-align: left;">
+  <div v-else style="text-align: left;" class="rsvp-widget">
+     <h4>Please kindly finalize your RSVP by January 15th, 2026</h4>
     <div class="card">
-      <h3>Please kindly finalize your RSVP by January 15th, 2026</h3>
+     
       <form @submit.prevent="submitRsvp">
+        <!-- <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
+        
+        </span> -->
+        
         <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
           <label>Email</label>
           <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin:0px 5% 0% 5%">
-        </span>
-        
-        <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
+
           <label>Attending</label>
           <div class="radio-group" style="margin:0px 5% 0% 5%">
             <label class="radio-label">
@@ -123,17 +126,20 @@ export default {
 </script>
 
 <style scoped>
+input,
+button,
+input::placeholder,
+textarea::placeholder { 
+  font-family: "JHandwriting";
+  font-style: normal;
+}
 .rsvp-widget { 
-  margin: 0 auto; 
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; 
-  padding: 1rem;
+  margin: 0% 5%; 
+  padding-left: 10%;
+  padding-right: 10%; 
 }
 
 .card { 
-  /* border: 1px solid #e5e7eb;  */
-  /* border-radius: 12px;  */
-  padding: 16px; 
-  /* box-shadow: 0 2px 8px rgba(0,0,0,0.05);  */
   max-width: 500px;
   width: 100%;
   margin: 0 auto;
@@ -157,8 +163,8 @@ h3, h4 {
 input, select, textarea { 
   width:100%; 
   padding:12px; 
-  /* border:1px solid #d1d5db;  */
-  outline: none; /* Removes the default outline */
+  border:1px solid #d1d5db; 
+  /* outline: none; Removes the default outline */
   box-shadow: none; /* Ensures no shadow on focus */
   background: none;
   border: none;
@@ -177,8 +183,11 @@ button {
   background:#111827; 
   color:#fff; 
   cursor:pointer; 
-  width: 100%; 
-  font-size: 1rem;
+  width: 75%; 
+  height:20%;
+  justify-self: center;
+   display: block;
+  /* font-size: 2rem; */
 }
 
 /* Radios */
@@ -186,7 +195,7 @@ button {
   display: flex; 
   gap: 16px; 
   margin-top: 8px; 
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
 }
 
 .radio-label { 
@@ -208,9 +217,9 @@ textarea {
 
 /* Responsive tweaks */
 @media (max-width: 768px) {
-  .card {
+  /* .card {
     padding: 14px;
-  }
+  } */
 }
 
 @media (max-width: 480px) {
