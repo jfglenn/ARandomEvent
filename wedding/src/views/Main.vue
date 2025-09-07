@@ -1,7 +1,7 @@
 <template>
   <div class="scrapbook">
     <NavBar id="navBar" @scrollTo="scrollToSection"></NavBar>
-    <section id="homeSection">
+    <section id="homeSection" :style="{ backgroundImage: `url(${require('@/assets/images/background_green_paper.jpg')})` }">
       <PhotoPile></PhotoPile> 
     </section>
     <section id="filler">
@@ -9,8 +9,8 @@
         <img :src="require('@/assets/images/August2025_EngagementRings.jpg')" style="width:100%"></img>
       </span>
     </section>
-    <section id="rsvpSection"> 
-      <div class="frame-scroll-wrapper">
+    <section id="rsvpSection" >
+      <div class="frame-scroll-wrapper" :style="{ backgroundImage: `url(${require('@/assets/images/background_blue_paper.jpg')})` }">
         <div class="pin-wrapper">
           <div class="frame-container">
             <Envelope ref="envelope" class="frame-image" :top="envelopeTop" :background="envelopeBackground" :bottom="envelopeBottom" :showLetter="shouldShowLetter"></Envelope>
@@ -202,7 +202,7 @@ export default {
 </script>
 <style scoped>
 #homeSection{
-    background-image: url('@/assets/images/background_green_paper.jpg');
+    /* background-image: url('@/assets/images/background_green_paper.jpg'); */
     overflow: hidden;
     background-repeat:repeat; /* prevents tiling */
     image-rendering: auto;        /* improves rendering */
@@ -220,7 +220,7 @@ export default {
 .frame-scroll-wrapper {
   width: 100%;
   height:2500px;
-  background-image: url("@/assets/images/background_blue_paper.jpg");
+  /* background-image: url("@/assets/images/background_blue_paper.jpg"); */
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
