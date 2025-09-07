@@ -67,7 +67,8 @@ export default {
         { id: 28, src: require('@/assets/images/transparents/transparent_August2022_PadreIslandRubenBeachPolaroid.png') },
         { id: 29, src: require('@/assets/images/transparents/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png') },
         { id: 30, src: require('@/assets/images/transparents/transparent_LemanceWedding.png') },
-        { id: 31, src: require('@/assets/images/August2025_Proposal.jpg') },
+        { id: 31, src: require('@/assets/images/July2025_PartyHats.jpg') },
+        { id: 32, src: require('@/assets/images/August2025_Proposal.jpg') },
 
       ],
 

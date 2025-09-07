@@ -21,8 +21,8 @@ export default{
             navLinks: [
                 { id: 'home', src: require('@/assets/images/menu_white/menu_white_jessie_home.png'), href:'#home'},
                 { id: 'rsvp', src: require('@/assets/images/menu_white/menu_white_jessie_rsvp.png'), href:'#rsvp' },
-                { id: 'thebigday', src: require('@/assets/images/menu_white/menu_white_ruben_thebigday.png'), href:'#thebigday' },
-                { id: 'faqs', src: require('@/assets/images/menu_white/menu_white_jessie_faqs.png'), href:'#faqs' },
+                // { id: 'thebigday', src: require('@/assets/images/menu_white/menu_white_ruben_thebigday.png'), href:'#thebigday' },
+                // { id: 'faqs', src: require('@/assets/images/menu_white/menu_white_jessie_faqs.png'), href:'#faqs' },
                 { id: 'registry', src: require('@/assets/images/menu_white/menu_white_ruben_registry.png'), href:'https://www.amazon.com/wedding/share/TheSilvas2026' },
             ],
             activeLink: 'home'

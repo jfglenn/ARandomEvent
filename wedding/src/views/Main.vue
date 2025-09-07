@@ -21,7 +21,7 @@
         
       </div>
     </section>
-    <section id="thebigdaySection">
+    <!-- <section id="thebigdaySection">
       <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque molestie urna sit amet mi lobortis, at faucibus lorem aliquam. Nunc id est ut mi sollicitudin luctus id sit amet velit. Ut efficitur nunc id porttitor scelerisque. Morbi tempus non nibh vitae sollicitudin. Maecenas vel consectetur magna. Etiam blandit at ex vitae auctor. Curabitur a porta nibh, sed dignissim magna.
 
 Mauris pharetra ligula blandit leo malesuada, nec auctor neque vulputate. Duis eget pulvinar leo. In porttitor rhoncus sodales. Sed varius id libero ut tincidunt. Sed congue at tortor non commodo. Maecenas tincidunt luctus est a iaculis. Praesent semper feugiat dolor, nec eleifend dui venenatis et. Praesent auctor nunc vel purus semper, ac eleifend quam placerat. Duis sagittis dignissim luctus. Mauris vitae lacus ligula. Fusce justo dui, suscipit ac nunc nec, elementum gravida est. Cras suscipit dolor sit amet enim interdum, ut porta enim scelerisque. Maecenas eu tortor non mi ultrices volutpat non eu ante. Vivamus et tellus enim. Proin sagittis sagittis lectus, sit amet efficitur sapien interdum a.
@@ -31,7 +31,7 @@ Proin sodales nisl mauris, quis posuere ex porttitor tincidunt. Nam tempor lobor
 Mauris sit amet elit vitae nisl scelerisque imperdiet. Fusce interdum egestas massa, quis bibendum ipsum. Nunc dignissim non nisi vitae tincidunt. Nam sem urna, lobortis vitae maximus non, interdum sit amet erat. Etiam quis tellus ac neque gravida gravida nec ac eros. Vestibulum et metus egestas, eleifend diam sed, tincidunt lacus. Suspendisse nisi massa, pulvinar sit amet nisi vitae, sollicitudin pharetra sem. Maecenas luctus, nunc sit amet congue sodales, arcu sapien lobortis justo, ut aliquam lorem sem quis quam. Curabitur posuere libero et ex posuere elementum. Praesent mattis diam a orci hendrerit, et consectetur enim feugiat.
 
 Sed pulvinar quis diam imperdiet lacinia. Sed purus ipsum, pellentesque eu ante vitae, laoreet eleifend ante. Proin iaculis eros venenatis suscipit consequat. Integer ex ipsum, imperdiet a tempor vitae, sollicitudin ut quam. Praesent at erat et risus tincidunt congue. Proin scelerisque eleifend lacus eget elementum. Mauris sed auctor risus. Suspendisse aliquet ante turpis, a vulputate leo tempor in. Curabitur id auctor turpis. Ut pulvinar, nunc eget tincidunt viverra, enim dui aliquam neque, vitae rhoncus mauris nibh eget leo.</span>
-    </section>
+    </section> -->
   </div>
 </template>
 <script>
@@ -244,6 +244,12 @@ export default {
   width: 55%;
   height: auto;
   display: block;
+}
+
+@media (max-width: 1500px) {
+  .frame-scroll-wrapper {
+    height:2000px;
+  }
 }
 
 @media (max-width: 1024px) {
