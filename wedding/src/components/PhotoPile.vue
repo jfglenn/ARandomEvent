@@ -10,7 +10,7 @@
         class="photo"
         :style="getPhotoStyle(photo, index)"
         @mousedown.prevent="startDrag($event, photo.id)"
-        @touchstart.prevent="startTouch($event, photo.id)"  
+        @touchstart="startTouch($event, photo.id)"  
       >
       {{ index }}
         <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
@@ -339,9 +339,11 @@ export default {
     onTouchMove(event) {
       if (event.touches.length !== 1) return;
 
-      event.preventDefault(); // prevent scrolling while dragging
-      const touch = event.touches[0];
-      this.onDrag({ clientX: touch.clientX, clientY: touch.clientY });
+      if (this.draggingId !== null) {
+        event.preventDefault(); // only stop scrolling while dragging
+        const touch = event.touches[0];
+        this.onDrag({ clientX: touch.clientX, clientY: touch.clientY });
+      }
     },
     endTouch(event) {
       // Just reuse the existing logic
@@ -393,7 +395,7 @@ export default {
   left: 50%;
   transform-origin: center center;
   transition: transform 0.3s ease-out;
-  touch-action: none; /* Prevent scrolling while dragging */
+  /* touch-action: none; Prevent scrolling while dragging */
   user-select: none;  /* Prevent text/image selection */
 }
 
