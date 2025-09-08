@@ -164,9 +164,9 @@ export default {
 
       this.displayedPhotos = []
 
-      let delay = 0;
+      // let delay = 0;
       this.allPhotos.forEach((photo, index) => {   
-        setTimeout(() => {
+        // setTimeout(() => {
           let isLastPhoto = index == this.allPhotos.length - 1
           let x = isLastPhoto ? 0 : this.getCenteredOffsetX();
           let y = isLastPhoto ? 0 : this.getCenteredOffsetY();
@@ -179,8 +179,8 @@ export default {
             rotate: rotation,
 
           });
-        }, delay);
-        delay += 50;
+        // }, delay);
+        // delay += 50;
       });
     },
 
