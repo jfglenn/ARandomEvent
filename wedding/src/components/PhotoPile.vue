@@ -13,7 +13,12 @@
         @touchstart="startTouch($event, photo.id)"  
       >
       <!-- {{ index }} -->
-        <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
+        <!-- <img :src="photo.src" @contextmenu.prevent="preventRightClick"/> -->
+        <picture>
+          <source :srcset="photo.src.replace('.png', '.webp')" type="image/webp" />
+          <source :srcset="photo.src.replace('.png', '.avif')" type="image/avif" />
+          <img :src="photo.src" @contextmenu.prevent="preventRightClick">
+        </picture>
 
       </div>
     </transition-group>
