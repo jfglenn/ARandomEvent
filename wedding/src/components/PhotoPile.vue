@@ -13,7 +13,7 @@
         @touchstart="startTouch($event, photo.id)"  
       >
       <!-- {{ index }} -->
-        <img :src="photo.src" @contextmenu.prevent="preventRightClick" class="transition-opacity"/>
+        <img :src="photo.src" @contextmenu.prevent="preventRightClick"/>
 
       </div>
     </transition-group>
