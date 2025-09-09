@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const inputDir = path.join(__dirname, 'public/images/transparents');
-const outputDir = path.join(__dirname, 'public/images-compressed/transparents');
+const inputDir = path.join(__dirname, 'public/images');
+const outputDir = path.join(__dirname, 'public/images-compressed');
 
 // Create output folder if it doesn't exist
 if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir);
@@ -36,7 +36,7 @@ if (files.length === 0) {
 
       // Convert to WebP
       outputPath = path.join(outputDir, baseName + '.webp');
-      await image.webp({ quality: 80 }).toFile(outputPath);
+      await image.resize({ width: 1920 }).webp({ quality: 80 }).toFile(outputPath);
 
       console.log(`✅ Compressed & converted: ${file} → WebP`);
     } catch (err) {
