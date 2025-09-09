@@ -31,7 +31,7 @@ export default {
     },
     data(){
         return{
-            letter: require(`@/assets/images/envelopeFrames/Envelope_Letter.png`)
+            letter: `/images/envelopeFrames/Envelope_Letter.png`
         }
     },
     methods:{

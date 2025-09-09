@@ -6,7 +6,7 @@
     </section>
     <section id="filler">
       <span style="display:block;overflow:hidden;line-height: 0;">
-        <img :src="require('@/assets/images/August2025_EngagementRings.jpg')" style="width:100%"></img>
+        <img :src="`/images/August2025_EngagementRings.jpg`" style="width:100%"></img>
       </span>
     </section>
     <section id="rsvpSection"> 
@@ -76,13 +76,13 @@ export default {
       'updateUserContext'
     ]),
     envelopeTopSrc(frame){
-      return require(`@/assets/images/envelopeFrames/envelope_top/Envelope_Top_${frame}.png`);
+      return `/images/envelopeFrames/envelope_top/Envelope_Top_${frame}.png`;
     },
     envelopeBackgroundSrc(){
-      return require(`@/assets/images/envelopeFrames/Envelope_Background.png`);
+      return `/images/envelopeFrames/Envelope_Background.png`;
     },
     envelopeBottomSrc(frame){
-      return require(`@/assets/images/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`);
+      return `/images/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`;
     },
     scrollToSection(page) {
       const sectionId = `#${page}Section`
