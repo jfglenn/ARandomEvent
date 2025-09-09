@@ -14,11 +14,30 @@
       >
       <!-- {{ index }} -->
         <!-- <img :src="photo.src" @contextmenu.prevent="preventRightClick"/> -->
-        <picture>
-          <source :srcset="photo.src.replace('.png', '.webp')" type="image/webp" />
-          <source :srcset="photo.src.replace('.png', '.avif')" type="image/avif" />
-          <img :src="photo.src" @contextmenu.prevent="preventRightClick">
-        </picture>
+      <picture>
+        <source
+          v-if="photo.src.endsWith('.png')"
+          :srcset="photo.src.replace('.png', '.webp')"
+          type="image/webp"
+        />
+        <!-- <source
+          v-if="photo.src.endsWith('.png')"
+          :srcset="photo.src.replace('.png', '.avif')"
+          type="image/avif"
+        /> -->
+        <source
+          v-if="photo.src.endsWith('.jpg') || photo.src.endsWith('.jpeg')"
+          :srcset="photo.src.replace(/\.jpe?g$/, '.webp')"
+          type="image/webp"
+        />
+        <!-- <source
+          v-if="photo.src.endsWith('.jpg') || photo.src.endsWith('.jpeg')"
+          :srcset="photo.src.replace(/\.jpe?g$/, '.avif')"
+          type="image/avif"
+        /> -->
+        <img :src="photo.src" @contextmenu.prevent="preventRightClick" />
+      </picture>
+
 
       </div>
     </transition-group>
@@ -42,38 +61,38 @@ export default {
     return {
       // All available photos
       allPhotos: [
-        { id: 1, src: `/images/May2024_BikingDay.jpg` },
-        { id: 2, src: `/images/April2023_ThirdAnniversaryZooSelfie.jpg` },
-        { id: 3, src: `/images/December2021_ZachAndAbbyWeddingGettingReady.jpg` },
-        { id: 4, src: `/images/March2025_LightboxHorsePhotoshoot.jpg` },
-        { id: 5, src: `/images/April2022_SecondAnniversaryKayak.jpg` },
-        { id: 6, src: `/images/January2025_SWM.jpg` },
-        { id: 7, src: `/images/May2023_RubenGraduation.jpg` },
-        { id: 8, src: `/images/August2022_CarSelfie.jpg` },
-        { id: 9, src: `/images/August2022_PadreIsland.jpg` },
-        { id: 10, src: `/images/March2021_PiadaDate.jpg` },
-        { id: 11, src: `/images/December2024_Tannenbomb.jpg` },
-        { id: 12, src: `/images/transparents/transparent_December2024_Christmas.png` },
-        { id: 13, src: `/images/transparents/transparent_October2021_MirrorSelfie.png` },
-        { id: 14, src: `/images/transparents/transparent_letter2.png` },
-        { id: 15, src: `/images/transparents/transparent_chaosWalking.png` },
-        { id: 16, src: `/images/transparents/transparent_June2021_SwimDay.png` },
-        { id: 17, src: `/images/transparents/transparent_November2024_TurkeyHillBlurry.png` },
-        { id: 18, src: `/images/transparents/transparent_piadaReceipt.png` },
-        { id: 19, src: `/images/transparents/transparent_letter1.png` },
-        { id: 20, src: `/images/August2025_EngagementPost.jpg` },
-        { id: 21, src: `/images/transparents/transparent_November2024_TulsaFarmersMarket.png` },
-        { id: 22, src: `/images/transparents/transparent_November2024_TurkeyHill.png` },
-        { id: 23, src: `/images/transparents/transparent_bobaReceipt.png` },
-        { id: 24, src: `/images/transparents/transparent_azalea.png` },
-        { id: 25, src: `/images/August2025_EngagementPrep.jpg` },
-        { id: 26, src: `/images/transparents/transparent_star_pile.png` },
-        { id: 27, src: `/images/transparents/transparent_bracelet.png` },
-        { id: 28, src: `/images/transparents/transparent_August2022_PadreIslandRubenBeachPolaroid.png` },
-        { id: 29, src: `/images/transparents/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png` },
-        { id: 30, src: `/images/transparents/transparent_LemanceWedding.png` },
-        { id: 31, src: `/images/July2025_PartyHats.jpg` },
-        { id: 32, src: `/images/August2025_Proposal.jpg` },
+        { id: 1, src: `/images-compressed/May2024_BikingDay.jpg` },
+        { id: 2, src: `/images-compressed/April2023_ThirdAnniversaryZooSelfie.jpg` },
+        { id: 3, src: `/images-compressed/December2021_ZachAndAbbyWeddingGettingReady.jpg` },
+        { id: 4, src: `/images-compressed/March2025_LightboxHorsePhotoshoot.jpg` },
+        { id: 5, src: `/images-compressed/April2022_SecondAnniversaryKayak.jpg` },
+        { id: 6, src: `/images-compressed/January2025_SWM.jpg` },
+        { id: 7, src: `/images-compressed/May2023_RubenGraduation.jpg` },
+        { id: 8, src: `/images-compressed/August2022_CarSelfie.jpg` },
+        { id: 9, src: `/images-compressed/August2022_PadreIsland.jpg` },
+        { id: 10, src: `/images-compressed/March2021_PiadaDate.jpg` },
+        { id: 11, src: `/images-compressed/December2024_Tannenbomb.jpg` },
+        { id: 12, src: `/images-compressed/transparents/transparent_December2024_Christmas.png` },
+        { id: 13, src: `/images-compressed/transparents/transparent_October2021_MirrorSelfie.png` },
+        { id: 14, src: `/images-compressed/transparents/transparent_letter2.png` },
+        { id: 15, src: `/images-compressed/transparents/transparent_chaosWalking.png` },
+        { id: 16, src: `/images-compressed/transparents/transparent_June2021_SwimDay.png` },
+        { id: 17, src: `/images-compressed/transparents/transparent_November2024_TurkeyHillBlurry.png` },
+        { id: 18, src: `/images-compressed/transparents/transparent_piadaReceipt.png` },
+        { id: 19, src: `/images-compressed/transparents/transparent_letter1.png` },
+        { id: 20, src: `/images-compressed/August2025_EngagementPost.jpg` },
+        { id: 21, src: `/images-compressed/transparents/transparent_November2024_TulsaFarmersMarket.png` },
+        { id: 22, src: `/images-compressed/transparents/transparent_November2024_TurkeyHill.png` },
+        { id: 23, src: `/images-compressed/transparents/transparent_bobaReceipt.png` },
+        { id: 24, src: `/images-compressed/transparents/transparent_azalea.png` },
+        { id: 25, src: `/images-compressed/August2025_EngagementPrep.jpg` },
+        { id: 26, src: `/images-compressed/transparents/transparent_star_pile.png` },
+        { id: 27, src: `/images-compressed/transparents/transparent_bracelet.png` },
+        { id: 28, src: `/images-compressed/transparents/transparent_August2022_PadreIslandRubenBeachPolaroid.png` },
+        { id: 29, src: `/images-compressed/transparents/transparent_August2022_PadreIslandRubenAndJessieBeachPolaroid.png` },
+        { id: 30, src: `/images-compressed/transparents/transparent_LemanceWedding.png` },
+        { id: 31, src: `/images-compressed/July2025_PartyHats.jpg` },
+        { id: 32, src: `/images-compressed/August2025_Proposal.jpg` },
 
       ],
 
