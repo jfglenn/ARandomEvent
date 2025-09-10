@@ -85,14 +85,22 @@ export default {
       return `/images-compressed/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`;
     },
     scrollToSection(page) {
-      const sectionId = `#${page}Section`
-      // const pageSectionElement = document.getElementById(sectionId);
-      // const rect = pageSectionElement.getBoundingClientRect();
-      // const elYPos = rect.top + window.scrollY
+      const sectionId = `${page}Section`; // Remove the # here
+      const targetElement = document.getElementById(sectionId);
+      
+      if (!targetElement) {
+        console.warn(`Section ${sectionId} not found`);
+        return;
+      }
 
+      // Method 1: Use element-based scrolling (recommended)
       gsap.to(window, {
         duration: 1,
-        scrollTo: { y: sectionId, autoKill: true },
+        scrollTo: { 
+          y: targetElement,  // Pass the element directly instead of selector
+          autoKill: true,
+          offsetY: 0  // Adjust if you have fixed headers
+        },
         ease: "power1.out",
       });
     },
