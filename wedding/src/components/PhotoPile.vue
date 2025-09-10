@@ -2,7 +2,7 @@
   <div class="collage-container">
     
     <!-- Animated group of photos using transition-group -->
-    <transition-group name="photo" tag="div" class="photo-group">
+    <div name="photo" class="photo-group">
       <!-- Render each photo with position and drag handlers -->
       <div
         v-for="(photo, index) in getDisplayedPhotos"
@@ -29,7 +29,7 @@
 
 
       </div>
-    </transition-group>
+    </div>
 
     <div v-if="lightboxActive" class="lightbox" @click="closeLightbox">
       <img
@@ -132,6 +132,7 @@ export default {
       this.isZoomed = !this.isZoomed;
     },
     focusOnPhoto(imgId){
+      console.log(imgId)
       if(this.focusedId == imgId)
         this.openLightbox();
 
@@ -176,22 +177,16 @@ export default {
       this.displayedPhotos = []
 
       // let delay = 0;
-      this.allPhotos.forEach((photo, index) => {   
-        // setTimeout(() => {
-          let isLastPhoto = index == this.allPhotos.length - 1
-          let x = isLastPhoto ? 0 : this.getCenteredOffsetX();
-          let y = isLastPhoto ? 0 : this.getCenteredOffsetY();
-          let rotation = isLastPhoto ? 0 : this.getRandomRotation();
 
-          this.displayedPhotos.push({
-            ...photo,
-            x: x,
-            y: y,
-            rotate: rotation,
-
-          });
-        // }, delay);
-        // delay += 50;
+      const centerPhotoId = 32; // whichever you want
+      this.allPhotos.forEach(photo => {
+        const isCenter = photo.id === centerPhotoId;
+        this.displayedPhotos.push({
+          ...photo,
+          x: isCenter ? 0 : this.getCenteredOffsetX(),
+          y: isCenter ? 0 : this.getCenteredOffsetY(),
+          rotate: isCenter ? 0 : this.getRandomRotation(),
+        });
       });
     },
 
@@ -247,28 +242,14 @@ export default {
       this.displayedPhotos.forEach(p => {
         if (p.id !== clickedId && p.zIndex > oldZ) {
           p.zIndex -= 1;
+        
         }
       });
-    },
-    getLastImageStyle(currentPhoto, index){
-      if(!currentPhoto)
-        return ''
-
-      const isFocused = this.focusedId == currentPhoto.id;
-      const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
-
-      return {
-          zIndex: currentPhoto.zIndex,
-          width: `50vh`,
-          maxWidth: `500px`,
-      }
     },
     // Compute the style used to position each photo
     getPhotoStyle(currentPhoto, index) {
       const isFocused = this.focusedId == currentPhoto.id;
-      
       const isDraggingCurrentPhoto = this.draggingId === currentPhoto.id;
-      const isLastPhoto = index = this.displayedPhotos.length - 1;
 
       return {
         // (-50%, -50%) simulates center origin of img, not top left origin
@@ -347,6 +328,7 @@ export default {
 
       // write final x/y back to Vue data (single update)
       const idx = this.getPhotoIndexFromId(this.activePointer.photoId);
+
       if (idx !== -1) {
         const photo = this.displayedPhotos[idx];
         this.$set(this.displayedPhotos, idx, {
@@ -360,7 +342,7 @@ export default {
       // If there was no change in mouse position,
       // user simply clicked the photo to see it better, 
       // not drug/moved it.
-      if(dx == 0 || dy == 0)
+      if(dx == 0 && dy == 0)
         this.focusOnPhoto(this.activePointer.photoId)
 
       // remove the inline transform so Vue's computed style takes over
