@@ -85,25 +85,56 @@ export default {
       return `/images-compressed/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`;
     },
     scrollToSection(page) {
-      const sectionId = `${page}Section`; // Remove the # here
-      const targetElement = document.getElementById(sectionId);
-      
-      if (!targetElement) {
-        console.warn(`Section ${sectionId} not found`);
-        return;
-      }
+  const sectionId = `${page}Section`; // Remove the # here
+  const targetElement = document.getElementById(sectionId);
+  
+  if (!targetElement) {
+    console.warn(`Element with ID ${sectionId} not found`);
+    return;
+  }
 
-      // Method 1: Use element-based scrolling (recommended)
-      gsap.to(window, {
-        duration: 1,
-        scrollTo: { 
-          y: targetElement,  // Pass the element directly instead of selector
-          autoKill: true,
-          offsetY: 0  // Adjust if you have fixed headers
-        },
-        ease: "power1.out",
+  // Check if this is a mobile device
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+  
+  if (isMobile) {
+    // For mobile: Use native scrollIntoView with fallback
+    try {
+      // First try the modern approach
+      targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest'
       });
-    },
+      
+      // Fallback for older mobile browsers
+      setTimeout(() => {
+        const rect = targetElement.getBoundingClientRect();
+        const elementTop = rect.top + window.pageYOffset;
+        
+        // Use native smooth scroll if GSAP doesn't work
+        if (Math.abs(window.pageYOffset - elementTop) > 50) {
+          window.scrollTo({
+            top: elementTop,
+            behavior: 'smooth'
+          });
+        }
+      }, 100);
+      
+    } catch (error) {
+      // Ultimate fallback - instant scroll
+      const rect = targetElement.getBoundingClientRect();
+      const elementTop = rect.top + window.pageYOffset;
+      window.scrollTo(0, elementTop);
+    }
+  } else {
+    // For desktop: Use GSAP as before
+    gsap.to(window, {
+      duration: 1,
+      scrollTo: { y: `#${sectionId}`, autoKill: true },
+      ease: "power1.out",
+    });
+  }
+},
     initScrollAnimation() {
       this.$nextTick(() => {
         const obj = { frame: 1 };
