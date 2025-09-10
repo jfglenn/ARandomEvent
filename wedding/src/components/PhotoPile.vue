@@ -7,10 +7,9 @@
       <div
         v-for="(photo, index) in getDisplayedPhotos"
         :key="photo.id"
-        class="photo"
+        class="photo animate"           
         :style="getPhotoStyle(photo, index)"
-        @mousedown.prevent="startDrag($event, photo.id)"
-        @touchstart="startTouch($event, photo.id)"  
+        @pointerdown.prevent="startPointer($event, photo.id)"
       >
       <!-- {{ index }} -->
         <!-- <img :src="photo.src" @contextmenu.prevent="preventRightClick"/> -->
@@ -20,21 +19,11 @@
           :srcset="photo.src.replace('.png', '.webp')"
           type="image/webp"
         />
-        <!-- <source
-          v-if="photo.src.endsWith('.png')"
-          :srcset="photo.src.replace('.png', '.avif')"
-          type="image/avif"
-        /> -->
         <source
           v-if="photo.src.endsWith('.jpg') || photo.src.endsWith('.jpeg')"
           :srcset="photo.src.replace(/\.jpe?g$/, '.webp')"
           type="image/webp"
         />
-        <!-- <source
-          v-if="photo.src.endsWith('.jpg') || photo.src.endsWith('.jpeg')"
-          :srcset="photo.src.replace(/\.jpe?g$/, '.avif')"
-          type="image/avif"
-        /> -->
         <img @load="photo.loading = false" :src="photo.src" @contextmenu.prevent="preventRightClick" />
       </picture>
 
@@ -99,6 +88,7 @@ export default {
       // Photos shown on screen with position and rotation
       displayedPhotos: [],
       draggingId: null,
+      activePointer: null,
       dragStart: { x: 0, y: 0 },
       dragEnd: { x: 0, y: 0},
       offsetsStart: { x: 0, y: 0 },
@@ -111,20 +101,17 @@ export default {
   },
   mounted() {
     this.animatePhotos(); // Begin photo appearance
-    window.addEventListener("mousemove", this.onDrag);
-    window.addEventListener("mouseup", this.endDrag);
-
-    window.addEventListener("touchmove", this.onTouchMove, { passive: false });
-    window.addEventListener("touchend", this.endTouch);
+    window.addEventListener('pointermove', this.onPointerMove, { passive: false });
+    window.addEventListener('pointerup', this.endPointer);
+    window.addEventListener('pointercancel', this.endPointer);
   },
   created(){
     this.initPhotos();
   },
   beforeDestroy() {
-    window.removeEventListener("mousemove", this.onDrag);
-    window.removeEventListener("mouseup", this.endDrag);
-    window.removeEventListener("touchmove", this.onTouchMove);
-    window.removeEventListener("touchend", this.endTouch);
+ window.removeEventListener('pointermove', this.onPointerMove);
+    window.removeEventListener('pointerup', this.endPointer);
+    window.removeEventListener('pointercancel', this.endPointer);
   },
   computed:{
     getDisplayedPhotos(){
@@ -290,69 +277,99 @@ export default {
         cursor: isDraggingCurrentPhoto ? 'grabbing' : (isFocused ? 'zoom-in' : 'grab'),
       };
     },
+    // Called on pointerdown (mouse or touch)
+    startPointer(event, photoId) {
+      const idx = this.getPhotoIndexFromId(photoId);
+      if (idx === -1) return;
+      const photo = this.displayedPhotos[idx];
 
-    // Begin dragging a photo
-    startDrag(event, id) {
-      // 1. Get photo data
-      const tgtIndex = this.getPhotoIndexFromId(id);
-      const tgtPhoto = this.getPhotoById(id);
+      // start drag state
+      this.draggingId = photoId;
+      this.activePointer = {
+        pointerId: event.pointerId,
+        photoId,
+        el: event.currentTarget,
+        startX: event.clientX,
+        startY: event.clientY,
+        offsetX: photo.x,
+        offsetY: photo.y,
+        rotate: photo.rotate,
+      };
 
-      // If photo hasn't been positioned yet, abort
-      if (typeof tgtPhoto.x !== 'number' || typeof tgtPhoto.y !== 'number') return;
+      // bring to front
+      this.bringToFront(photoId);
 
-      // 2. Init dragging data
-      this.draggingId = id;
-      this.dragStart = { x: event.clientX, y: event.clientY };
-      this.offsetsStart = { x: tgtPhoto.x, y: tgtPhoto.y };
+      // capture pointer so we continue to get events outside the element
+      try { event.currentTarget.setPointerCapture(event.pointerId); } catch (e) { /* ignore */ }
 
-      // 3. Bring the clicked/dragged photo to the top of the pile
-      this.bringToFront(this.draggingId);
-
-      // 4. Set the x and y display data to current photo position
-      this.$set(this.displayedPhotos, tgtIndex, {
-        ...tgtPhoto,
-        x: tgtPhoto.x,
-        y: tgtPhoto.y,
-      });
+      // disable transition while dragging (so immediate follow)
+      this.activePointer.el.classList.remove('animate');
     },
-    // Handle drag movement
-    onDrag(event) {
-      if (this.draggingId == null) return;
+    // pointermove handler — updates element transform directly (very fast)
+    onPointerMove(event) {
+      if (!this.activePointer) return;
+      if (event.pointerId !== this.activePointer.pointerId) return;
 
-      requestAnimationFrame(() => {
-        const dx = event.clientX - this.dragStart.x;
-        const dy = event.clientY - this.dragStart.y;
+      // stop page scroll while dragging
+      event.preventDefault();
 
-        const index = this.displayedPhotos.findIndex((p) => p.id === this.draggingId);
-        if (index === -1) return;
+      const dx = event.clientX - this.activePointer.startX;
+      const dy = event.clientY - this.activePointer.startY;
 
-        const photo = this.displayedPhotos[index];
-        this.$set(this.displayedPhotos, index, {
+      const newX = this.activePointer.offsetX + dx;
+      const newY = this.activePointer.offsetY + dy;
+
+      // write directly to DOM for best perf
+      const el = this.activePointer.el;
+      el.style.transform = `translate(-50%, -50%) translate(${newX}px, ${newY}px) rotate(${this.activePointer.rotate}deg)`;
+    },
+
+    // pointerup/pointercancel handler — write back final position to Vue state
+    endPointer(event) {
+      if (!this.activePointer) return;
+      // If pointerId present, ensure it's the same pointer (some browsers call up with no id)
+      if (typeof event.pointerId !== 'undefined' && event.pointerId !== this.activePointer.pointerId) {
+        return;
+      }
+
+      // compute final coords (fall back to zero delta if missing)
+      const dx = (typeof event.clientX === 'number') ? (event.clientX - this.activePointer.startX) : 0;
+      const dy = (typeof event.clientY === 'number') ? (event.clientY - this.activePointer.startY) : 0;
+
+      const finalX = this.activePointer.offsetX + dx;
+      const finalY = this.activePointer.offsetY + dy;
+
+      // release pointer capture
+      try { this.activePointer.el.releasePointerCapture(this.activePointer.pointerId); } catch(e) {}
+
+      // re-enable transitions so it can animate to its final computed style if desired
+      this.activePointer.el.classList.add('animate');
+
+      // write final x/y back to Vue data (single update)
+      const idx = this.getPhotoIndexFromId(this.activePointer.photoId);
+      if (idx !== -1) {
+        const photo = this.displayedPhotos[idx];
+        this.$set(this.displayedPhotos, idx, {
           ...photo,
-          x: this.offsetsStart.x + dx,
-          y: this.offsetsStart.y + dy,
+          x: finalX,
+          y: finalY,
         });
-      });
-    },
+      }
 
-
-    // End dragging
-    endDrag(event) {
-      this.dragEnd.x = event.clientX;
-      this.dragEnd.y = event.clientY;
-      let tgtPhoto = this.draggingId;
-
-      this.draggingId = null;
-      // debugger;
-      
-      let xDelta = this.dragEnd.x - this.dragStart.x;
-      let yDelta = this.dragEnd.y - this.dragStart.y;
 
       // If there was no change in mouse position,
       // user simply clicked the photo to see it better, 
       // not drug/moved it.
-      if(xDelta == 0 || yDelta == 0)
-        this.focusOnPhoto(tgtPhoto)
+      if(dx == 0 || dy == 0)
+        this.focusOnPhoto(this.activePointer.photoId)
+
+      // remove the inline transform so Vue's computed style takes over
+      // (do this after state set so the element ends up using the same transform via Vue)
+      this.activePointer.el.style.transform = '';
+
+      // clear drag state
+      this.activePointer = null;
+      this.draggingId = null;
     },
     startTouch(event, id) {
       if (event.touches.length !== 1) return;
@@ -418,10 +435,16 @@ export default {
   top: 50%;
   left: 50%;
   transform-origin: center center;
-  transition: transform 0.3s ease-out;
-  /* touch-action: none; Prevent scrolling while dragging */
-  user-select: none;  /* Prevent text/image selection */
+  user-select: none;
+  touch-action: none;      /* IMPORTANT: prevents browser scroll/gesture while dragging */
+  will-change: transform;  /* hint to the browser for GPU compositing */
 }
+
+/* transition only when the element has .animate */
+.photo.animate {
+  transition: transform 0.18s cubic-bezier(.2,.9,.3,1);
+}
+
 
 .photo img {
   width: 20vw;         /* Responsive size */
