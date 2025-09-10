@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const inputDir = path.join(__dirname, 'public/images/transparents');
-const outputDir = path.join(__dirname, 'public/images-compressed/transparents');
+const inputDir = path.join(__dirname, 'public/images/envelopeFrames/envelope_top');
+const outputDir = path.join(__dirname, 'public/images-compressed/envelopeFrames/envelope_top');
 
 // Create output folder if it doesn't exist
 if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir);

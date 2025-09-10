@@ -76,13 +76,13 @@ export default {
       'updateUserContext'
     ]),
     envelopeTopSrc(frame){
-      return `/images/envelopeFrames/envelope_top/Envelope_Top_${frame}.png`;
+      return `/images-compressed/envelopeFrames/envelope_top/Envelope_Top_${frame}.png`;
     },
     envelopeBackgroundSrc(){
-      return `/images/envelopeFrames/Envelope_Background.png`;
+      return `/images-compressed/envelopeFrames/Envelope_Background.png`;
     },
     envelopeBottomSrc(frame){
-      return `/images/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`;
+      return `/images-compressed/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`;
     },
     scrollToSection(page) {
       const sectionId = `#${page}Section`

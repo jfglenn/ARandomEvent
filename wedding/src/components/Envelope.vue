@@ -31,7 +31,6 @@ export default {
     },
     data(){
         return{
-            letter: `/images/envelopeFrames/Envelope_Letter.png`
         }
     },
     methods:{
