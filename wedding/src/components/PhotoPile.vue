@@ -442,7 +442,8 @@ export default {
 
 /* transition only when the element has .animate */
 .photo.animate {
-  transition: transform 0.18s cubic-bezier(.2,.9,.3,1);
+  /* transition: transform 0.18s cubic-bezier(.2,.9,.3,1); */
+  transition: transform 0.3s ease-out;
 }
 
 
