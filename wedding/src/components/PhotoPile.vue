@@ -178,7 +178,7 @@ export default {
 
       // let delay = 0;
 
-      const centerPhotoId = 32; // whichever you want
+      const centerPhotoId = 27; // whichever you want
       this.allPhotos.forEach(photo => {
         const isCenter = photo.id === centerPhotoId;
         this.displayedPhotos.push({
