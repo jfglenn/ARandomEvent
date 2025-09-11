@@ -170,7 +170,7 @@ export default {
           scrollTrigger: {
             trigger: ".frame-scroll-wrapper",
             start: "top top",
-            end: "+=900",  
+            end: "+=800",  
             scrub: true,        
           }
         }, 0); 
@@ -262,7 +262,7 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:2500px;
+  height:1500px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
   background-color: var(--clr-light-green);
   background-repeat:repeat; /* prevents tiling */
@@ -298,7 +298,7 @@ export default {
 
 @media (max-width: 800px) {
   .frame-scroll-wrapper {
-    height:2000px;
+    height:1500px;
   }
 }
 
@@ -313,7 +313,8 @@ export default {
 @media (max-width: 480px) {
   .frame-image {
     width: 100%;
-    margin-top:80%;
+    margin-top:30%;
+    height:100px;
   }
 }
 
