@@ -20,6 +20,15 @@ body {
 
 @layer main {
   :root {
+    --clr-beige: #EEDCA8;
+    --clr-sage-green: #EBEED0;
+    --clr-beige-grey: #C7B68E;
+    --clr-light-green: #A3B76C;
+    --clr-moss-green: #978C46;
+    --clr-pea-green: #D1BC45;
+    --clr-peony-orange: #C89130;
+    --clr-daisy-yellow: #D4AE18;
+  
     --clr-white: #fff;
     --clr-black: #000;
     --clr-transparent: rgba(255, 255, 255, 0);

@@ -21,6 +21,9 @@
         
       </div>
     </section>
+    <section id="faqs">
+
+    </section>
     <!-- <section id="thebigdaySection">
       <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque molestie urna sit amet mi lobortis, at faucibus lorem aliquam. Nunc id est ut mi sollicitudin luctus id sit amet velit. Ut efficitur nunc id porttitor scelerisque. Morbi tempus non nibh vitae sollicitudin. Maecenas vel consectetur magna. Etiam blandit at ex vitae auctor. Curabitur a porta nibh, sed dignissim magna.
 
@@ -241,7 +244,8 @@ export default {
 </script>
 <style scoped>
 #homeSection{
-    background-image: url("/images/background_green_paper.jpg");
+    /* background-image: url("/images/background_green_paper.jpg"); */
+    background-color: var(--clr-beige);
     overflow: hidden;
     background-repeat:repeat; /* prevents tiling */
     image-rendering: auto;        /* improves rendering */
@@ -259,7 +263,8 @@ export default {
 .frame-scroll-wrapper {
   width: 100%;
   height:2500px;
-  background-image: url("/images/background_blue_paper.jpg");
+  /* background-image: url("/images/background_blue_paper.jpg"); */
+  background-color: var(--clr-light-green);
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
