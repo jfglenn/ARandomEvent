@@ -306,7 +306,7 @@ export default {
 @media (max-width: 1024px) {
   .frame-image {
     width: 90%;
-    margin-top:40%;
+    /* margin-top:40%; */
   }
 }
 
