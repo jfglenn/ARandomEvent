@@ -1,5 +1,5 @@
 <template>
-  <div v-if="false && !guestFound" class="rsvp-widget">
+  <div v-if="!guestFound" class="rsvp-widget">
     <div class="card">
       <h4 v-if="showInvitationNotFoundError">Sorry, we could not find your invitation.</h4>
       <form @submit.prevent="authUser">
