@@ -47,7 +47,7 @@ export default {
     clip-path: polygon(-1000% -1000%, 1000% -1000%, 1000% 100%, -1000% 100%);
     /* height:500px; */
     height:750px;
-    background-color:blue;
+    /* background-color:blue; */
 }
 
 @media (max-width: 1024px) {
