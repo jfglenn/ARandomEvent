@@ -146,7 +146,7 @@ export default {
           scrollTrigger:{
             trigger: '.frame-scroll-wrapper',
             start: "top top",
-            end: "+=1000",
+            end: "+=900",
             scrub: true,
             pin: '.pin-wrapper',
             markers: true
@@ -262,7 +262,7 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:1500px;
+  height:2500px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
   background-color: var(--clr-light-green);
   background-repeat:repeat; /* prevents tiling */
@@ -306,7 +306,7 @@ export default {
 @media (max-width: 1024px) {
   .frame-image {
     width: 90%;
-    /* margin-top:40%; */
+    margin-top:40%;
   }
 }
 

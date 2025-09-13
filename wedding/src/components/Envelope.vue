@@ -46,7 +46,7 @@ export default {
 #overflow{
     clip-path: polygon(-1000% -1000%, 1000% -1000%, 1000% 100%, -1000% 100%);
     /* height:500px; */
-    height:750px;
+    height:800px;
     /* background-color:blue; */
 }
 
@@ -82,7 +82,7 @@ export default {
 
 .envelope-container {
   position: relative;
-  /* margin-top:5%; */
+  margin-top:5%;
   
 }
 
