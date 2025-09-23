@@ -22,7 +22,7 @@
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
-        <span><b>Plus one: </b>{{ guest.plusOneName ? guest.plusOneName : "N/A" }}</span>
+        <span v-if="guest.reservedSeats > 1"><b>Plus one: </b>{{ guest.plusOneName ? guest.plusOneName : "N/A" }}</span>
       </span>
       <button style="justify-self: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
       
