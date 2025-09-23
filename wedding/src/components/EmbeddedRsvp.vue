@@ -16,46 +16,61 @@
   </div>
 
   <div v-else style="text-align: left;" class="rsvp-widget">
-     <h4>Please kindly finalize your RSVP by January 15th, 2026</h4>
-    <div class="card">
-     
-      <form @submit.prevent="submitRsvp">
-        <!-- <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
-        
-        </span> -->
-        
-        <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
-          <label>Email</label>
-          <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin:0px 5% 0% 5%">
+    <template v-if="showSubmissionSummary">
+      <h4>{{ guest.isAttending ? "As the date gets closer, please check your email for any last minute updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
+      <span style="display:flex;flex-direction: column;">
+        <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
+        <span><b>Email: </b>{{ guest.email }}</span>
+        <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
+        <span><b>Plus one: </b>{{ guest.plusOneName ? guest.plusOneName : "N/A" }}</span>
+      </span>
+      <button style="justify-self: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
+      
 
-          <label>Attending</label>
-          <div class="radio-group" style="margin:0px 5% 0% 5%">
-            <label class="radio-label">
-              <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required>
-              <span>Yes</span>
-            </label>
-            <label class="radio-label">
-              <input v-model="guest.isAttending" type="radio" :value="false" name="attending">
-              <span>No</span>
-            </label>
+
+    </template>
+    <template v-else>
+      <h4>We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by January 15th, 2026</h4>
+      <div class="card">
+      
+        <form @submit.prevent="submitRsvp">
+          <!-- <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
+          
+          </span> -->
+          
+          <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
+            <label>Email</label>
+            <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin:0px 5% 0% 5%">
+
+            <label>Attending</label>
+            <div class="radio-group" style="margin:0px 5% 0% 5%">
+              <label class="radio-label">
+                <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required>
+                <span>Yes</span>
+              </label>
+              <label class="radio-label">
+                <input v-model="guest.isAttending" type="radio" :value="false" name="attending">
+                <span>No</span>
+              </label>
+            </div>
+          </span>
+
+          <div v-if="guest.isAttending">
+            <template v-if="guest.reservedSeats > 1">
+              <label>We have reserved {{ guest.reservedSeats }} seat(s) in your honor</label>
+              <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
+                <label>Name of Plus One</label>
+                <input v-model="guest.plusOneName" type="text" style="margin:0px 5% 0% 5%">
+              </span>
+            
+            
+            </template>
           </div>
-        </span>
 
-        <div v-if="guest.isAttending">
-          <template v-if="guest.reservedSeats > 1">
-            <label>We have reserved {{ guest.reservedSeats }} seat(s) in your honor</label>
-            <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
-              <label>Name of Plus One</label>
-              <input v-model="guest.plusOneName" type="text" style="margin:0px 5% 0% 5%">
-            </span>
-           
-           
-          </template>
-        </div>
-
-        <button type="submit">Submit RSVP</button>
-      </form>
-    </div>
+          <button type="submit">Submit RSVP</button>
+        </form>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -77,6 +92,7 @@ export default {
       },
       showInvitationNotFoundError: false,
       guestFound: false,
+      showSubmissionSummary: true,
     }
   },
   computed:{
@@ -117,6 +133,7 @@ export default {
     async submitRsvp(){
       try{
         await api.updateGuest(this.getGuestDocumentId, this.guest)
+        this.showSubmissionSummary = true;
       } catch (error) {
         console.error('Error updating rsvp: ', error)
       }
