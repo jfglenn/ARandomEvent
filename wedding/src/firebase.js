@@ -1,6 +1,13 @@
 // firebase.js
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+
+if (window.location.hostname === "localhost") {
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+}
+
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyAePid-uRzv52uiPKBnraLyHsOZGVpYxZo",
@@ -12,8 +19,13 @@ const firebaseConfig = {
   measurementId: "G-BLZVKP24HN"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
+
+// initialize App Check BEFORE using Firestore:
+const appCheck = initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider(process.env.VUE_APP_RECAPTCHA_SITE_KEY), // public site key
+  isTokenAutoRefreshEnabled: true
+});
 
 // Initialize Firestore and export it
 export const db = getFirestore(app);

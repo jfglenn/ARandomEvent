@@ -10,6 +10,8 @@ import {
   updateDoc
 } from 'firebase/firestore'
 
+const APP_SECRET = process.env.GOOGLE_FIREBASE_SECRET_KEY;
+
 export const api = {
   async getGuests() {
     try {
@@ -40,6 +42,13 @@ export const api = {
   },
    async getGuestByRsvpCode(rsvpCode) {
     try {
+      console.log('=== DEBUG INFO ===');
+console.log('Origin:', window.location.origin);
+console.log('Hostname:', window.location.hostname);
+console.log('Port:', window.location.port);
+console.log('Protocol:', window.location.protocol);
+console.log('Full URL:', window.location.href);
+
       console.log("Searching for RSVP code:", rsvpCode);
       
       const guestsRef = collection(db, "Guests");
