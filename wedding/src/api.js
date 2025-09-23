@@ -10,8 +10,6 @@ import {
   updateDoc
 } from 'firebase/firestore'
 
-const APP_SECRET = process.env.GOOGLE_FIREBASE_SECRET_KEY;
-
 export const api = {
   async getGuests() {
     try {
