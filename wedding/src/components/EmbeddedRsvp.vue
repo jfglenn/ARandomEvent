@@ -1,4 +1,5 @@
 <template>
+  <!-- Initial form shown - enter RSVP code -->
   <div v-if="!guestFound" class="rsvp-widget">
     <div class="card">
       <h4 v-if="showInvitationNotFoundError">Sorry, we could not find your invitation.</h4>
@@ -9,14 +10,19 @@
             <input v-model.trim="guest.rsvpCode" type="text" placeholder="e.g. SMITH274" required style="margin:0px 5% 0% 5%">
           </span>
         
-       
         <button>Continue</button>
       </form>
     </div>
   </div>
 
+  <!-- guest found -->
   <div v-else style="text-align: left;" class="rsvp-widget">
-    <template v-if="showSubmissionSummary">
+    <!-- Error during submission-->
+    <template v-if="showSubmissionError">
+      <p>Something went wrong during your submission. Refresh the page and try again. If the issue persists, contact us at thesilvas2026@gmail.com</p>
+    </template>
+    <!-- summary RSVP page-->
+    <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
       <h4>{{ guest.isAttending ? "As the date gets closer, please check your email for any last minute updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
       <span style="display:flex;flex-direction: column;">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
@@ -25,10 +31,8 @@
         <span v-if="guest.reservedSeats > 1"><b>Plus one: </b>{{ guest.plusOneName ? guest.plusOneName : "N/A" }}</span>
       </span>
       <button style="justify-self: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
-      
-
-
     </template>
+    <!-- form input -->
     <template v-else>
       <h4>We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by January 15th, 2026</h4>
       <div class="card">
@@ -89,10 +93,12 @@ export default {
         isAttending: false,
         plusOneName: '',
         reservedSeats: false,
+        hasMadeFirstSubmission: false
       },
       showInvitationNotFoundError: false,
       guestFound: false,
       showSubmissionSummary: true,
+      showSubmissionError: false,
     }
   },
   computed:{
@@ -125,6 +131,7 @@ export default {
           this.guest.isAttending = !!guestInfo.isAttending;
           this.guest.plusOneName = guestInfo.plusOneName || '';
           this.guest.reservedSeats = guestInfo.reservedSeats || 1;
+          this.guest.hasMadeFirstSubmission = guestInfo.hasMadeFirstSubmission || false;
         }
       } catch (error) {
         console.error('Error fetching users:', error)
@@ -133,10 +140,11 @@ export default {
     async submitRsvp(){
       try{
         await api.updateGuest(this.getGuestDocumentId, this.guest)
-        this.showSubmissionSummary = true;
       } catch (error) {
         console.error('Error updating rsvp: ', error)
+        this.showSubmissionError = true;
       }
+      this.showSubmissionSummary = true;
     }
   }
 }
