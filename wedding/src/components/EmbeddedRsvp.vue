@@ -139,6 +139,9 @@ export default {
     },
     async submitRsvp(){
       try{
+        if(this.guest.reservedSeats > 1 && !this.guest.plusOneName)
+          this.guest.plusOneName = "NONE";
+        
         await api.updateGuest(this.getGuestDocumentId, this.guest)
       } catch (error) {
         console.error('Error updating rsvp: ', error)
