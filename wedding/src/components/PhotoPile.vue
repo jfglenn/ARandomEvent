@@ -407,6 +407,13 @@ export default {
   align-items: center;
 }
 
+@media (max-width: 1024px) {
+  .collage-container{
+    width: 100vw;
+    height: 80vh;
+  }
+}
+
 .photo-group {
   position: relative;
 }
