@@ -62,6 +62,12 @@ export default {
   } 
 }
 
+@media (max-width: 540px) {
+  #overflow{
+    height:350px;
+  } 
+}
+
 @media (max-width: 430px) {
   #overflow{
       height:230px;

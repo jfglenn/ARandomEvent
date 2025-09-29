@@ -139,8 +139,12 @@ export default {
     },
     async submitRsvp(){
       try{
+        debugger
         if(this.guest.reservedSeats > 1 && !this.guest.plusOneName)
           this.guest.plusOneName = "NONE";
+
+        if(this.guest.hasMadeFirstSubmission == false)
+          this.guest.hasMadeFirstSubmission = true;
         
         await api.updateGuest(this.getGuestDocumentId, this.guest)
       } catch (error) {

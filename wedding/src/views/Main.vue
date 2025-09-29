@@ -57,6 +57,7 @@ export default {
   },
   data() {
     return {
+      mm: null,
       totalFrames: 10, // Change to match your image count
       frameIndex: 1,
       envelopeFrames: [
@@ -88,109 +89,172 @@ export default {
       return `/images-compressed/envelopeFrames/envelope_bottom/Envelope_Bottom_${frame}.png`;
     },
     scrollToSection(page) {
-  const sectionId = `${page}Section`; // Remove the # here
-  const targetElement = document.getElementById(sectionId);
-  
-  if (!targetElement) {
-    console.warn(`Element with ID ${sectionId} not found`);
-    return;
-  }
+      const sectionId = `${page}Section`; // Remove the # here
+      const targetElement = document.getElementById(sectionId);
+      
+      if (!targetElement) {
+        console.warn(`Element with ID ${sectionId} not found`);
+        return;
+      }
 
-  // Check if this is a mobile device
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
-  
-  if (isMobile) {
-    // For mobile: Use native scrollIntoView with fallback
-    try {
-      // First try the modern approach
-      targetElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest'
-      });
+      // Check if this is a mobile device
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
       
-      // Fallback for older mobile browsers
-      setTimeout(() => {
-        const rect = targetElement.getBoundingClientRect();
-        const elementTop = rect.top + window.pageYOffset;
-        
-        // Use native smooth scroll if GSAP doesn't work
-        if (Math.abs(window.pageYOffset - elementTop) > 50) {
-          window.scrollTo({
-            top: elementTop,
-            behavior: 'smooth'
+      if (isMobile) {
+        // For mobile: Use native scrollIntoView with fallback
+        try {
+          // First try the modern approach
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+            inline: 'nearest'
           });
+          
+          // Fallback for older mobile browsers
+          setTimeout(() => {
+            const rect = targetElement.getBoundingClientRect();
+            const elementTop = rect.top + window.pageYOffset;
+            
+            // Use native smooth scroll if GSAP doesn't work
+            if (Math.abs(window.pageYOffset - elementTop) > 50) {
+              window.scrollTo({
+                top: elementTop,
+                behavior: 'smooth'
+              });
+            }
+          }, 100);
+          
+        } catch (error) {
+          // Ultimate fallback - instant scroll
+          const rect = targetElement.getBoundingClientRect();
+          const elementTop = rect.top + window.pageYOffset;
+          window.scrollTo(0, elementTop);
         }
-      }, 100);
-      
-    } catch (error) {
-      // Ultimate fallback - instant scroll
-      const rect = targetElement.getBoundingClientRect();
-      const elementTop = rect.top + window.pageYOffset;
-      window.scrollTo(0, elementTop);
-    }
-  } else {
-    // For desktop: Use GSAP as before
-    gsap.to(window, {
-      duration: 1,
-      scrollTo: { y: `#${sectionId}`, autoKill: true },
-      ease: "power1.out",
-    });
-  }
-},
+      } else {
+        // For desktop: Use GSAP as before
+        gsap.to(window, {
+          duration: 1,
+          scrollTo: { y: `#${sectionId}`, autoKill: true },
+          ease: "power1.out",
+        });
+      }
+    },
+    // initScrollAnimation() {
+    //   this.$nextTick(() => {
+    //     const obj = { frame: 1 };
+
+    //     let timeline = gsap.timeline({
+    //       scrollTrigger:{
+    //         trigger: '.frame-scroll-wrapper',
+    //         start: "top top",
+    //         end: "+=900",
+    //         scrub: true,
+    //         pin: '.pin-wrapper',
+    //         markers: true
+    //       }
+    //     })
+
+    //      // Animate the frame object
+    //     timeline.to(obj, {
+    //       frame: this.totalFrames - 1, // Animate from 0 to your max frame
+    //       duration: 1,
+    //       ease: "none",
+    //       onUpdate: () => {
+    //         // Update the frame source on each animation tick
+    //         this.frameIndex =  Math.floor(obj.frame);
+    //       }
+    //     });
+
+    //     gsap.to(this.$refs.envelope.$refs.lettertest, {
+    //       yPercent: -130,  // adjust how far up you want it to move
+    //       ease: "power3.in",
+    //       scrollTrigger: {
+    //         trigger: ".frame-scroll-wrapper",
+    //         start: "top top",
+    //         end: "+=800",  
+    //         scrub: true,        
+    //       }
+    //     }, 0); 
+
+    //   });
+    // },
     initScrollAnimation() {
       this.$nextTick(() => {
         const obj = { frame: 1 };
+        ScrollTrigger.matchMedia({
+          // Default (desktop and larger)
+          "all": () => {
+              let timeline = gsap.timeline({
+              scrollTrigger:{
+                trigger: '.frame-scroll-wrapper',
+                start: "top top",
+                end: "+=900",
+                scrub: true,
+                pin: '.pin-wrapper',
+                markers: true
+              }
+            })
 
-        let timeline = gsap.timeline({
-          scrollTrigger:{
-            trigger: '.frame-scroll-wrapper',
-            start: "top top",
-            end: "+=900",
-            scrub: true,
-            pin: '.pin-wrapper',
-            markers: true
-          }
-        })
+            // Animate the frame object
+            timeline.to(obj, {
+              frame: this.totalFrames - 1, // Animate from 0 to your max frame
+              duration: 1,
+              ease: "none",
+              onUpdate: () => {
+                // Update the frame source on each animation tick
+                this.frameIndex =  Math.floor(obj.frame);
+              }
+            });
 
-         // Animate the frame object
-        timeline.to(obj, {
-          frame: this.totalFrames - 1, // Animate from 0 to your max frame
-          duration: 1,
-          ease: "none",
-          onUpdate: () => {
-            // Update the frame source on each animation tick
-            this.frameIndex =  Math.floor(obj.frame);
+            gsap.to(this.$refs.envelope.$refs.lettertest, {
+              yPercent: -130,  // adjust how far up you want it to move
+              ease: "power3.in",
+              scrollTrigger: {
+                trigger: ".frame-scroll-wrapper",
+                start: "top top",
+                end: "+=800",  
+                scrub: true,        
+              }
+            }, 0); 
+          },
+          "(max-width: 1024px)": () => {
+              let timeline = gsap.timeline({
+              scrollTrigger:{
+                trigger: '.frame-scroll-wrapper',
+                start: "top center",
+                end: "+=400",
+                scrub: true,
+                pin: '.pin-wrapper',
+                markers: true
+              }
+            })
+
+            // Animate the frame object
+            timeline.to(obj, {
+              frame: this.totalFrames - 1, // Animate from 0 to your max frame
+              duration: 1,
+              ease: "none",
+              onUpdate: () => {
+                // Update the frame source on each animation tick
+                this.frameIndex =  Math.floor(obj.frame);
+              }
+            });
+
+            gsap.to(this.$refs.envelope.$refs.lettertest, {
+              yPercent: -130,  // adjust how far up you want it to move
+              ease: "power3.in",
+              scrollTrigger: {
+                trigger: ".frame-scroll-wrapper",
+                start: "top center",
+                end: "+=300",  
+                scrub: true,        
+              }
+            }, 0); 
           }
         });
-
-        gsap.to(this.$refs.envelope.$refs.lettertest, {
-          yPercent: -130,  // adjust how far up you want it to move
-          ease: "power3.in",
-          scrollTrigger: {
-            trigger: ".frame-scroll-wrapper",
-            start: "top top",
-            end: "+=800",  
-            scrub: true,        
-          }
-        }, 0); 
-
-        // gsap.to(this.$refs.envelope.$refs.letterRsvp, {
-        //   yPercent: -100,  // adjust how far up you want it to move
-        //   ease: "none",
-        //   scrollTrigger: {
-        //     trigger: ".frame-scroll-wrapper",
-        //     start: "top top",
-        //     end: "+=500",  
-        //     scrub: true,        
-        //   }
-        // }, 0); 
-        
-
-
-
       });
     },
+
     initContext(){
       let isWeddingParty = localStorage.getItem('isSilva2026WeddingParty');
       if(isWeddingParty){
@@ -239,7 +303,13 @@ export default {
     console.log ("nice")
     this.initScrollAnimation();
     this.initContext();
-  }
+  },
+  // Don't forget to clean up on component destroy
+  // beforeDestroy() {
+  //   if (this.mm) {
+  //     this.mm.revert();
+  //   }
+  // }
 }
 </script>
 <style scoped>
@@ -262,12 +332,18 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:2500px;
+  height:1600px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
   background-color: var(--clr-light-green);
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
+}
+
+@media (max-width: 1024px) {
+  .frame-scroll-wrapper {
+    height:1300px;
+  }
 }
 
 .pin-wrapper {
@@ -296,24 +372,24 @@ export default {
   }
 } */
 
-@media (max-width: 800px) {
+/* @media (max-width: 800px) {
   .frame-scroll-wrapper {
     height:1500px;
   }
-}
+} */
 
 
 @media (max-width: 1024px) {
   .frame-image {
     width: 90%;
-    margin-top:40%;
+    /* margin-top:40%; */
   }
 }
 
 @media (max-width: 480px) {
   .frame-image {
     width: 100%;
-    margin-top:30%;
+    /* margin-top:30%; */
     height:100px;
   }
 }
