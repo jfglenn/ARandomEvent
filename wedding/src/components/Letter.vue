@@ -38,11 +38,13 @@ export default {
     width: 50%;
 }
 
-@media (max-width: 1024px) {
-  /* .rsvp-wrapper{
-    width: 60%;
-  } */
+@media (max-width: 430px) {
+  .rsvp-wrapper{
+      margin-top: 40%;
+      width: 60%;
+  }
 }
+
 
 /* @media (max-width: 768px) {
   .rsvp-wrapper{

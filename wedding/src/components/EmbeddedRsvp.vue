@@ -23,7 +23,7 @@
     </template>
     <!-- summary RSVP page-->
     <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
-      <h4>{{ guest.isAttending ? "As the date gets closer, please check your email for any last minute updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
+      <h4>{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
       <span style="display:flex;flex-direction: column;">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
@@ -208,6 +208,12 @@ input, select, textarea {
   input, select, textarea  {
     font-size: 2rem;
     font-weight: 700;
+  }
+}
+
+@media (max-width: 430px) {
+  input, select, textarea {
+    font-size: 1rem;
   }
 }
 
