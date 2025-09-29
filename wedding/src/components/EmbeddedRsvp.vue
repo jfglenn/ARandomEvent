@@ -10,7 +10,7 @@
             <input v-model.trim="guest.rsvpCode" type="text" placeholder="e.g. SMITH274" required style="margin:0px 5% 0% 5%">
           </span>
         
-        <button>Continue</button>
+          <button>Enter RSVP</button>
       </form>
     </div>
   </div>
@@ -167,8 +167,6 @@ textarea::placeholder {
 }
 .rsvp-widget { 
   margin: 0% 5%; 
-  padding-left: 10%;
-  padding-right: 10%; 
 }
 
 .card { 
@@ -204,6 +202,13 @@ input, select, textarea {
   margin-top:6px; 
   box-sizing: border-box; 
   font-size: 1rem;
+}
+
+@media(max-width: 1024px) {
+  input, select, textarea  {
+    font-size: 2rem;
+    font-weight: 700;
+  }
 }
 
 /* Buttons */

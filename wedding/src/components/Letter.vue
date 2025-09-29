@@ -34,21 +34,26 @@ export default {
 
 .rsvp-wrapper{
     position: absolute;
-    margin-top: 40%;
+    margin-top: 45%;
     width: 50%;
 }
 
-/* Responsive tweaks */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  /* .rsvp-wrapper{
+    width: 60%;
+  } */
+}
+
+/* @media (max-width: 768px) {
   .rsvp-wrapper{
     width: 60%;
   }
-}
+} */
 
-@media (max-width: 480px) {
+/* @media (max-width: 480px) {
   .rsvp-wrapper{
     width: 70%;
     margin-top: 35%;
   }
-}
+} */
 </style>
