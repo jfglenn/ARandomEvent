@@ -149,7 +149,7 @@ export default {
               scrollTrigger:{
                 trigger: '.frame-scroll-wrapper',
                 start: "top top",
-                end: "+=900",
+                end: "+=800",
                 scrub: true,
                 pin: '.pin-wrapper',
                 markers: true
@@ -173,7 +173,7 @@ export default {
               scrollTrigger: {
                 trigger: ".frame-scroll-wrapper",
                 start: "top top",
-                end: "+=400",  
+                end: "+=700",  
                 scrub: true,        
               }
             }, 0); 
@@ -246,7 +246,41 @@ export default {
               }
             }, 0); 
           },
-           "(min-width: 4px) and (max-width: 540px)": () => {
+          "(min-width: 413px) and (max-width: 540px)": () => {
+              let timeline = gsap.timeline({
+              scrollTrigger:{
+                trigger: '.frame-scroll-wrapper',
+                start: "top center",
+                end: "+=200",
+                scrub: true,
+                pin: '.pin-wrapper',
+                markers: true
+              }
+            })
+
+            // Animate the frame object
+            timeline.to(obj, {
+              frame: this.totalFrames - 1, // Animate from 0 to your max frame
+              duration: 1,
+              ease: "none",
+              onUpdate: () => {
+                // Update the frame source on each animation tick
+                this.frameIndex =  Math.floor(obj.frame);
+              }
+            });
+
+            gsap.to(this.$refs.envelope.$refs.lettertest, {
+              yPercent: -155,  // adjust how far up you want it to move
+              ease: "power3.in",
+              scrollTrigger: {
+                trigger: ".frame-scroll-wrapper",
+                start: "top center",
+                end: "+=150",  
+                scrub: true,        
+              }
+            }, 0); 
+          },
+          "(min-width: 0px) and (max-width: 412px)": () => {
               let timeline = gsap.timeline({
               scrollTrigger:{
                 trigger: '.frame-scroll-wrapper',
@@ -361,7 +395,7 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:1600px;
+  height:1550px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
   background-color: var(--clr-light-green);
   background-repeat:repeat; /* prevents tiling */
@@ -389,13 +423,19 @@ export default {
 
 @media (max-width: 540px) {
   .frame-scroll-wrapper {
-    height:900px;
+    height:700px;
   }
 }
 
 @media (max-width: 430px) {
   .frame-scroll-wrapper {
     height:600px;
+  }
+}
+
+@media (max-width: 360px) {
+  .frame-scroll-wrapper {
+    height:550px;
   }
 }
 
