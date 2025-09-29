@@ -395,7 +395,7 @@ export default {
 }
 .frame-scroll-wrapper {
   width: 100%;
-  height:1550px;
+  height:1800px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
   background-color: var(--clr-light-green);
   background-repeat:repeat; /* prevents tiling */
@@ -412,6 +412,12 @@ export default {
 @media (max-width: 1024px) {
   .frame-image {
     width: 100%;
+  }
+}
+
+@media (max-width: 1210px) {
+  .frame-scroll-wrapper {
+    height:1550px;
   }
 }
 
