@@ -44,45 +44,51 @@ export default {
 </script>
 <style scoped>
 #overflow{
+    top: 100%;
     clip-path: polygon(-1000% -1000%, 1000% -1000%, 1000% 100%, -1000% 100%);
-    /* height:500px; */
-    height:800px;
-    /* background-color:blue; */
+    height:450px;
+    background-color:blue;
 }
 
 @media (max-width: 1024px) {
   #overflow{
-    height:700px;
+    height:650px;
   } 
 }
 
 @media (max-width: 820px) {
   #overflow{
-    height:500px;
+    height:550px;
   } 
 }
 
-@media (max-width: 480px) {
+@media (max-width: 430px) {
   #overflow{
-      height:300px;
+      height:230px;
   }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 412px) {
   #overflow{
-      height:350px;
+      height:200px;
   }
 }
 
-@media (max-width: 415px) {
+@media (max-width: 360px) {
+  #overflow{
+      height:150px;
+  }
+}
+
+/* @media (max-width: 415px) {
   #overflow{
       height:300px;
   }
-}
+} */
 
 .envelope-container {
   position: relative;
-  margin-top:5%;
+  /* margin-top:5%; */
   
 }
 
