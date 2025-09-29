@@ -22,7 +22,7 @@
       </div>
     </section>
     <section id="faqs">
-
+      <p>On quiet mornings, the neighborhood feels like it’s holding its breath, waiting for the sun to fully wake up. The trees sway gently, scattering patterns of light and shadow across the sidewalks, and a few early risers walk their dogs with steaming cups of coffee in hand. Somewhere in the distance, a lawn mower hums to life, mixing with the faint chirping of birds. It’s a simple scene, but there’s a calm rhythm to it, like the world is reminding you that not every moment needs to be rushed.</p>
     </section>
     <!-- <section id="thebigdaySection">
       <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque molestie urna sit amet mi lobortis, at faucibus lorem aliquam. Nunc id est ut mi sollicitudin luctus id sit amet velit. Ut efficitur nunc id porttitor scelerisque. Morbi tempus non nibh vitae sollicitudin. Maecenas vel consectetur magna. Etiam blandit at ex vitae auctor. Curabitur a porta nibh, sed dignissim magna.
@@ -139,51 +139,12 @@ export default {
         });
       }
     },
-    // initScrollAnimation() {
-    //   this.$nextTick(() => {
-    //     const obj = { frame: 1 };
-
-    //     let timeline = gsap.timeline({
-    //       scrollTrigger:{
-    //         trigger: '.frame-scroll-wrapper',
-    //         start: "top top",
-    //         end: "+=900",
-    //         scrub: true,
-    //         pin: '.pin-wrapper',
-    //         markers: true
-    //       }
-    //     })
-
-    //      // Animate the frame object
-    //     timeline.to(obj, {
-    //       frame: this.totalFrames - 1, // Animate from 0 to your max frame
-    //       duration: 1,
-    //       ease: "none",
-    //       onUpdate: () => {
-    //         // Update the frame source on each animation tick
-    //         this.frameIndex =  Math.floor(obj.frame);
-    //       }
-    //     });
-
-    //     gsap.to(this.$refs.envelope.$refs.lettertest, {
-    //       yPercent: -130,  // adjust how far up you want it to move
-    //       ease: "power3.in",
-    //       scrollTrigger: {
-    //         trigger: ".frame-scroll-wrapper",
-    //         start: "top top",
-    //         end: "+=800",  
-    //         scrub: true,        
-    //       }
-    //     }, 0); 
-
-    //   });
-    // },
     initScrollAnimation() {
       this.$nextTick(() => {
         const obj = { frame: 1 };
         ScrollTrigger.matchMedia({
           // Default (desktop and larger)
-          "all": () => {
+          "(min-width: 1025px)": () => {
               let timeline = gsap.timeline({
               scrollTrigger:{
                 trigger: '.frame-scroll-wrapper',
@@ -212,17 +173,17 @@ export default {
               scrollTrigger: {
                 trigger: ".frame-scroll-wrapper",
                 start: "top top",
-                end: "+=800",  
+                end: "+=400",  
                 scrub: true,        
               }
             }, 0); 
           },
-          "(max-width: 1024px)": () => {
+          "(min-width: 821px) and (max-width: 1024px)": () => {
               let timeline = gsap.timeline({
               scrollTrigger:{
                 trigger: '.frame-scroll-wrapper',
                 start: "top center",
-                end: "+=400",
+                end: "+=600",
                 scrub: true,
                 pin: '.pin-wrapper',
                 markers: true
@@ -246,11 +207,79 @@ export default {
               scrollTrigger: {
                 trigger: ".frame-scroll-wrapper",
                 start: "top center",
+                end: "+=500",  
+                scrub: true,        
+              }
+            }, 0); 
+          },
+           "(min-width: 541px) and (max-width: 820px)": () => {
+              let timeline = gsap.timeline({
+              scrollTrigger:{
+                trigger: '.frame-scroll-wrapper',
+                start: "top center",
+                end: "+=400",
+                scrub: true,
+                pin: '.pin-wrapper',
+                markers: true
+              }
+            })
+
+            // Animate the frame object
+            timeline.to(obj, {
+              frame: this.totalFrames - 1, // Animate from 0 to your max frame
+              duration: 1,
+              ease: "none",
+              onUpdate: () => {
+                // Update the frame source on each animation tick
+                this.frameIndex =  Math.floor(obj.frame);
+              }
+            });
+
+            gsap.to(this.$refs.envelope.$refs.lettertest, {
+              yPercent: -140,  // adjust how far up you want it to move
+              ease: "power3.in",
+              scrollTrigger: {
+                trigger: ".frame-scroll-wrapper",
+                start: "top center",
                 end: "+=300",  
                 scrub: true,        
               }
             }, 0); 
-          }
+          },
+           "(min-width: 4px) and (max-width: 540px)": () => {
+              let timeline = gsap.timeline({
+              scrollTrigger:{
+                trigger: '.frame-scroll-wrapper',
+                start: "top center",
+                end: "+=200",
+                scrub: true,
+                pin: '.pin-wrapper',
+                markers: true
+              }
+            })
+
+            // Animate the frame object
+            timeline.to(obj, {
+              frame: this.totalFrames - 1, // Animate from 0 to your max frame
+              duration: 1,
+              ease: "none",
+              onUpdate: () => {
+                // Update the frame source on each animation tick
+                this.frameIndex =  Math.floor(obj.frame);
+              }
+            });
+
+            gsap.to(this.$refs.envelope.$refs.lettertest, {
+              yPercent: -160,  // adjust how far up you want it to move
+              ease: "power3.in",
+              scrollTrigger: {
+                trigger: ".frame-scroll-wrapper",
+                start: "top center",
+                end: "+=150",  
+                scrub: true,        
+              }
+            }, 0); 
+          },
         });
       });
     },
@@ -340,9 +369,33 @@ export default {
   z-index:2;
 }
 
+.frame-image {
+  width: 55%;
+  height: auto;
+  display: block;
+}
+
 @media (max-width: 1024px) {
+  .frame-image {
+    width: 100%;
+  }
+}
+
+@media (max-width: 820px) {
   .frame-scroll-wrapper {
-    height:1300px;
+    height:1200px;
+  }
+}
+
+@media (max-width: 540px) {
+  .frame-scroll-wrapper {
+    height:900px;
+  }
+}
+
+@media (max-width: 430px) {
+  .frame-scroll-wrapper {
+    height:600px;
   }
 }
 
@@ -360,31 +413,6 @@ export default {
 }
 
 
-.frame-image {
-  width: 55%;
-  height: auto;
-  display: block;
-}
-
-/* @media (max-width: 1024px) {
-  .frame-scroll-wrapper {
-    height:2000px;
-  }
-} */
-
-/* @media (max-width: 800px) {
-  .frame-scroll-wrapper {
-    height:1500px;
-  }
-} */
-
-
-@media (max-width: 1024px) {
-  .frame-image {
-    width: 90%;
-    /* margin-top:40%; */
-  }
-}
 
 @media (max-width: 480px) {
   .frame-image {
