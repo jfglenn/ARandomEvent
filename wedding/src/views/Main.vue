@@ -6,7 +6,7 @@
     </section>
     <section id="filler">
       <span style="display:block;overflow:hidden;line-height: 0;">
-        <img :src="`/images/August2025_EngagementRings.jpg`" style="width:100%"></img>
+        <img :src="`/images-compressed/August2025_EngagementRings.jpg`" style="width:100%"></img>
       </span>
     </section>
     <section id="rsvpSection"> 

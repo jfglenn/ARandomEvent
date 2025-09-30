@@ -19,7 +19,7 @@ export default {
   components: { EmbeddedRsvp },
   data() {
     return {
-      letter: `/images/envelopeFrames/Envelope_Letter.png`
+      letter: `/images-compressed/envelopeFrames/Envelope_Letter.png`
     }
   }
 };
