@@ -1,9 +1,12 @@
+// 1. cd wedding
+// 2. node compress-and-webp.js
+
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const inputDir = path.join(__dirname, 'public/images/envelopeFrames/envelope_top');
-const outputDir = path.join(__dirname, 'public/images-compressed/envelopeFrames/envelope_top');
+const inputDir = path.join(__dirname, 'public/images/convert');
+const outputDir = path.join(__dirname, 'public/images-compressed');
 
 // Create output folder if it doesn't exist
 if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir);
