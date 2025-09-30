@@ -18,13 +18,13 @@
   <!-- guest found -->
   <div v-else style="text-align: left;" class="rsvp-widget">
     <!-- Error during submission-->
-    <template v-if="showSubmissionError">
+    <template class="submission-summary-error" v-if="showSubmissionError">
       <p>Something went wrong during your submission. Refresh the page and try again. If the issue persists, contact us at thesilvas2026@gmail.com</p>
     </template>
     <!-- summary RSVP page-->
     <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
-      <h4>{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
-      <span style="display:flex;flex-direction: column;">
+      <h4 class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
+      <span class="submission-summary-details" style="display:flex;flex-direction: column;">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
@@ -34,15 +34,10 @@
     </template>
     <!-- form input -->
     <template v-else>
-      <h4>We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by January 15th, 2026</h4>
+      <h4 class="submission-message">We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by January 15th, 2026</h4>
       <div class="card">
-      
         <form @submit.prevent="submitRsvp">
-          <!-- <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
-          
-          </span> -->
-          
-          <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
+          <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
             <label>Email</label>
             <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin:0px 5% 0% 5%">
 
@@ -66,8 +61,6 @@
                 <label>Name of Plus One</label>
                 <input v-model="guest.plusOneName" type="text" style="margin:0px 5% 0% 5%">
               </span>
-            
-            
             </template>
           </div>
 
@@ -110,6 +103,7 @@ export default {
     ...mapMutations(['updateUserContext']),
     async authUser(){
       try {
+        this.guestFound = true; this.guest.hasMadeFirstSubmission = true; return;
         let guest = await api.getGuestByRsvpCode(this.guest.rsvpCode);
         if(!guest){
           this.showInvitationNotFoundError = true;
@@ -165,6 +159,7 @@ textarea::placeholder {
   font-family: "JHandwriting";
   font-style: normal;
 }
+
 .rsvp-widget { 
   margin: 0% 5%; 
 }
@@ -184,37 +179,18 @@ h3, h4 {
   text-align: center;
 }
 
-/* Labels + inputs */
-/* label { 
-  display:block; 
-  font-weight:600; 
-} */
 
 input, select, textarea { 
   width:100%; 
   padding:12px; 
   border:1px solid #d1d5db; 
-  /* outline: none; Removes the default outline */
-  box-shadow: none; /* Ensures no shadow on focus */
+  box-shadow: none;
   background: none;
   border: none;
   border-radius:10px; 
   margin-top:6px; 
   box-sizing: border-box; 
   font-size: 1rem;
-}
-
-@media(max-width: 1024px) {
-  input, select, textarea  {
-    font-size: 2rem;
-    font-weight: 700;
-  }
-}
-
-@media (max-width: 430px) {
-  input, select, textarea {
-    font-size: 1rem;
-  }
 }
 
 /* Buttons */
@@ -230,7 +206,6 @@ button {
   height:20%;
   justify-self: center;
    display: block;
-  /* font-size: 2rem; */
 }
 
 /* Radios */
@@ -238,7 +213,6 @@ button {
   display: flex; 
   gap: 16px; 
   margin-top: 8px; 
-  /* flex-wrap: wrap; */
 }
 
 .radio-label { 
@@ -258,20 +232,48 @@ textarea {
   min-height: 60px;
 }
 
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  /* .card {
-    padding: 14px;
-  } */
+.submission-summary-details{
+  row-gap: 1rem;
+}
+@media (max-width: 430px) { /* iPhone 14 pro max */
+  span, b, label, input, select, textarea { 
+    font-size: 12px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 2px;
+  }
+
+  h3, h4 {
+    font-size: 14px;
+  }
+
+  button { 
+    width: 70%; 
+    height:10%;
+  }
+
+
 }
 
-@media (max-width: 480px) {
-  h3, h4 {
-    font-size: 1rem;
+@media (max-width: 360px) { /* samsung galaxy s8+ */
+  span, b, label, input, select, textarea { 
+    font-size: 10px;
   }
-  input, select, textarea, button {
-    font-size: 0.95rem;
-    padding: 10px;
+
+  .submission-summary-details, .submission-details{
+    row-gap: 2px;
+  }
+
+  h3, h4 {
+    font-size: 12px;
+  }
+
+  button { 
+    width: 70%; 
+    height:5%;
   }
 }
+
+
 </style>

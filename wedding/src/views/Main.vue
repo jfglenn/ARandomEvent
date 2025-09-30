@@ -439,13 +439,13 @@ export default {
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 430px) { /* iPhone 14 pro max */
   .frame-scroll-wrapper {
     height:600px;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 360px) { /* samsung galaxy s8+ */
   .frame-scroll-wrapper {
     height:550px;
   }
