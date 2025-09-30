@@ -415,6 +415,12 @@ export default {
   }
 }
 
+@media (max-width: 1300px) {
+  .frame-scroll-wrapper {
+    height:1550px;
+  }
+}
+
 @media (max-width: 1210px) {
   .frame-scroll-wrapper {
     height:1550px;
