@@ -195,7 +195,7 @@ input, select, textarea {
 
 /* Buttons */
 button { 
-  margin-top:16px; 
+  margin-top:14px; 
   padding:12px 16px; 
   border-radius:12px; 
   border:0; 
@@ -235,6 +235,102 @@ textarea {
 .submission-summary-details{
   row-gap: 1rem;
 }
+
+@media (max-width: 1300px) {
+   span, b, label, input, select, textarea { 
+    font-size: 18px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 5px;
+  }
+
+  h3, h4 {
+    font-size: 20px;
+  }
+
+  button { 
+    width: 70%; 
+    height:10%;
+  }
+}
+
+@media (max-width: 1024px) { /** ipad pro */
+  span, b, label, input, select, textarea { 
+    font-size: 25px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 15px;
+  }
+
+  h3, h4 {
+    font-size: 28px;
+  }
+
+  button { 
+    width: 70%; 
+    height:10%;
+  }
+}
+
+@media (max-width: 912px) { /** surface pro */
+  span, b, label, input, select, textarea { 
+    font-size: 23px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 13px;
+  }
+
+  h3, h4 {
+    font-size: 25px;
+  }
+
+  button { 
+    width: 70%; 
+    height:10%;
+  }
+}
+
+@media (max-width: 820px) { /** ipad air */
+  span, b, label, input, select, textarea { 
+    font-size: 25px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 12px;
+  }
+
+  h3, h4 {
+    font-size: 23px;
+  }
+
+  button { 
+    width: 70%; 
+    height:10%;
+  }
+}
+
+@media (max-width: 540px) { /** surface duo */
+  span, b, label, input, select, textarea { 
+    font-size: 14px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 5px;
+  }
+
+  h3, h4 {
+    font-size: 16px;
+  }
+
+  button { 
+    width: 70%; 
+    height:10%;
+  }
+}
+
 @media (max-width: 430px) { /* iPhone 14 pro max */
   span, b, label, input, select, textarea { 
     font-size: 12px;
@@ -256,6 +352,26 @@ textarea {
 
 }
 
+
+@media (max-width: 380px) { /* samsung galaxy s8+ */
+  span, b, label, input, select, textarea { 
+    font-size: 8px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 2px;
+  }
+
+  h3, h4 {
+    font-size: 10px;
+  }
+
+  button { 
+    width: 70%; 
+    height:5%;
+  }
+}
+
 @media (max-width: 360px) { /* samsung galaxy s8+ */
   span, b, label, input, select, textarea { 
     font-size: 10px;
@@ -275,5 +391,24 @@ textarea {
   }
 }
 
+@media (max-width: 344px) { /* galaxy fold */
+  span, b, label, input, select, textarea { 
+    font-size: 8px;
+  }
+
+  .submission-summary-details, .submission-details{
+    row-gap: 1px;
+  }
+
+  h3, h4 {
+    font-size: 9px;
+  }
+
+  button { 
+    width: 70%; 
+    height:2%;
+    font-size: 8px;
+  }
+}
 
 </style>
