@@ -5,9 +5,12 @@
       <PhotoPile></PhotoPile> 
     </section>
     <section id="filler">
-      <span style="display:block;overflow:hidden;line-height: 0;">
-        <img :src="`/images-compressed/August2025_EngagementRings.jpg`" style="width:100%"></img>
-      </span>
+      <div class="image-container">
+        <img :src="`/images-compressed/August2025_EngagementRings.jpg`" style="width:100%">
+        <div class="countdown-wrapper">
+          <Countdown target-date="2026-02-21T00:00:00" />
+        </div>
+      </div>
     </section>
     <section id="rsvpSection"> 
       <div class="frame-scroll-wrapper">
@@ -22,7 +25,7 @@
       </div>
     </section>
     <section id="faqs">
-      <p>On quiet mornings, the neighborhood feels like it’s holding its breath, waiting for the sun to fully wake up. The trees sway gently, scattering patterns of light and shadow across the sidewalks, and a few early risers walk their dogs with steaming cups of coffee in hand. Somewhere in the distance, a lawn mower hums to life, mixing with the faint chirping of birds. It’s a simple scene, but there’s a calm rhythm to it, like the world is reminding you that not every moment needs to be rushed.</p>
+      <p>You got questions, I may have answers</p>
     </section>
     <!-- <section id="thebigdaySection">
       <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque molestie urna sit amet mi lobortis, at faucibus lorem aliquam. Nunc id est ut mi sollicitudin luctus id sit amet velit. Ut efficitur nunc id porttitor scelerisque. Morbi tempus non nibh vitae sollicitudin. Maecenas vel consectetur magna. Etiam blandit at ex vitae auctor. Curabitur a porta nibh, sed dignissim magna.
@@ -35,6 +38,7 @@ Mauris sit amet elit vitae nisl scelerisque imperdiet. Fusce interdum egestas ma
 
 Sed pulvinar quis diam imperdiet lacinia. Sed purus ipsum, pellentesque eu ante vitae, laoreet eleifend ante. Proin iaculis eros venenatis suscipit consequat. Integer ex ipsum, imperdiet a tempor vitae, sollicitudin ut quam. Praesent at erat et risus tincidunt congue. Proin scelerisque eleifend lacus eget elementum. Mauris sed auctor risus. Suspendisse aliquet ante turpis, a vulputate leo tempor in. Curabitur id auctor turpis. Ut pulvinar, nunc eget tincidunt viverra, enim dui aliquam neque, vitae rhoncus mauris nibh eget leo.</span>
     </section> -->
+    <a href="https://www.flaticon.com/free-icons/marriage" title="marriage icons">Marriage icons created by smashingstocks - Flaticon</a>
   </div>
 </template>
 <script>
@@ -47,6 +51,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
 import Envelope from '@/components/Envelope.vue';
+import Countdown from '@/components/Countdown.vue';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default {
@@ -54,6 +59,7 @@ export default {
     PhotoPile,
     NavBar,
     Envelope,
+    Countdown
   },
   data() {
     return {
@@ -474,9 +480,25 @@ export default {
   }
 }
 
-h1{
+/* h1{
   position: sticky;
   top: 50%;
+} */
+
+.image-container {
+  display: block;
+  position: relative;
+  line-height: 0; /* keep your existing style */
+  overflow: hidden;
+}
+
+.countdown-wrapper {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
 }
 
 </style>
