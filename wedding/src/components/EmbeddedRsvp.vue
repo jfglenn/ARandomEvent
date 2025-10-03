@@ -45,11 +45,11 @@
             <div class="radio-group" style="margin:0px 5% 0% 5%">
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required>
-                <span>Yes</span>
+               Yes
               </label>
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="false" name="attending">
-                <span>No</span>
+               No
               </label>
             </div>
           </span>
@@ -213,6 +213,7 @@ button {
   display: flex; 
   gap: 16px; 
   margin-top: 8px; 
+  align-items: center;
 }
 
 .radio-label { 
