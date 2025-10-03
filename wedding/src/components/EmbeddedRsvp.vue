@@ -220,6 +220,12 @@ button {
   align-items: center;
 }
 
+.radio-group label {
+  display: inline-flex;        /* keep radio + text aligned */
+  align-items: center;         /* vertical alignment */
+  cursor: pointer;
+}
+
 .radio-label { 
   display: flex; 
   align-items: center; 
