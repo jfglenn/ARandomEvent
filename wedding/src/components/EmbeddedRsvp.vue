@@ -221,16 +221,13 @@ button {
   cursor: pointer;                /* space between each radio+label */
 }
 
-.radio-group label {
+.radio-label {
   display: inline-flex;        /* keep radio + text aligned */
   align-items: center;         /* vertical alignment */
   cursor: pointer;
 }
 
-.radio-group input[type="radio"] {
-  margin-right: 6px;           /* spacing between radio & text */
-  transform: scale(0.9);       /* shrink size if needed */
-}
+
 
 /* Textarea */
 textarea {
@@ -355,6 +352,10 @@ textarea {
     height:10%;
   }
 
+  .radio-group input[type="radio"] {
+    margin-right: 6px;           /* spacing between radio & text */
+    transform: scale(0.7);       /* shrink size if needed */
+  }
 
 }
 
@@ -375,6 +376,11 @@ textarea {
     width: 70%; 
     height:5%;
   }
+
+  .radio-group input[type="radio"] {
+    margin-right: 6px;           /* spacing between radio & text */
+    transform: scale(0.7);       /* shrink size if needed */
+  }
 }
 
 @media (max-width: 360px) { /* samsung galaxy s8+ */
@@ -393,6 +399,11 @@ textarea {
   button { 
     width: 70%; 
     height:5%;
+  }
+
+  .radio-group input[type="radio"] {
+    margin-right: 6px;           /* spacing between radio & text */
+    transform: scale(0.7);       /* shrink size if needed */
   }
 }
 
@@ -413,6 +424,11 @@ textarea {
     width: 70%; 
     height:2%;
     font-size: 8px;
+  }
+
+  .radio-group input[type="radio"] {
+    margin-right: 6px;           /* spacing between radio & text */
+    transform: scale(0.7);       /* shrink size if needed */
   }
 }
 
