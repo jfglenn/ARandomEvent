@@ -213,11 +213,12 @@ button {
 }
 
 /* Radios */
-.radio-group { 
-  display: flex; 
-  gap: 16px; 
-  margin-top: 8px; 
-  align-items: center;
+
+
+.radio-group {
+  display: flex;              /* put all radios in a row */
+  gap: 10%;  
+  cursor: pointer;                /* space between each radio+label */
 }
 
 .radio-group label {
@@ -226,15 +227,9 @@ button {
   cursor: pointer;
 }
 
-.radio-label { 
-  display: flex; 
-  align-items: center; 
-  font-weight: 400; 
-  cursor: pointer;
-}
-
-.radio-label input[type="radio"] { 
-  margin-right: 8px;
+.radio-group input[type="radio"] {
+  margin-right: 6px;           /* spacing between radio & text */
+  transform: scale(0.9);       /* shrink size if needed */
 }
 
 /* Textarea */
