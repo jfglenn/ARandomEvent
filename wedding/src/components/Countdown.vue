@@ -1,6 +1,56 @@
 <template>
   <div>
-    <p class="countdown">
+    <span>{{ countdownText }}</span>
+  </div>
+</template>
+
+<script>
+export default {
+  name: "CountdownTimer",
+  props: {
+    // target date as string (ISO format recommended) or Date object
+    targetDate: {
+      type: [String, Date],
+      required: true
+    }
+  },
+  data() {
+    return {
+      now: new Date(),
+      timer: null
+    };
+  },
+  computed: {
+    countdownText() {
+      const target = new Date(this.targetDate);
+      const diff = target.getTime() - this.now.getTime();
+
+      if (diff <= 0) {
+        return "Time's up!";
+      }
+
+      const seconds = Math.floor(diff / 1000) % 60;
+      const minutes = Math.floor(diff / (1000 * 60)) % 60;
+      const hours   = Math.floor(diff / (1000 * 60 * 60)) % 24;
+      const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+      return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+  },
+  mounted() {
+    this.timer = setInterval(() => {
+      this.now = new Date();
+    }, 1000);
+  },
+  beforeDestroy() {
+    clearInterval(this.timer);
+  }
+};
+</script>
+
+<!-- <template>
+  <div>
+    <p v-if="timeLeft" class="countdown">
       {{ timeLeft.months }} months,
       {{ timeLeft.weeks }} weeks,
       {{ timeLeft.days }} days,
@@ -8,9 +58,9 @@
       {{ timeLeft.minutes }} minutes,
       {{ timeLeft.seconds }} seconds
     </p>
-    <!-- <p v-else>
+    <p v-else>
       Time’s up!
-    </p> -->
+    </p>
   </div>
 </template>
 
@@ -19,7 +69,7 @@ export default {
   name: "Countdown",
   props: {
     targetDate: {
-      type: String, // ISO format string "YYYY-MM-DDTHH:mm:ss"
+      type: String,
       required: true
     }
   },
@@ -30,14 +80,14 @@ export default {
     };
   },
   mounted() {
-    this.calculateTimeLeft();
-    this.interval = setInterval(this.calculateTimeLeft, 1000);
+    this.updateCountdown();
+    this.interval = setInterval(this.updateCountdown, 1000);
   },
   beforeDestroy() {
     clearInterval(this.interval);
   },
   methods: {
-    calculateTimeLeft() {
+    updateCountdown() {
       const now = new Date();
       const end = new Date(this.targetDate);
 
@@ -50,7 +100,7 @@ export default {
       let months = 0;
       let temp = new Date(now);
 
-      // Count full months until just before end
+      // Count full months until just before the target
       while (true) {
         const next = new Date(temp);
         next.setMonth(next.getMonth() + 1);
@@ -62,22 +112,26 @@ export default {
         }
       }
 
-      // Remaining milliseconds
+      // Remaining milliseconds after removing full months
       let diff = end - temp;
 
-      const seconds = Math.floor(diff / 1000);
-      const minutes = Math.floor(seconds / 60);
-      const hours = Math.floor(minutes / 60);
-      const days = Math.floor(hours / 24);
-      const weeks = Math.floor(days / 7);
+      const totalSeconds = Math.floor(diff / 1000);
+      const seconds = totalSeconds % 60;
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const minutes = totalMinutes % 60;
+      const totalHours = Math.floor(totalMinutes / 60);
+      const hours = totalHours % 24;
+      const totalDays = Math.floor(totalHours / 24);
+      const weeks = Math.floor(totalDays / 7);
+      const days = totalDays % 7;
 
       this.timeLeft = {
         months,
         weeks,
-        days: days % 7,
-        hours: hours % 24,
-        minutes: minutes % 60,
-        seconds: seconds % 60
+        days,
+        hours,
+        minutes,
+        seconds
       };
     }
   }
@@ -86,9 +140,9 @@ export default {
 
 <style scoped>
 .countdown {
-  font-size:2rem;
+  /* font-size:2rem; */
   font-weight: bold;
   color: white;
   width: 100%
 }
-</style>
+</style> -->

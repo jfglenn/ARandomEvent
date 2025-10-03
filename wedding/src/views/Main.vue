@@ -373,12 +373,6 @@ export default {
     this.initScrollAnimation();
     this.initContext();
   },
-  // Don't forget to clean up on component destroy
-  // beforeDestroy() {
-  //   if (this.mm) {
-  //     this.mm.revert();
-  //   }
-  // }
 }
 </script>
 <style scoped>
@@ -499,6 +493,8 @@ export default {
   transform: translate(-50%, -50%);
   text-align: center;
   width: 100%;
+  color:white;
+  font-size: 200%;
 }
 
 </style>

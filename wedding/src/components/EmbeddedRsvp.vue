@@ -352,8 +352,7 @@ textarea {
 
 }
 
-
-@media (max-width: 380px) { /* samsung galaxy s8+ */
+@media (max-width: 391px) { /* samsung galaxy s8+ */
   span, b, label, input, select, textarea { 
     font-size: 8px;
   }
@@ -363,7 +362,7 @@ textarea {
   }
 
   h3, h4 {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   button { 
