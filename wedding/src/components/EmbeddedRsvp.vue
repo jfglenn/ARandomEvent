@@ -44,11 +44,11 @@
             <label>Attending</label>
             <div class="radio-group" style="margin:0px 5% 0% 5%">
               <label class="radio-label">
-                <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required>
+                <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required/>
                Yes
               </label>
               <label class="radio-label">
-                <input v-model="guest.isAttending" type="radio" :value="false" name="attending">
+                <input v-model="guest.isAttending" type="radio" :value="false" name="attending"/>
                No
               </label>
             </div>
@@ -64,7 +64,9 @@
             </template>
           </div>
 
-          <button type="submit">Submit RSVP</button>
+          <span style="display:flex;justify-content: center;">
+            <button type="submit">Submit RSVP</button>
+          </span>
         </form>
       </div>
     </template>
