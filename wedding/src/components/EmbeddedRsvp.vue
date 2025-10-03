@@ -354,7 +354,7 @@ textarea {
 
   .radio-group input[type="radio"] {
     margin-right: 6px;           /* spacing between radio & text */
-    transform: scale(0.7);       /* shrink size if needed */
+    transform: scale(0.5);       /* shrink size if needed */
   }
 
 }
@@ -379,7 +379,7 @@ textarea {
 
   .radio-group input[type="radio"] {
     margin-right: 6px;           /* spacing between radio & text */
-    transform: scale(0.7);       /* shrink size if needed */
+    transform: scale(0.5);       /* shrink size if needed */
   }
 }
 
@@ -403,7 +403,7 @@ textarea {
 
   .radio-group input[type="radio"] {
     margin-right: 6px;           /* spacing between radio & text */
-    transform: scale(0.7);       /* shrink size if needed */
+    transform: scale(0.5);       /* shrink size if needed */
   }
 }
 
@@ -428,7 +428,7 @@ textarea {
 
   .radio-group input[type="radio"] {
     margin-right: 6px;           /* spacing between radio & text */
-    transform: scale(0.7);       /* shrink size if needed */
+    transform: scale(0.5);       /* shrink size if needed */
   }
 }
 
