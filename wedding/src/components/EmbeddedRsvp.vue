@@ -10,7 +10,9 @@
             <input v-model.trim="guest.rsvpCode" type="text" placeholder="e.g. SMITH274" required style="margin:0px 5% 0% 5%">
           </span>
         
-          <button>Enter RSVP</button>
+          <span style="display:flex;justify-content: center;">
+            <button>Enter RSVP</button>
+          </span>
       </form>
     </div>
   </div>
@@ -30,7 +32,7 @@
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
         <span v-if="guest.reservedSeats > 1"><b>Plus one: </b>{{ guest.plusOneName ? guest.plusOneName : "N/A" }}</span>
       </span>
-      <button style="justify-self: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
+      <button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
     </template>
     <!-- form input -->
     <template v-else>
