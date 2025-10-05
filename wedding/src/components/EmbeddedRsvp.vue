@@ -227,7 +227,9 @@ button {
   cursor: pointer;
 }
 
-
+.radio-group input[type="radio"] {
+   accent-color: rgb(94, 180, 94);
+}
 
 /* Textarea */
 textarea {
