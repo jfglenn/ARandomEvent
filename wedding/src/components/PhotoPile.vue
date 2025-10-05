@@ -81,11 +81,6 @@ export default {
         { id: 27, src: `/images-compressed/transparents/transparent_LemanceWedding.png`, loading: true },
         { id: 28, src: `/images-compressed/July2025_PartyHats.jpg`, loading: true },
         { id: 29, src: `/images-compressed/August2025_Proposal.jpg`, loading: true },
-        // { id: 11, src: `/images-compressed/December2024_Tannenbomb.jpg`, loading: true },
-        // { id: 11, src: `/images-compressed/transparents/transparent_October2021_MirrorSelfie.png`, loading: true },
-        
-        // { id: 19, src: `/images-compressed/transparents/transparent_letter1.png`, loading: true },
-        // { id: 21, src: `/images-compressed/transparents/transparent_November2024_TulsaFarmersMarket.png`, loading: true },
       ],
 
       // Photos shown on screen with position and rotation
@@ -181,7 +176,7 @@ export default {
 
       // let delay = 0;
 
-      const centerPhotoId = 27; // whichever you want
+      const centerPhotoId = 29; // whichever you want
       this.allPhotos.forEach(photo => {
         const isCenter = photo.id === centerPhotoId;
         this.displayedPhotos.push({
