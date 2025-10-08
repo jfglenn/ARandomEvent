@@ -11,7 +11,7 @@
           </span>
         
           <span style="display:flex;justify-content: center;">
-            <button>Enter RSVP</button>
+            <button>Find your invite!</button>
           </span>
       </form>
     </div>
@@ -104,19 +104,24 @@ export default {
     }
   },
   methods: {
-    ...mapMutations(['updateUserContext']),
+    ...mapMutations(['updateUserContext', 'setGuestValid']),
     async authUser(){
       try {
-        this.guestFound = true; this.guest.hasMadeFirstSubmission = true; return;
+        // DEBUG TO PREVENT ADDITIONAL DATABASE READS 
+        // this.guestFound = true; 
+        // this.guest.hasMadeFirstSubmission = true; 
+        // return;
         let guest = await api.getGuestByRsvpCode(this.guest.rsvpCode);
         if(!guest){
           this.showInvitationNotFoundError = true;
           return;
+          this.setGuestValid(false)
         }
 
         if(guest.info.rsvpCode == this.guest.rsvpCode){
           this.guestFound = true;
           this.guestId = guest.id;
+          this.setGuestValid(true)
 
           if(guest.isWeddingParty){
             localStorage.setItem("isSilva2026WeddingParty", true);
@@ -133,6 +138,7 @@ export default {
         }
       } catch (error) {
         console.error('Error fetching users:', error)
+        this.setGuestValid(false)
       }
     },
     async submitRsvp(){

@@ -5,7 +5,8 @@ Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
-    isWeddingParty: false
+    isWeddingParty: false,
+    guestValid: false
   },
   getters: {
   },
@@ -13,6 +14,9 @@ export default new Vuex.Store({
     updateUserContext(state, isWeddingParty){
       state.isWeddingParty = isWeddingParty;
     },
+    setGuestValid(state, isGuestValid){
+      state.guestValid = isGuestValid;
+    }
   },
   actions: {
   },

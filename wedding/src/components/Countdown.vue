@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span>{{ countdownText }}</span>
+    <span>{{ countdownText }} left until the big day!</span>
   </div>
 </template>
 

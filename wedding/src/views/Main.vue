@@ -17,26 +17,17 @@
         <div class="pin-wrapper">
           <div class="frame-container">
             <Envelope ref="envelope" class="frame-image" :top="envelopeTop" :background="envelopeBackground" :bottom="envelopeBottom" :showLetter="shouldShowLetter"></Envelope>
-            <!-- <img :src="paddedFrameIndex" class="frame-image" ref="image"/> -->
-            <h1>hi</h1>
           </div>
         </div>
-        
       </div>
     </section>
-    <section id="faqs">
-      <p>You got questions, I may have answers</p>
+    <section id="faqsSection">
+
+        <AccordionMenu :items="faqList"></AccordionMenu>
+
     </section>
     <!-- <section id="thebigdaySection">
-      <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque molestie urna sit amet mi lobortis, at faucibus lorem aliquam. Nunc id est ut mi sollicitudin luctus id sit amet velit. Ut efficitur nunc id porttitor scelerisque. Morbi tempus non nibh vitae sollicitudin. Maecenas vel consectetur magna. Etiam blandit at ex vitae auctor. Curabitur a porta nibh, sed dignissim magna.
-
-Mauris pharetra ligula blandit leo malesuada, nec auctor neque vulputate. Duis eget pulvinar leo. In porttitor rhoncus sodales. Sed varius id libero ut tincidunt. Sed congue at tortor non commodo. Maecenas tincidunt luctus est a iaculis. Praesent semper feugiat dolor, nec eleifend dui venenatis et. Praesent auctor nunc vel purus semper, ac eleifend quam placerat. Duis sagittis dignissim luctus. Mauris vitae lacus ligula. Fusce justo dui, suscipit ac nunc nec, elementum gravida est. Cras suscipit dolor sit amet enim interdum, ut porta enim scelerisque. Maecenas eu tortor non mi ultrices volutpat non eu ante. Vivamus et tellus enim. Proin sagittis sagittis lectus, sit amet efficitur sapien interdum a.
-
-Proin sodales nisl mauris, quis posuere ex porttitor tincidunt. Nam tempor lobortis nulla, vel rutrum justo. Pellentesque id facilisis arcu. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi posuere congue erat, ut congue tellus posuere vel. Sed volutpat purus massa, eget gravida magna convallis et. Nam ultrices lacus id dolor ultricies ullamcorper. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Fusce sit amet diam in sem varius elementum quis eget mi.
-
-Mauris sit amet elit vitae nisl scelerisque imperdiet. Fusce interdum egestas massa, quis bibendum ipsum. Nunc dignissim non nisi vitae tincidunt. Nam sem urna, lobortis vitae maximus non, interdum sit amet erat. Etiam quis tellus ac neque gravida gravida nec ac eros. Vestibulum et metus egestas, eleifend diam sed, tincidunt lacus. Suspendisse nisi massa, pulvinar sit amet nisi vitae, sollicitudin pharetra sem. Maecenas luctus, nunc sit amet congue sodales, arcu sapien lobortis justo, ut aliquam lorem sem quis quam. Curabitur posuere libero et ex posuere elementum. Praesent mattis diam a orci hendrerit, et consectetur enim feugiat.
-
-Sed pulvinar quis diam imperdiet lacinia. Sed purus ipsum, pellentesque eu ante vitae, laoreet eleifend ante. Proin iaculis eros venenatis suscipit consequat. Integer ex ipsum, imperdiet a tempor vitae, sollicitudin ut quam. Praesent at erat et risus tincidunt congue. Proin scelerisque eleifend lacus eget elementum. Mauris sed auctor risus. Suspendisse aliquet ante turpis, a vulputate leo tempor in. Curabitur id auctor turpis. Ut pulvinar, nunc eget tincidunt viverra, enim dui aliquam neque, vitae rhoncus mauris nibh eget leo.</span>
+     
     </section> -->
     <a href="https://www.flaticon.com/free-icons/marriage" title="marriage icons">Marriage icons created by smashingstocks - Flaticon</a>
   </div>
@@ -52,6 +43,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
 import Envelope from '@/components/Envelope.vue';
 import Countdown from '@/components/Countdown.vue';
+import AccordionMenu from '@/components/AccordionMenu.vue';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default {
@@ -59,7 +51,8 @@ export default {
     PhotoPile,
     NavBar,
     Envelope,
-    Countdown
+    Countdown,
+    AccordionMenu
   },
   data() {
     return {
@@ -78,7 +71,13 @@ export default {
         {frame: '009', top: this.envelopeTopSrc('006'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('009'), showLetter: true},
         {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010'), showLetter: true},
       ],
-      
+      faqList: [
+        { question: "Where do I RSVP?", answer: "Our RSVPs are all online (scroll up to the envelope and scroll down a bit to open it), but if you have trouble with the form or finding your name please reach out to Jessie or Ruben!" },
+        { question: "What date should I RSVP by?", answer: "Please RSVP by January 15th." },
+        { question: "Will your wedding be indoors or outdoors?", answer: "Our ceremony will be outside, but the reception after will be held indoors. February in Texas could be chilly, so dress accordingly. If needed, we will provide heaters." },
+        { question: "What's for dinner?!", answer: "We will be serving Italian, buffet style. The main menu consists of salad, chicken paresan, spaghetti & meatballs, julienned vegetables,and of course cake! :)" }
+      ],
+
     };
   },
   methods:{
@@ -377,12 +376,16 @@ export default {
 </script>
 <style scoped>
 #homeSection{
-    /* background-image: url("/images/background_green_paper.jpg"); */
-    background-color: var(--clr-beige);
+    background-color: var(--clr-cassidy);
+    /* background-color: var(--clr-light-green); */
     overflow: hidden;
     background-repeat:repeat; /* prevents tiling */
     image-rendering: auto;        /* improves rendering */
 
+}
+#faqsSection{
+  background-color: var(--clr-kaylee);
+  padding: 5%;
 }
 .background-content {
   position: absolute;
@@ -397,7 +400,7 @@ export default {
   width: 100%;
   height:1800px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
-  background-color: var(--clr-light-green);
+  background-color: var(--clr-cassidy);
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
@@ -494,7 +497,7 @@ export default {
   text-align: center;
   width: 100%;
   color:white;
-  font-size: 200%;
+  font-size: 300%;
 }
 
 </style>
