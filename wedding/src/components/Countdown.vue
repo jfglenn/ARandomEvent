@@ -47,6 +47,13 @@ export default {
   }
 };
 </script>
+<style>
+
+@media (max-width: 430px) { /* iPhone 14 pro max */
+
+
+}
+</style>
 
 <!-- <template>
   <div>

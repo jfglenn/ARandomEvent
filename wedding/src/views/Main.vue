@@ -412,6 +412,30 @@ export default {
   display: block;
 }
 
+/* h1{
+  position: sticky;
+  top: 50%;
+} */
+
+.image-container {
+  display: block;
+  position: relative;
+  line-height: 0; /* keep your existing style */
+  overflow: hidden;
+}
+
+.countdown-wrapper {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  color:white;
+  font-size: 300%;
+}
+
+
 @media (max-width: 1024px) {
   .frame-image {
     width: 100%;
@@ -428,6 +452,10 @@ export default {
   .frame-scroll-wrapper {
     height:1550px;
   }
+
+    .countdown-wrapper {
+  font-size: 100%;
+}
 }
 
 @media (max-width: 820px) {
@@ -447,9 +475,7 @@ export default {
     height:600px;
   }
 
-  .countdown-wrapper {
-  font-size: 100%;
-}
+
 }
 
 @media (max-width: 360px) { /* samsung galaxy s8+ */
@@ -481,27 +507,5 @@ export default {
   }
 }
 
-/* h1{
-  position: sticky;
-  top: 50%;
-} */
-
-.image-container {
-  display: block;
-  position: relative;
-  line-height: 0; /* keep your existing style */
-  overflow: hidden;
-}
-
-.countdown-wrapper {
-  position: absolute;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  width: 100%;
-  color:white;
-  font-size: 300%;
-}
 
 </style>
