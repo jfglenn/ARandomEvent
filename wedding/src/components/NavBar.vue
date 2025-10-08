@@ -98,7 +98,7 @@ export default {
 
 @media (max-width: 1024px) {
   .nav {
-    /* top: 0; */
+    top: 0; 
     right: 0;
     left: 0;
     bottom: auto;
@@ -108,6 +108,7 @@ export default {
     margin: 0;
     padding: 10px;
     background-color: rgba(0, 0, 0, 0.6);
+    position: sticky
   }
 }
 </style>
