@@ -107,6 +107,7 @@ export default {
     align-items: center;
     margin: 0;
     padding: 10px;
+    /* background-color: transparent; */
     background-color: rgba(0, 0, 0, 0.6);
     position: sticky
   }

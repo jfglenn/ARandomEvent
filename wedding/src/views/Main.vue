@@ -446,6 +446,10 @@ export default {
   .frame-scroll-wrapper {
     height:600px;
   }
+
+  .countdown-wrapper {
+  font-size: 100%;
+}
 }
 
 @media (max-width: 360px) { /* samsung galaxy s8+ */

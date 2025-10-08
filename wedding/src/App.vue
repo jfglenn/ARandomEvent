@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <div class="website-header" style="color:white; display: flex;justify-content: center; align-items: center;">The Silvas 2026</div>
+    <div class="website-header" style="color:white; display: flex;justify-content: center; align-items: center;"><label class="website-title">The Silvas 2026</label></div>
     <router-view/>
   </div>
 </template>
@@ -30,6 +30,11 @@ nav a.router-link-exact-active {
 .website-header{
   width: 100%;
   height: 50px;
-  background-color: var(--clr-bella)
+  background-color: var(--clr-bella);
+  
+}
+
+.website-title{
+  font-size: x-large;
 }
 </style>
