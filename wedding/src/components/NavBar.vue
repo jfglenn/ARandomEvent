@@ -98,7 +98,7 @@ export default {
 
 @media (max-width: 1024px) {
   .nav {
-    top: 0;
+    /* top: 0; */
     right: 0;
     left: 0;
     bottom: auto;
