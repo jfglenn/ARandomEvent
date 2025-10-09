@@ -399,8 +399,7 @@ export default {
 
 }
 #faqsSection{
-  /* background-color: var(--clr-kaylee); */
-  /* padding: 5%; */
+  overflow:visible;
 }
 .faq-wrapper{
   position: absolute;
