@@ -101,7 +101,7 @@ export default {
   text-align:left;
 }
 
-.accordion-question label {
+.accordion-question label, .accordion-question span {
   font-family: "JHandwriting";
   color: var(--clr-bella2)
 }
