@@ -1,5 +1,6 @@
 <template>
   <div class="scrapbook">
+    {{ getScreenDimension() }}
     <NavBar id="navBar" @scrollTo="scrollToSection"></NavBar>
     <section id="homeSection">
       <PhotoPile></PhotoPile> 
@@ -89,6 +90,15 @@ export default {
     ...mapMutations('store',[
       'updateUserContext'
     ]),
+    getScreenDimension(){
+      return `${this.getWindowWidth()} x ${this.getWindowHeight()}`
+    },
+     getWindowWidth(){
+      return window.innerWidth;
+    },
+    getWindowHeight(){
+      return window.innerHeight;
+    },
     envelopeTopSrc(frame){
       return `/images-compressed/envelopeFrames/envelope_top/Envelope_Top_${frame}.png`;
     },
