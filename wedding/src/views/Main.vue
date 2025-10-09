@@ -78,7 +78,7 @@ export default {
         {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010'), showLetter: true},
       ],
       faqs: [
-        { question: "Where do I RSVP?", answer: "Our RSVPs are all online (scroll up to the envelope and scroll down a bit to open it), but if you have trouble with the form or finding your name please reach out to Jessie or Ruben!" },
+        { question: "Where do I RSVP?", answer: "Our RSVPs are all online (scroll up to the envelope), but if you have trouble with the form or finding your name please reach out to Jessie or Ruben!" },
         { question: "What date should I RSVP by?", answer: "Please RSVP by January 15th." },
         { question: "Will your wedding be indoors or outdoors?", answer: "Our ceremony will be outside, but the reception after will be held indoors. February in Texas could be chilly, so dress accordingly. If needed, we will provide heaters." },
         { question: "What's for dinner?!", answer: "We will be serving Italian, buffet style. The main menu consists of salad, chicken paresan, spaghetti & meatballs, julienned vegetables,and of course cake! :)" }
