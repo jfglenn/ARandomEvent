@@ -397,8 +397,8 @@ export default {
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  text-align: center;
   width: 100%;
+  width:50%;
 }
 .background-content {
   position: absolute;
@@ -468,6 +468,9 @@ export default {
 
     .countdown-wrapper {
   font-size: 100%;
+}
+.faq-wrapper{
+  width:100%;
 }
 }
 

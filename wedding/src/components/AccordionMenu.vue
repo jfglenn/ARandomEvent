@@ -62,7 +62,7 @@ export default {
 <style scoped>
 /* Accordion Container */
 .faq-accordion {
-  max-width: 600px;
+  /* max-width: 600px; */
   margin: 0 auto;
   padding: 1em;
   font-family: "JHandwriting";
@@ -115,6 +115,7 @@ export default {
 .accordion-answer p {
   margin: 1em;
   line-height: 1.5;
+  text-align: left;
 }
 
 /* Arrow Rotation */
