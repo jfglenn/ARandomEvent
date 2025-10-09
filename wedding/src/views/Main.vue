@@ -24,7 +24,7 @@
     </section>
     <section id="faqsSection">
       <div class="image-container">
-        <img :src="`/images-compressed/blurry.jpg`" style="width:100%">
+        <img :src="getWindowWidth() <= 540 ? `/images-compressed/blurry_long.jpg` :`/images-compressed/blurry.jpg`" style="width:100%">
         <div class="faq-wrapper">
           <AccordionMenu :items="faqs"></AccordionMenu>
         </div>
@@ -486,14 +486,14 @@ export default {
   .frame-scroll-wrapper {
     height:1200px;
   }
-  .faq-wrapper{
-  width:80%;
-}
 }
 
 @media (max-width: 540px) {
   .frame-scroll-wrapper {
     height:700px;
+  }
+  .faq-wrapper{
+    width:80%;
   }
 }
 
