@@ -103,6 +103,7 @@ export default {
 
 .accordion-question label {
   font-family: "JHandwriting";
+  color: var(--clr-bella2)
 }
 
 /* Accordion Answer Text */
