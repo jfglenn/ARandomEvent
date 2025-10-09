@@ -469,15 +469,16 @@ export default {
     .countdown-wrapper {
   font-size: 100%;
 }
-.faq-wrapper{
-  width:100%;
-}
+
 }
 
 @media (max-width: 820px) {
   .frame-scroll-wrapper {
     height:1200px;
   }
+  .faq-wrapper{
+  width:80%;
+}
 }
 
 @media (max-width: 540px) {
