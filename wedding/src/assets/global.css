@@ -24,8 +24,12 @@ body {
     --clr-taylor: #494f2d;
     --clr-kaylee: #888165;
     --clr-bella:#42251f;
+    --clr-bella2:#513c26;
+    --clr-dark-beige: #D5CDAE;
+    --clr-light-beige: #FEF9ED;
+    --clr-moss-green: #8F841B;
 
-    --clr-beige: #EEDCA8;
+    /* --clr-beige: #EEDCA8;
     --clr-sage-green: #EBEED0;
     --clr-beige-grey: #C7B68E;
     --clr-light-green: #A3B76C;
@@ -68,6 +72,6 @@ body {
     --clr-warning-90: #fce6cf;
     --clr-success-40: var(--clr-accent1-40);
     --clr-success-50: var(--clr-accent1-50);
-    --clr-success-90: var(--clr-accent1-90);
+    --clr-success-90: var(--clr-accent1-90); */
   }
 }

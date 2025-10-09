@@ -108,9 +108,9 @@ export default {
     async authUser(){
       try {
         // DEBUG TO PREVENT ADDITIONAL DATABASE READS 
-        // this.guestFound = true; 
-        // this.guest.hasMadeFirstSubmission = true; 
-        // return;
+        this.guestFound = true; 
+        this.guest.hasMadeFirstSubmission = true; 
+        return;
         let guest = await api.getGuestByRsvpCode(this.guest.rsvpCode);
         if(!guest){
           this.showInvitationNotFoundError = true;
@@ -234,7 +234,7 @@ button {
 }
 
 .radio-group input[type="radio"] {
-   accent-color: rgb(94, 180, 94);
+   accent-color: var(--clr-moss-green);
 }
 
 /* Textarea */

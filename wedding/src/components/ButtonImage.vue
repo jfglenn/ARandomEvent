@@ -21,7 +21,7 @@ export default {
     props: ["src", "isActive", "href"],
     data(){
         return{
-            activeSrc: require('@/assets/images/menu_white/menu_white_ring.png')
+            activeSrc: require('@/assets/images/menu_black/menu_black_ring.png')
         }
         
     },
@@ -59,7 +59,7 @@ export default {
 }
 
 .btn:hover {
-    border-color: white;
+    border-color: black;
 }
 
 .img {

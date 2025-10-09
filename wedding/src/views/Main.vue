@@ -22,8 +22,13 @@
       </div>
     </section>
     <section id="faqsSection">
-
-        <AccordionMenu :items="faqList"></AccordionMenu>
+      <div class="image-container">
+        <img :src="`/images-compressed/blurry.jpg`" style="width:100%">
+        <div class="faq-wrapper">
+          <AccordionMenu :items="faqs"></AccordionMenu>
+        </div>
+      </div>
+        
 
     </section>
     <!-- <section id="thebigdaySection">
@@ -71,7 +76,7 @@ export default {
         {frame: '009', top: this.envelopeTopSrc('006'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('009'), showLetter: true},
         {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010'), showLetter: true},
       ],
-      faqList: [
+      faqs: [
         { question: "Where do I RSVP?", answer: "Our RSVPs are all online (scroll up to the envelope and scroll down a bit to open it), but if you have trouble with the form or finding your name please reach out to Jessie or Ruben!" },
         { question: "What date should I RSVP by?", answer: "Please RSVP by January 15th." },
         { question: "Will your wedding be indoors or outdoors?", answer: "Our ceremony will be outside, but the reception after will be held indoors. February in Texas could be chilly, so dress accordingly. If needed, we will provide heaters." },
@@ -376,7 +381,7 @@ export default {
 </script>
 <style scoped>
 #homeSection{
-    background-color: var(--clr-cassidy);
+    background-color: var(--clr-dark-beige);
     /* background-color: var(--clr-light-green); */
     overflow: hidden;
     background-repeat:repeat; /* prevents tiling */
@@ -384,8 +389,16 @@ export default {
 
 }
 #faqsSection{
-  background-color: var(--clr-kaylee);
-  padding: 5%;
+  /* background-color: var(--clr-kaylee); */
+  /* padding: 5%; */
+}
+.faq-wrapper{
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
 }
 .background-content {
   position: absolute;
@@ -400,7 +413,7 @@ export default {
   width: 100%;
   height:1800px;
   /* background-image: url("/images/background_blue_paper.jpg"); */
-  background-color: var(--clr-cassidy);
+  background-color: var(--clr-light-beige);
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
@@ -431,7 +444,7 @@ export default {
   transform: translate(-50%, -50%);
   text-align: center;
   width: 100%;
-  color:white;
+  color: var(--clr-light-beige);
   font-size: 300%;
 }
 
