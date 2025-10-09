@@ -172,7 +172,7 @@ export default {
                 end: "+=800",
                 scrub: true,
                 pin: '.pin-wrapper',
-                markers: true
+                //markers: true
               }
             })
 
@@ -206,7 +206,7 @@ export default {
                 end: "+=600",
                 scrub: true,
                 pin: '.pin-wrapper',
-                markers: true
+                //markers: true
               }
             })
 
@@ -240,7 +240,7 @@ export default {
                 end: "+=400",
                 scrub: true,
                 pin: '.pin-wrapper',
-                markers: true
+                //markers: true
               }
             })
 
@@ -274,7 +274,7 @@ export default {
                 end: "+=200",
                 scrub: true,
                 pin: '.pin-wrapper',
-                markers: true
+                //markers: true
               }
             })
 
@@ -308,7 +308,7 @@ export default {
                 end: "+=200",
                 scrub: true,
                 pin: '.pin-wrapper',
-                markers: true
+                //markers: true
               }
             })
 
