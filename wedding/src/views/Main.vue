@@ -1,8 +1,9 @@
 <template>
-  <div class="scrapbook">
-    {{ getScreenDimension() }}
+  <div @click="debugScreenSize" class="scrapbook">
     <NavBar id="navBar" @scrollTo="scrollToSection"></NavBar>
     <section id="homeSection">
+         {{ showScreenDim ? `${getScreenDimension()}` : ``}}
+         <!-- {{ tapCount }} -->
       <PhotoPile></PhotoPile> 
     </section>
     <section id="filler">
@@ -62,6 +63,8 @@ export default {
   },
   data() {
     return {
+      tapCount: 0,
+      showScreenDim: false,
       mm: null,
       totalFrames: 10, // Change to match your image count
       frameIndex: 1,
@@ -90,6 +93,15 @@ export default {
     ...mapMutations('store',[
       'updateUserContext'
     ]),
+    debugScreenSize() {
+      this.tapCount++;
+      clearTimeout(this.tapTimer);
+      
+      this.tapTimer = setTimeout(() => {
+        if (this.tapCount >= 8) this.showScreenDim = !this.showScreenDim
+        this.tapCount = 0;
+      }, 500);
+    },  
     getScreenDimension(){
       return `${this.getWindowWidth()} x ${this.getWindowHeight()}`
     },
