@@ -16,6 +16,7 @@
     </section>
     <section id="rsvpSection"> 
       <div class="frame-scroll-wrapper">
+         <img class="rsvp-arrow" :src="rsvpArrow"/>
         <div class="pin-wrapper">
           <div class="frame-container">
             <Envelope ref="envelope" class="frame-image" :top="envelopeTop" :background="envelopeBackground" :bottom="envelopeBottom" :showLetter="shouldShowLetter"></Envelope>
@@ -63,6 +64,7 @@ export default {
   },
   data() {
     return {
+      rsvpArrow: require('@/assets/images/invitation_doodle.png'),
       tapCount: 0,
       showScreenDim: false,
       mm: null,
@@ -402,6 +404,14 @@ export default {
 }
 </script>
 <style scoped>
+.rsvp-arrow{
+  position:absolute;
+  transform: rotate(50deg);
+  width: 25%;
+  height: auto;
+  right: 65%;
+  top: 5%;
+}
 #homeSection{
     background-color: var(--clr-dark-beige);
     /* background-color: var(--clr-light-green); */
@@ -438,6 +448,7 @@ export default {
   background-repeat:repeat; /* prevents tiling */
   image-rendering: auto; 
   z-index:2;
+  position:relative;
 }
 
 .frame-image {
