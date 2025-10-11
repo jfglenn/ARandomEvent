@@ -1,5 +1,5 @@
 <template>
-  <div class="collage-container">
+  <div class="collage-container" :style="{ height: remainingHeight }">
     
     <!-- Animated group of photos using transition-group -->
     <div name="photo" class="photo-group">
@@ -87,14 +87,12 @@ export default {
       displayedPhotos: [],
       draggingId: null,
       activePointer: null,
-      dragStart: { x: 0, y: 0 },
-      dragEnd: { x: 0, y: 0},
-      offsetsStart: { x: 0, y: 0 },
       focusedId : null,
       focusedPhotoOriginalStyle: null,
-      photosInitDone: false,
       lightboxActive: false,
       isZoomed: false,
+      isMounted: false,
+      remainingHeight: '100vh'
     };
   },
   mounted() {
@@ -102,6 +100,10 @@ export default {
     window.addEventListener('pointermove', this.onPointerMove, { passive: false });
     window.addEventListener('pointerup', this.endPointer);
     window.addEventListener('pointercancel', this.endPointer);
+
+    this.isMounted = true;
+    this.calculateHeight();
+    window.addEventListener('resize', this.handleResize);
   },
   created(){
     this.initPhotos();
@@ -114,11 +116,32 @@ export default {
   computed:{
     getDisplayedPhotos(){
       return this.displayedPhotos;
-    }
+    },
   },
   watch:{
   },
   methods: {
+    getWebsiteHeaderHeight(){
+      const headerElement = document.querySelector(".website-header");
+      if (headerElement) {
+        const headerHeight = headerElement.offsetHeight;
+        return headerHeight;
+      }
+
+      return 50; // default it;
+    },
+    calculateHeight() {
+      // debugger
+      // const headerElement = document.querySelector(".website-header");
+      // if (headerElement) {
+        // const headerHeight = headerElement.offsetHeight;
+        this.remainingHeight = `${window.innerHeight - this.getWebsiteHeaderHeight()}px`;
+      // }
+    },
+    handleResize(){
+      this.calculateHeight();
+      this.reshufflePhotos();
+    },
     openLightbox() {
       this.lightboxActive = true;
     },
@@ -167,9 +190,6 @@ export default {
     },
     // Animate each photo with staggered timing and random position
     animatePhotos() {
-      // if(!this.photosInitDone)
-      //   return
-
       if (this.displayedPhotos.length > 0) return;
 
       this.displayedPhotos = []
@@ -218,7 +238,7 @@ export default {
     // Return a more spread-out vertical offset
     getCenteredOffsetY() {
       let photoPileHeightSpread = window.innerWidth <= 1024 ? 200 : 100; // how high/low you want the photos to be displayed
-      let offsetCenter = window.innerHeight / 2 - photoPileHeightSpread;
+      let offsetCenter = window.innerHeight / 2 + this.getWebsiteHeaderHeight() - photoPileHeightSpread;
       let yCap = 500;
       const maxY = Math.min(offsetCenter, yCap);
       return Math.floor(Math.random() * (2 * maxY) - maxY);
@@ -388,7 +408,7 @@ export default {
     },
     getPhotoIndexFromId(id){
       return this.displayedPhotos.findIndex(p => p.id == id)
-    }
+    },
   },
 };
 </script>
@@ -397,7 +417,7 @@ export default {
 /* ========== Layout Containers ========== */
 .collage-container {
   width: 100vw;
-  height: 100vh;
+  /* height: 100vh; */
   position: relative;
   overflow: visible;
   display: flex;

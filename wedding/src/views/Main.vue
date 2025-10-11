@@ -410,7 +410,7 @@ export default {
   width: 25%;
   height: auto;
   right: 65%;
-  top: 5%;
+  top: 2%;
 }
 #homeSection{
     background-color: var(--clr-dark-beige);
@@ -497,11 +497,6 @@ export default {
   .frame-scroll-wrapper {
     height:1550px;
   }
-
-    .countdown-wrapper {
-  font-size: 100%;
-}
-
 }
 
 @media (max-width: 820px) {
@@ -516,6 +511,9 @@ export default {
   }
   .faq-wrapper{
     width:80%;
+  }
+  .countdown-wrapper {
+    font-size: 100%;
   }
 }
 

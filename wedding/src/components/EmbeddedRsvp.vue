@@ -167,7 +167,7 @@ button,
 input::placeholder,
 textarea::placeholder { 
   font-family: "JHandwriting";
-  font-style: normal;
+  font-style: normal
 }
 
 .rsvp-widget { 
@@ -193,7 +193,6 @@ h3, h4 {
 input, select, textarea { 
   width:100%; 
   padding:12px; 
-  border:1px solid #d1d5db; 
   box-shadow: none;
   background: none;
   border: none;
@@ -201,6 +200,10 @@ input, select, textarea {
   margin-top:6px; 
   box-sizing: border-box; 
   font-size: 1rem;
+}
+
+input{
+  border:1px solid black; 
 }
 
 /* Buttons */
