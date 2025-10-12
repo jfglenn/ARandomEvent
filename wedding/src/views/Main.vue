@@ -34,9 +34,9 @@
         
 
     </section>
-    <!-- <section id="thebigdaySection">
-     
-    </section> -->
+    <section id="theWeddingPartySection">
+      <TheWeddingParty/>
+    </section>
     <a href="https://www.flaticon.com/free-icons/marriage" title="marriage icons">Marriage icons created by smashingstocks - Flaticon</a>
   </div>
 </template>
@@ -52,6 +52,7 @@ import { mapState, mapGetters, mapActions, mapMutations } from 'vuex';
 import Envelope from '@/components/Envelope.vue';
 import Countdown from '@/components/Countdown.vue';
 import AccordionMenu from '@/components/AccordionMenu.vue';
+import TheWeddingParty from '@/components/TheWeddingParty.vue';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default {
@@ -60,7 +61,8 @@ export default {
     NavBar,
     Envelope,
     Countdown,
-    AccordionMenu
+    AccordionMenu,
+    TheWeddingParty
   },
   data() {
     return {

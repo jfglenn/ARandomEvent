@@ -26,6 +26,7 @@ export default {
         { id: 'rsvp', src: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), href:'#rsvp' },
         { id: 'faqs', src: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), href:'#faqs' },
         { id: 'registry', src: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), href:'https://www.amazon.com/wedding/share/TheSilvas2026' },
+        { id: 'theWeddingParty', src: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), href:'#theWeddingParty'}
       ],
       activeLink: 'home',
       observer: null

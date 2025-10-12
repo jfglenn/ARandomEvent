@@ -101,15 +101,13 @@ export default {
     window.addEventListener('pointerup', this.endPointer);
     window.addEventListener('pointercancel', this.endPointer);
 
-    this.isMounted = true;
     this.calculateHeight();
-    window.addEventListener('resize', this.handleResize);
   },
   created(){
     this.initPhotos();
   },
   beforeDestroy() {
- window.removeEventListener('pointermove', this.onPointerMove);
+  window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.endPointer);
     window.removeEventListener('pointercancel', this.endPointer);
   },
@@ -131,16 +129,7 @@ export default {
       return 50; // default it;
     },
     calculateHeight() {
-      // debugger
-      // const headerElement = document.querySelector(".website-header");
-      // if (headerElement) {
-        // const headerHeight = headerElement.offsetHeight;
-        this.remainingHeight = `${window.innerHeight - this.getWebsiteHeaderHeight()}px`;
-      // }
-    },
-    handleResize(){
-      this.calculateHeight();
-      this.reshufflePhotos();
+      this.remainingHeight = `${window.innerHeight - this.getWebsiteHeaderHeight()}px`;
     },
     openLightbox() {
       this.lightboxActive = true;
