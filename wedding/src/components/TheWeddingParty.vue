@@ -1,13 +1,13 @@
 <template>
-  <div style="background-color: var(--clr-dark-beige); display:grid;grid-template-columns: 1fr 1fr;">
-    <template v-for="bridesmaid in bridesmaids">
-      <div></div>
-      <div>
-          <img :src="bridesmaid.src"/>
-      </div>
-    </template>
-   
-
+  <div>
+    <div style="background-color: var(--clr-dark-beige);display:grid;grid-template-columns: 1fr 2fr;">
+        <div>
+          <!-- <img class="weddingPartyPhotoTitle" :id="`${bridesmaids.cassidy.name}-title`" :src="bridesmaids.cassidy.title"/>-->
+          </div>
+        <div>
+          <img class="weddingPartyPhoto" :id="bridesmaids.cassidy.name" :src="bridesmaids.cassidy.src"/>
+        </div>
+    </div>
   </div>
 </template>
 <script>
@@ -17,9 +17,9 @@ export default {
   },
   data() {
     return {
-      bridesmaids: [
-        {name: 'cassidy', src: require('@/assets/images/bridesmaids_cassidy.png')}
-      ]
+      bridesmaids:{
+        cassidy: {src: require('@/assets/images/bridesmaid_cassidy.png')}
+      }
     }
   },
   methods: {
@@ -27,4 +27,12 @@ export default {
 }
 </script>
 <style>
+.weddingPartyPhoto{
+  width:100%;
+  margin:2%;
+}
+
+#cassidy{
+  justify-self: right;
+}
 </style>
