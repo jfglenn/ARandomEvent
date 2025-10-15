@@ -14,10 +14,10 @@
       <div>
       </div>
       <div>
-        <img class="weddingPartyPhoto" :id="bridesmaids.kaylee.name" :src="bridesmaids.kaylee.src"/>
+        <img class="weddingPartyPhoto" :id="bridesmaids.bella.name" :src="bridesmaids.bella.src"/>
       </div>
       <div>
-        <img class="weddingPartyPhoto" :id="bridesmaids.bella.name" :src="bridesmaids.bella.src"/>
+        <img class="weddingPartyPhoto" :id="bridesmaids.kaylee.name" :src="bridesmaids.kaylee.src"/>
       </div>
       <div>
       </div>
