@@ -46,10 +46,6 @@ export default {
 <style>
 .weddingPartyPhoto{
   width:100%;
-  margin:2%;
 }
 
-#cassidy{
-  justify-self: right;
-}
 </style>
