@@ -74,6 +74,12 @@ export default {
     }
 }
 
+@media screen and (max-width: 500px) {
+    .img {
+        width: 30px;
+    }
+}
+
 .active-link-icon {
     width: 40px;
     height: auto;
