@@ -34,9 +34,9 @@
         
 
     </section>
-    <section id="theWeddingPartySection">
+    <!-- <section id="theWeddingPartySection">
       <TheWeddingParty/>
-    </section>
+    </section> -->
     <a href="https://www.flaticon.com/free-icons/marriage" title="marriage icons">Marriage icons created by smashingstocks - Flaticon</a>
   </div>
 </template>

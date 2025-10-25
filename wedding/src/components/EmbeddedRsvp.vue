@@ -38,7 +38,7 @@
     <!-- form input -->
     <template v-else>
       <h4 style="margin-top: 0%; text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
-      <p class="submission-message"><strong>We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by February 7th, 2026</strong></p>
+      <h4 style="margin-top: 0%; text-align: left;" class="submission-message"><strong>We've reserved {{ guest.reservedSeats }} seats in your name. Please finalize your RSVP by February 7th, 2026</strong></h4>
       <div class="card">
         <form @submit.prevent="submitRsvp">
           <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
@@ -265,7 +265,7 @@ textarea {
   }
 
   h3, h4 {
-    font-size: 20px;
+    font-size: 15px;
   }
 
   button { 
