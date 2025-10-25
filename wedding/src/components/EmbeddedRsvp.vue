@@ -2,7 +2,8 @@
   <!-- Initial form shown - enter RSVP code -->
   <div v-if="!guestFound" class="rsvp-widget">
     <div class="card">
-      <h4 v-if="showInvitationNotFoundError">Sorry, we could not find your invitation.</h4>
+      <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
+      <h4 v-if="showInvitationNotFoundError" style="color:darkred">Sorry, we could not find your invitation.</h4>
       <form @submit.prevent="authUser">
           
           <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
@@ -25,18 +26,19 @@
     </template>
     <!-- summary RSVP page-->
     <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
-      <h4 class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by January 15th, 2026. We would love to celebrate with you!" }}</h4>
+      <h4 class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by February 7th, 2026. We would love to celebrate with you!" }}</h4>
       <span class="submission-summary-details" style="display:flex;flex-direction: column;">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
-        <span v-if="guest.reservedSeats > 1"><b>Plus one: </b>{{ guest.plusOneName ? guest.plusOneName : "N/A" }}</span>
+        <span v-if="guest.reservedSeats > 1"><b>Number of +1s attending: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
       </span>
       <button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
     </template>
     <!-- form input -->
     <template v-else>
-      <h4 class="submission-message">We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by January 15th, 2026</h4>
+      <h4 style="margin-top: 0%; text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
+      <p class="submission-message"><strong>We have reserved {{ guest.reservedSeats }} seats in your name. Please kindly finalize your RSVP by February 7th, 2026</strong></p>
       <div class="card">
         <form @submit.prevent="submitRsvp">
           <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
@@ -60,8 +62,8 @@
             <template v-if="guest.reservedSeats > 1">
               <label>We have reserved {{ guest.reservedSeats }} seat(s) in your honor</label>
               <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
-                <label>Name of Plus One</label>
-                <input v-model="guest.plusOneName" type="text" style="margin:0px 5% 0% 5%">
+                <label>Number of +1s attending</label>
+                <input v-model="guest.attendingPlusOneCount" type="number" :max="guest.reservedSeats - 1" style="margin:0px 5% 0% 5%">
               </span>
             </template>
           </div>
@@ -88,8 +90,8 @@ export default {
         rsvpCode: '',
         email: '',
         isAttending: false,
-        plusOneName: '',
-        reservedSeats: false,
+        attendingPlusOneCount: 0,
+        reservedSeats: 2,
         hasMadeFirstSubmission: false
       },
       showInvitationNotFoundError: false,
@@ -113,9 +115,10 @@ export default {
         return;
         let guest = await api.getGuestByRsvpCode(this.guest.rsvpCode);
         if(!guest){
-          this.showInvitationNotFoundError = true;
+          // this.showInvitationNotFoundError = true;
+          this.$toast.error("Sorry, we could not find your invitation. Make sure you've entered the code from your invitation correctly. Code is case-sensitve.")
+          this.setGuestValid(false);
           return;
-          this.setGuestValid(false)
         }
 
         if(guest.info.rsvpCode == this.guest.rsvpCode){
@@ -132,7 +135,7 @@ export default {
           this.guest.fullName = guestInfo.fullName || '';
           this.guest.email = guestInfo.email || '';
           this.guest.isAttending = !!guestInfo.isAttending;
-          this.guest.plusOneName = guestInfo.plusOneName || '';
+          this.guest.attendingPlusOneCount = guestInfo.attendingPlusOneCount || 0;
           this.guest.reservedSeats = guestInfo.reservedSeats || 1;
           this.guest.hasMadeFirstSubmission = guestInfo.hasMadeFirstSubmission || false;
         }
@@ -144,8 +147,8 @@ export default {
     async submitRsvp(){
       try{
         debugger
-        if(this.guest.reservedSeats > 1 && !this.guest.plusOneName)
-          this.guest.plusOneName = "NONE";
+        if(this.guest.reservedSeats > 1 && this.guest.attendingPlusOneCount < 1)
+          this.guest.attendingPlusOneCount = 0;
 
         if(this.guest.hasMadeFirstSubmission == false)
           this.guest.hasMadeFirstSubmission = true;
@@ -153,7 +156,8 @@ export default {
         await api.updateGuest(this.getGuestDocumentId, this.guest)
       } catch (error) {
         console.error('Error updating rsvp: ', error)
-        this.showSubmissionError = true;
+        // this.showSubmissionError = true;
+        this.$toast.error("Something went wrong during your submission. Refresh the page and try again. If the issue persists, contact us through email or text.")
       }
       this.showSubmissionSummary = true;
     }
@@ -171,7 +175,7 @@ textarea::placeholder {
 }
 
 .rsvp-widget { 
-  margin: 0% 5%; 
+  margin: 0% 2%; 
 }
 
 .card { 
@@ -192,6 +196,7 @@ h3, h4 {
 
 input, select, textarea { 
   width:100%; 
+  height:80%;
   padding:12px; 
   box-shadow: none;
   background: none;
