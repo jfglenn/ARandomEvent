@@ -7,7 +7,8 @@ import {
   where, 
   limit, 
   getDocs,
-  updateDoc
+  updateDoc,
+  writeBatch
 } from 'firebase/firestore'
 
 export const api = {
@@ -93,4 +94,17 @@ console.log('Full URL:', window.location.href);
       throw error;
     }
   },
+  async uploadGuests() {
+    
+    const batch = writeBatch(db);
+
+    docs.forEach(d => {
+      const { id, ...data } = d; // remove id from the data
+      const ref = doc(db, "myCollection", id); // custom ID here
+      batch.set(ref, data);
+    });
+
+    await batch.commit();
+    console.log("Bulk insert complete!");
+  }
 }

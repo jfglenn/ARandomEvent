@@ -2,6 +2,7 @@
   <!-- Initial form shown - enter RSVP code -->
   <div v-if="!guestFound" class="rsvp-widget">
     <div class="card">
+      <h4 style="text-align: left;">Please finalize your RSVP by February 7th, 2026.</h4>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <h4 v-if="showInvitationNotFoundError" style="color:darkred">Sorry, we could not find your invitation.</h4>
       <form @submit.prevent="authUser">
@@ -27,18 +28,19 @@
     <!-- summary RSVP page-->
     <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
       <h4 class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by February 7th, 2026. We would love to celebrate with you!" }}</h4>
+      <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <span class="submission-summary-details" style="display:flex;flex-direction: column;">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
-        <span v-if="guest.reservedSeats > 1"><b>Number of +1s attending: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
+        <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Number of +1s attending: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
       </span>
       <button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
     </template>
     <!-- form input -->
     <template v-else>
       <!-- <h4 style="margin-top: 0%; text-align: left;"></h4> -->
-      <h4 style="margin-top: 0%; text-align: left;" class="submission-message"><strong>We've reserved {{ guest.reservedSeats }} seats in your name. Please finalize your RSVP by February 7th, 2026. We respectfully request an adults-only celebration, with the exception of nursing babies.</strong></h4>
+      <h4 style="margin-top: 0%; text-align: left;" class="submission-message"><strong>We've reserved {{ guest.reservedSeats }} seat(s) in your name.</strong></h4>
       <div class="card">
         <form @submit.prevent="submitRsvp">
           <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
@@ -60,10 +62,9 @@
 
           <div v-if="guest.isAttending">
             <template v-if="guest.reservedSeats > 1">
-              <label>We have reserved {{ guest.reservedSeats }} seat(s) in your honor</label>
               <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
                 <label>Number of +1s attending</label>
-                <input v-model="guest.attendingPlusOneCount" type="number" :max="guest.reservedSeats - 1" style="margin:0px 5% 0% 5%">
+                <input v-model="guest.attendingPlusOneCount" type="number" :min="0" :max="guest.reservedSeats - 1" style="margin:0px 5% 0% 5%">
               </span>
             </template>
           </div>
@@ -74,6 +75,8 @@
         </form>
       </div>
     </template>
+
+     <!-- <button @click="uploadGuests">Upload guests</button> -->
   </div>
 </template>
 
@@ -107,6 +110,9 @@ export default {
   },
   methods: {
     ...mapMutations(['updateUserContext', 'setGuestValid']),
+    async uploadGuests(){
+      await api.uploadGuests();
+    },
     async authUser(){
       try {
         // DEBUG TO PREVENT ADDITIONAL DATABASE READS 

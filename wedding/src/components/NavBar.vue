@@ -4,7 +4,7 @@
       v-for="link in navLinks"
       :key="link.id"
       :id="link.id" 
-      :src="link.src"
+      :src="mobileMenu ? link.srcWhite : link.srcBlack"
       :isActive="activeLink == link.id"
       :href="link.href"
       @setActive="setActive"
@@ -22,14 +22,19 @@ export default {
   data() {
     return {
       navLinks: [
-        { id: 'home', src: require('@/assets/images/menu_black/menu_black_ruben_home.png'), href:'#home'},
-        { id: 'rsvp', src: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), href:'#rsvp' },
-        { id: 'faqs', src: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), href:'#faqs' },
-        { id: 'registry', src: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), href:'https://www.amazon.com/wedding/share/TheSilvas2026' },
-        { id: 'theWeddingParty', src: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), href:'#theWeddingParty'}
+        { id: 'home', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_home.png'), srcWhite: require('@/assets/images/menu_black/menu_black_ruben_home.png'), href:'#home'},
+        { id: 'rsvp', srcBlack: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), srcWhite: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), href:'#rsvp' },
+        { id: 'faqs', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), srcWhite: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), href:'#faqs' },
+        { id: 'registry', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), srcWhite: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), href:'https://www.amazon.com/wedding/share/TheSilvas2026' },
+        { id: 'theWeddingParty', srcBlack: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), srcWhite: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), href:'#theWeddingParty'}
       ],
       activeLink: 'home',
       observer: null
+    }
+  },
+  computed:{
+    mobileMenu(){
+      return window.innerWidth <= 1024;
     }
   },
   methods: {
