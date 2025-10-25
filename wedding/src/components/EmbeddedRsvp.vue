@@ -147,8 +147,14 @@ export default {
     async submitRsvp(){
       try{
         debugger
-        if(this.guest.reservedSeats > 1 && this.guest.attendingPlusOneCount < 1)
-          this.guest.attendingPlusOneCount = 0;
+        if(this.guest.reservedSeats > 1){
+          if( this.guest.attendingPlusOneCount < 1)
+            this.guest.attendingPlusOneCount = 0;
+          else if(this.guest.attendingPlusOneCount > this.guest.reservedSeats - 1){
+            this.$toast.error(`The number of plus ones you entered exceeds the seats reserved in your name. Please enter no more than ${this.guest.reservedSeats - 1} plus ones.`);
+            return;
+          }
+        }
 
         if(this.guest.hasMadeFirstSubmission == false)
           this.guest.hasMadeFirstSubmission = true;
