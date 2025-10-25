@@ -163,7 +163,7 @@ export default {
       } catch (error) {
         console.error('Error updating rsvp: ', error)
         // this.showSubmissionError = true;
-        this.$toast.error("Something went wrong during your submission. Refresh the page and try again. If the issue persists, contact us through email or text.")
+        this.$toast.error("Something went wrong during your submission. Refresh the page and try again. If the issue persists, contact Jessie or Ruben through text or email.")
       }
       this.showSubmissionSummary = true;
     }

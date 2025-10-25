@@ -512,7 +512,7 @@ export default {
     height:700px;
   }
   .faq-wrapper{
-    width:80%;
+    width:90%;
   }
   .countdown-wrapper {
     font-size: 100%;
