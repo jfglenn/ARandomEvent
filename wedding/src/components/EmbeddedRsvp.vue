@@ -42,7 +42,7 @@
       <!-- <h4 style="margin-top: 0%; text-align: left;"></h4> -->
       <h4 style="margin-top: 0%; text-align: left;" class="submission-message"><strong>We've reserved {{ guest.reservedSeats }} seat(s) in your name.</strong></h4>
       <div class="card">
-        <form @submit.prevent="submitRsvp">
+        <template>
           <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
             <label>Email</label>
             <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin-left:2%">
@@ -70,9 +70,9 @@
           </div>
 
           <span style="display:flex;justify-content: center;">
-            <button type="submit">Submit RSVP</button>
+            <button @click="submitRsvp">Submit RSVP</button>
           </span>
-        </form>
+        </template>
       </div>
     </template>
 
@@ -150,9 +150,20 @@ export default {
         this.setGuestValid(false)
       }
     },
+    isValidEmail(){
+      if(!this.guest.email)
+        return false;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(this.guest.email);
+    },  
     async submitRsvp(){
       try{
-        debugger
+        if(!this.isValidEmail()){
+          this.$toast.error(`Please enter a valid email address.`);
+          return
+        }
+
         if(this.guest.reservedSeats > 1){
           if( this.guest.attendingPlusOneCount < 1)
             this.guest.attendingPlusOneCount = 0;
