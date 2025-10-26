@@ -28,13 +28,13 @@
     <!-- summary RSVP page-->
     <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
       <h4 class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by February 7th, 2026. We would love to celebrate with you!" }}</h4>
-      <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <span class="submission-summary-details" style="display:flex;flex-direction: column;">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
         <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Number of +1s attending: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
       </span>
+      <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
     </template>
     <!-- form input -->
@@ -269,7 +269,7 @@ textarea {
 
 @media (max-width: 1300px) {
    span, b, label, input, select, textarea { 
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .submission-summary-details, .submission-details{
@@ -277,7 +277,7 @@ textarea {
   }
 
   h3, h4 {
-    font-size: 15px;
+    font-size: 20px;
   }
 
   button { 
@@ -387,7 +387,7 @@ textarea {
 
 }
 
-@media (max-width: 391px) { /* samsung galaxy s8+ */
+@media (max-width: 389px) { /* samsung galaxy s8+ */
   span, b, label, input, select, textarea { 
     font-size: 8px;
   }
@@ -437,7 +437,7 @@ textarea {
 
 @media (max-width: 344px) { /* galaxy fold */
   span, b, label, input, select, textarea { 
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .submission-summary-details, .submission-details{
@@ -445,7 +445,7 @@ textarea {
   }
 
   h3, h4 {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   button { 

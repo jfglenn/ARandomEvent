@@ -238,7 +238,7 @@ export default {
             });
 
             gsap.to(this.$refs.envelope.$refs.lettertest, {
-              yPercent: -100,  // adjust how far up you want it to move
+              yPercent: -95,  // adjust how far up you want it to move
               ease: "power3.in",
               scrollTrigger: {
                 trigger: ".frame-scroll-wrapper",
@@ -306,7 +306,7 @@ export default {
             });
 
             gsap.to(this.$refs.envelope.$refs.lettertest, {
-              yPercent: -110,  // adjust how far up you want it to move
+              yPercent: -120,  // adjust how far up you want it to move
               ease: "power3.in",
               scrollTrigger: {
                 trigger: ".frame-scroll-wrapper",

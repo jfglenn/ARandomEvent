@@ -41,7 +41,7 @@ export default {
 @media (max-width: 430px) {
   .rsvp-wrapper{
       margin-top: 40%;
-      width: 60%;
+      /* width: 60%; */
   }
 }
 
