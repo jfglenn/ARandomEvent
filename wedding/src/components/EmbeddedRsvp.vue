@@ -9,7 +9,7 @@
           
           <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
             <label>Code</label>
-            <input v-model.trim="guest.rsvpCode" type="text" placeholder="e.g. SMITH274" required style="margin:0px 5% 0% 5%">
+            <input v-model.trim="guest.rsvpCode" type="text" placeholder="e.g. SMITH274" required style="margin-left:2%">
           </span>
         
           <span style="display:flex;justify-content: center;">
@@ -32,7 +32,7 @@
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
-        <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Number of +1s attending: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
+        <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Additional guests: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
       </span>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
@@ -45,10 +45,10 @@
         <form @submit.prevent="submitRsvp">
           <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
             <label>Email</label>
-            <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin:0px 5% 0% 5%">
+            <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin-left:2%">
 
             <label>Attending</label>
-            <div class="radio-group" style="margin:0px 5% 0% 5%">
+            <div class="radio-group" style="margin-left:2%">
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required/>
                Yes
@@ -63,8 +63,8 @@
           <div v-if="guest.isAttending">
             <template v-if="guest.reservedSeats > 1">
               <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
-                <label>Number of +1s attending</label>
-                <input v-model="guest.attendingPlusOneCount" type="number" :min="0" :max="guest.reservedSeats - 1" style="margin:0px 5% 0% 5%">
+                <label>Additional guests</label>
+                <input v-model="guest.attendingPlusOneCount" type="number" :min="0" :max="guest.reservedSeats - 1" style="margin-left:2%">
               </span>
             </template>
           </div>

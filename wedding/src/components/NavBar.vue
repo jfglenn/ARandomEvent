@@ -22,11 +22,11 @@ export default {
   data() {
     return {
       navLinks: [
-        { id: 'home', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_home.png'), srcWhite: require('@/assets/images/menu_black/menu_black_ruben_home.png'), href:'#home'},
-        { id: 'rsvp', srcBlack: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), srcWhite: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), href:'#rsvp' },
-        { id: 'faqs', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), srcWhite: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), href:'#faqs' },
-        { id: 'registry', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), srcWhite: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), href:'https://www.amazon.com/wedding/share/TheSilvas2026' },
-        { id: 'theWeddingParty', srcBlack: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), srcWhite: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), href:'#theWeddingParty'}
+        { id: 'home', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_home.png'), srcWhite: require('@/assets/images/menu_white/menu_white_ruben_home.png'), href:'#home'},
+        { id: 'rsvp', srcBlack: require('@/assets/images/menu_black/menu_black_jessie_rsvp.png'), srcWhite: require('@/assets/images/menu_white/menu_white_jessie_rsvp.png'), href:'#rsvp' },
+        { id: 'faqs', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_faqs.png'), srcWhite: require('@/assets/images/menu_white/menu_white_ruben_faqs.png'), href:'#faqs' },
+        { id: 'registry', srcBlack: require('@/assets/images/menu_black/menu_black_ruben_registry.png'), srcWhite: require('@/assets/images/menu_white/menu_white_ruben_registry.png'), href:'https://www.amazon.com/wedding/share/TheSilvas2026' },
+        { id: 'theWeddingParty', srcBlack: require('@/assets/images/menu_black/menu_black_theWeddingParty.png'), srcWhite: require('@/assets/images/menu_white/menu_white_theWeddingParty.png'), href:'#theWeddingParty'}
       ],
       activeLink: 'home',
       observer: null
@@ -34,7 +34,8 @@ export default {
   },
   computed:{
     mobileMenu(){
-      return window.innerWidth <= 1024;
+      let screenIsMobile = window.innerWidth <= 1024;
+      return screenIsMobile;
     }
   },
   methods: {

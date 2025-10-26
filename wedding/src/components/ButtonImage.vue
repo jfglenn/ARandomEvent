@@ -1,6 +1,6 @@
 <template>
     <div class="btn-wrapper" v-if="!opensNewTab">
-        <img v-if="isActive" class="active-link-icon" :src="activeSrc"/>
+        <img v-if="isActive" class="active-link-icon" :src="mobileMenu ? activeSrcWhite : activeSrcBlack"/>
         <button type="button" class="btn scribble-hover" @click="$emit('setActive', $el.id)">
             <a :href="href">
                 <img class="img" :src="src"/>
@@ -21,13 +21,18 @@ export default {
     props: ["src", "isActive", "href"],
     data(){
         return{
-            activeSrc: require('@/assets/images/menu_black/menu_black_ring.png')
+            activeSrcBlack: require('@/assets/images/menu_black/menu_black_ring.png'),
+            activeSrcWhite: require('@/assets/images/menu_white/menu_white_ring.png'),
         }
         
     },
     computed:{
         opensNewTab(){
             return this.href.includes(".com") 
+        },
+        mobileMenu(){
+            let screenIsMobile = window.innerWidth <= 1024;
+            return screenIsMobile;
         }
     }
 }
