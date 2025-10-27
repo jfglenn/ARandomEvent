@@ -27,15 +27,18 @@
     </template>
     <!-- summary RSVP page-->
     <template v-else-if="showSubmissionSummary && guest.hasMadeFirstSubmission">
-      <h4 class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by February 7th, 2026. We would love to celebrate with you!" }}</h4>
-      <span class="submission-summary-details" style="display:flex;flex-direction: column;">
+      <h1 style="text-align:center">Found Your Invitation!</h1>
+      <h4 style="text-align:left" class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by February 7th, 2026. We would love to celebrate with you!" }}</h4>
+      <span class="submission-summary-details" style="display:flex;flex-direction: column;justify-self:center">
         <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
         <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Additional guests: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
       </span>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
-      <button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Update RSVP</button>
+      <span>
+        
+      </span><button style="display:flex; justify-content: center;" @click="showSubmissionSummary = !showSubmissionSummary">Change My Answer</button>
     </template>
     <!-- form input -->
     <template v-else>
@@ -116,9 +119,9 @@ export default {
     async authUser(){
       try {
         // DEBUG TO PREVENT ADDITIONAL DATABASE READS 
-        this.guestFound = true; 
-        this.guest.hasMadeFirstSubmission = true; 
-        return;
+        // this.guestFound = true; 
+        // this.guest.hasMadeFirstSubmission = true; 
+        // return;
         let guest = await api.getGuestByRsvpCode(this.guest.rsvpCode);
         if(!guest){
           // this.showInvitationNotFoundError = true;
@@ -177,6 +180,7 @@ export default {
           this.guest.hasMadeFirstSubmission = true;
         
         await api.updateGuest(this.getGuestDocumentId, this.guest)
+        this.$toast.success("RSVP Updated.")
       } catch (error) {
         console.error('Error updating rsvp: ', error)
         // this.showSubmissionError = true;
@@ -208,12 +212,18 @@ textarea::placeholder {
   box-sizing: border-box;
 }
 
+h1{
+  margin-top: 0%;
+  margin-bottom: 0%;
+}
+
 /* Typography */
 h3, h4 {
   margin-bottom: 12px;
   font-weight: 600;
   line-height: 1;
   text-align: center;
+  margin-top:12px;
 }
 
 
@@ -306,6 +316,10 @@ textarea {
     row-gap: 15px;
   }
 
+  h1{
+    font-size: 30px;
+  }
+
   h3, h4 {
     font-size: 28px;
   }
@@ -380,6 +394,10 @@ textarea {
 
   .submission-summary-details, .submission-details{
     row-gap: 2px;
+  }
+
+  h1{
+    font-size:16px;
   }
 
   h3, h4 {

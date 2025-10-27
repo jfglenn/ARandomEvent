@@ -34,7 +34,7 @@ export default {
 
 .rsvp-wrapper{
     position: absolute;
-    margin-top: 45%;
+    margin-top: 43%;
     width: 50%;
 }
 

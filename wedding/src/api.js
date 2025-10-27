@@ -10,6 +10,7 @@ import {
   updateDoc,
   writeBatch
 } from 'firebase/firestore'
+import { GUESTS } from './Guests';
 
 export const api = {
   async getGuests() {
@@ -98,9 +99,9 @@ console.log('Full URL:', window.location.href);
     
     const batch = writeBatch(db);
 
-    docs.forEach(d => {
+    GUESTS.data.forEach(d => {
       const { id, ...data } = d; // remove id from the data
-      const ref = doc(db, "myCollection", id); // custom ID here
+      const ref = doc(db, "Guests", id); // custom ID here
       batch.set(ref, data);
     });
 

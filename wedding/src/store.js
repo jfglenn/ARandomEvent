@@ -26,10 +26,11 @@ const toastOptions = {
 const style = document.createElement('style')
 style.textContent = `
   .custom-success {
+  background-color: #748269;
     font-family: "JHandwriting";
   }
   .custom-error {
-    background-color: darkred;
+    background-color: #C6442A;
     font-family: "JHandwriting";
   }
   `

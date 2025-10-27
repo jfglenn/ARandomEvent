@@ -91,7 +91,7 @@ export default {
   border: none;
   outline: none;
   font-size: 1.1em;
-  padding: 1em;
+  padding: 2%;
   cursor: pointer;
   display: grid;
   grid-template-columns: 10fr 1fr;

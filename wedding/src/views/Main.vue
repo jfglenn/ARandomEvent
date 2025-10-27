@@ -85,10 +85,12 @@ export default {
         {frame: '010', top: this.envelopeTopSrc('001'), background: this.envelopeBackgroundSrc(), bottom: this.envelopeBottomSrc('010'), showLetter: true},
       ],
       faqs: [
-        { question: "Where do I RSVP?", answer: "Our RSVPs are all online (scroll up to the envelope), but if you have trouble with the form or finding your name please reach out to Jessie or Ruben!" },
-        { question: "What date should I RSVP by?", answer: "Please RSVP by February 7th." },
+        // { question: "Where do I RSVP?", answer: "Our RSVPs are all online (scroll up to the envelope), but if you have trouble with the form or finding your name please reach out to Jessie or Ruben." },
+        { question: "When is the RSVP deadline?", answer: "To help us with planning, please RSVP as soon as possible. However, the final deadline to RSVP is February 7th. If you're unable to attend, you'll be missed, but please let us know by submitting your regrets as well. Your response helps us plan accordingly." },
+        { question: "What time should I arrive?", answer: "The ceremony will begin promptly at 5:30 PM. Please plan to arrive no later than 5:20 PM to allow time for parking, finding your seat, and getting settled."},
         { question: "Will your wedding be indoors or outdoors?", answer: "Our ceremony will be outside, but the reception after will be held indoors. February in Texas could be chilly, so dress accordingly. If needed, we will provide heaters." },
-        { question: "What's for dinner?!", answer: "We will be serving Italian, buffet style. The main menu consists of salad, chicken paresan, spaghetti & meatballs, julienned vegetables,and of course cake! :)" }
+        { question: "Can I take pictures or videos?", answer: "We are having an unplugged ceremony. We would love for everyone to be fully present with us as we say \"I do,\", so no phones or cameras please. Once the ceremony ends, feel free to take all the photos and videos you'd like during the rest of the celebration." },
+        { question: "What's for dinner?!", answer: "We will be serving Italian, buffet style. The main menu consists of salad, chicken parmesan, spaghetti & meatballs, julienned vegetables,and of course cake! :)" }
       ],
 
     };
@@ -306,7 +308,7 @@ export default {
             });
 
             gsap.to(this.$refs.envelope.$refs.lettertest, {
-              yPercent: -120,  // adjust how far up you want it to move
+              yPercent: -122,  // adjust how far up you want it to move
               ease: "power3.in",
               scrollTrigger: {
                 trigger: ".frame-scroll-wrapper",
