@@ -33,6 +33,8 @@ style.textContent = `
     background-color: #C6442A;
     font-family: "JHandwriting";
   }
+
+}
   `
 // style.textContent = `
 //   .custom-success {

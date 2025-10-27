@@ -5,7 +5,7 @@
       <h4 style="text-align: left;">Please finalize your RSVP by February 7th, 2026.</h4>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <h4 v-if="showInvitationNotFoundError" style="color:darkred">Sorry, we could not find your invitation.</h4>
-      <form @submit.prevent="authUser">
+      <template @submit.prevent="authUser">
           
           <span style="display:grid;grid-template-columns: 1fr auto;align-items: center;">
             <label>Code</label>
@@ -13,9 +13,9 @@
           </span>
         
           <span style="display:flex;justify-content: center;">
-            <button>Find your invite!</button>
+            <button @click="authUser">Find your invite!</button>
           </span>
-      </form>
+      </template>
     </div>
   </div>
 
@@ -160,6 +160,18 @@ export default {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       return emailRegex.test(this.guest.email);
     },  
+    updateToastPosition() {
+      if (window.visualViewport) {
+        const toastContainer = document.querySelector('.Vue-Toastification__container.bottom-center');
+        if (toastContainer) {
+          const scale = window.visualViewport.scale;
+          const offsetY = window.visualViewport.pageTop - window.scrollY;
+          
+          toastContainer.style.transform = `translateY(${-offsetY}px) scale(${1/scale})`;
+          toastContainer.style.bottom = '20px'; // your desired bottom margin
+        }
+      }
+    },
     async submitRsvp(){
       try{
         if(!this.isValidEmail()){
@@ -187,6 +199,19 @@ export default {
         this.$toast.error("Something went wrong during your submission. Refresh the page and try again. If the issue persists, contact Jessie or Ruben through text or email.")
       }
       this.showSubmissionSummary = true;
+    }
+  },
+  mounted() {
+    this.updateToastPosition();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', this.updateToastPosition);
+      window.visualViewport.addEventListener('scroll', this.updateToastPosition);
+    }
+  },
+  beforeDestroy() {
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener('resize', this.updateToastPosition);
+      window.visualViewport.removeEventListener('scroll', this.updateToastPosition);
     }
   }
 }
