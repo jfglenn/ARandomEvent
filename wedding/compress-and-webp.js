@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const inputDir = path.join(__dirname, 'public/images/convert');
+const inputDir = path.join(__dirname, 'public/images');
 const outputDir = path.join(__dirname, 'public/images-compressed');
 
 // Create output folder if it doesn't exist
