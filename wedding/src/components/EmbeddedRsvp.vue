@@ -30,10 +30,10 @@
       <h1 style="text-align:center">Found Your Invitation!</h1>
       <h4 style="text-align:left" class="submission-summary-message">{{ guest.isAttending ? "Please keep a look out for any email updates. We can't wait to celebrate with you!" : "Life happens! If plans change, please finalize your RSVP by February 7th, 2026. We would love to celebrate with you!" }}</h4>
       <span class="submission-summary-details" style="display:flex;flex-direction: column;justify-self:center">
-        <span><b>Total reserved seats: </b>{{ guest.reservedSeats }}</span>
         <span><b>Email: </b>{{ guest.email }}</span>
         <span><b>Attending: </b>{{ guest.isAttending ? "Yes" : "No" }}</span>
-        <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Additional guests: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span>
+        <span><b>Total reserved seats: </b>{{ totalRequestedSeats }}</span>
+        <!-- <span v-if="guest.isAttending && guest.reservedSeats > 1"><b>Additional guests: </b>{{ guest.attendingPlusOneCount > 0 ? guest.attendingPlusOneCount : "0" }}</span> -->
       </span>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
       <span>
@@ -43,35 +43,36 @@
     <!-- form input -->
     <template v-else>
       <!-- <h4 style="margin-top: 0%; text-align: left;"></h4> -->
-      <h4 style="margin-top: 0%; text-align: left;" class="submission-message"><strong>We've reserved {{ guest.reservedSeats }} seat(s) in your name.</strong></h4>
       <div class="card">
         <template>
           <span class="submission-details" style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
             <label>Email</label>
             <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin-left:2%">
-
+            
             <label>Attending</label>
             <div class="radio-group" style="margin-left:2%">
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required/>
-               Yes
+                Yes
               </label>
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="false" name="attending"/>
-               No
+                No
               </label>
             </div>
           </span>
-
+          
           <div v-if="guest.isAttending">
             <template v-if="guest.reservedSeats > 1">
-              <span style="display:grid;grid-template-columns: auto 1fr;align-items: center;">
-                <label>Additional guests</label>
-                <input v-model="guest.attendingPlusOneCount" type="number" :min="0" :max="guest.reservedSeats - 1" style="margin-left:2%">
+              <span style="display:grid;grid-template-columns: auto auto auto;align-items: center;">
+                <label style="text-align:right;margin-right:5%">You + </label>
+                <input v-model="guest.attendingPlusOneCount" type="number" :min="0" :max="guest.reservedSeats - 1" @focus="$event.target.select()">
+                <label style="margin-left:5%">guest(s)</label>
               </span>
             </template>
           </div>
-
+          
+          <h4 style="text-align: left;" class="submission-message"><strong>You currently have {{ totalRequestedSeats }} of your {{ guest.reservedSeats }} seats reserved.</strong></h4>
           <span style="display:flex;justify-content: center;">
             <button @click="submitRsvp">Submit RSVP</button>
           </span>
@@ -109,6 +110,22 @@ export default {
   computed:{
     getGuestDocumentId(){
       return this.guestId;
+    },
+    totalRequestedSeats(){
+      let count = 0;
+      if(this.guest.isAttending)
+        count += 1;
+      else
+        return count;
+
+      if(this.guest.reservedSeats > 1){
+        if(this.guest.attendingPlusOneCount < 0)
+          this.guest.attendingPlusOneCount = 0         
+
+        count += Number(this.guest.attendingPlusOneCount)
+      }
+
+      return count;
     }
   },
   methods: {
@@ -135,9 +152,9 @@ export default {
           this.guestId = guest.id;
           this.setGuestValid(true)
 
-          if(guest.isWeddingParty){
+          if(guest.info.isWeddingParty){
             localStorage.setItem("isSilva2026WeddingParty", true);
-            this.updateUserContext(guest.isWeddingParty);
+            this.updateUserContext(guest.info.isWeddingParty);
           }
 
           let guestInfo = guest.info;
@@ -174,16 +191,23 @@ export default {
     },
     async submitRsvp(){
       try{
+        // debugger
         if(!this.isValidEmail()){
           this.$toast.error(`Please enter a valid email address.`);
           return
         }
 
+        if(isNaN(Number(this.guest.attendingPlusOneCount)))
+        {
+          this.$toast.error(`Please enter a valid, non-negative number of guests.`);
+          return
+        }
+
         if(this.guest.reservedSeats > 1){
-          if( this.guest.attendingPlusOneCount < 1)
+          if(!this.guest.isAttending || this.guest.attendingPlusOneCount < 1)
             this.guest.attendingPlusOneCount = 0;
           else if(this.guest.attendingPlusOneCount > this.guest.reservedSeats - 1){
-            this.$toast.error(`The number of plus ones you entered exceeds the seats reserved in your name. Please enter no more than ${this.guest.reservedSeats - 1} plus ones.`);
+            this.$toast.error(`The number of guests you entered exceeds the total number of seats reserved in your name. Please enter no more than ${this.guest.reservedSeats - 1} guest(s).`);
             return;
           }
         }
