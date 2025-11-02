@@ -90,7 +90,7 @@ export default {
         { question: "What time should I arrive?", answer: "The ceremony will begin promptly at 5:30 PM. Please plan to arrive no later than 5:20 PM to allow time for parking, finding your seat, and getting settled."},
         { question: "Will your wedding be indoors or outdoors?", answer: "Our ceremony will be outside, but the reception after will be held indoors. February in Texas could be chilly, so dress accordingly. If needed, we will provide heaters." },
         { question: "Can I take pictures or videos?", answer: "We are having an unplugged ceremony. We would love for everyone to be fully present with us as we say \"I do,\", so no phones or cameras please. Once the ceremony ends, feel free to take all the photos and videos you'd like during the reception. We respectfully ask that you do not live stream our wedding at any point of the celebration." },
-        { question: "What's for dinner?!", answer: "We will be serving Italian, buffet style. The main menu consists of salad, chicken parmesan, spaghetti & meatballs, julienned vegetables,and of course cake! :)" }
+        //{ question: "What's for dinner?!", answer: "We will be serving Italian, buffet style. The main menu consists of salad, chicken parmesan, spaghetti & meatballs, julienned vegetables,and of course cake! :)" }
       ],
 
     };
