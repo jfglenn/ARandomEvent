@@ -1,6 +1,6 @@
 <template>
   <!-- Initial form shown - enter RSVP code -->
-  <div v-if="!guestFound" class="rsvp-widget">
+  <div v-if="false && !guestFound" class="rsvp-widget">
     <div class="card">
       <h4 style="text-align: left;">Please finalize your RSVP by February 7th, 2026.</h4>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
@@ -50,7 +50,7 @@
             <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin-left:2%">
             
             <label>Attending</label>
-            <div class="radio-group" style="width:50%; display:flex;justify-content: space-between; margin-left:2%">
+            <div class="radio-group">
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required/>
                 Yes
@@ -313,7 +313,7 @@ button {
 
 .radio-group {
   display: flex;              /* put all radios in a row */
-  gap: 10%;  
+  gap: 20%;  
   cursor: pointer;                /* space between each radio+label */
 }
 
@@ -459,7 +459,6 @@ textarea {
   }
 
   .radio-group input[type="radio"] {
-    margin-right: 6px;           /* spacing between radio & text */
     transform: scale(0.5);       /* shrink size if needed */
   }
 
@@ -484,7 +483,7 @@ textarea {
   }
 
   .radio-group input[type="radio"] {
-    margin-right: 6px;           /* spacing between radio & text */
+   
     transform: scale(0.5);       /* shrink size if needed */
   }
 }
@@ -508,7 +507,6 @@ textarea {
   }
 
   .radio-group input[type="radio"] {
-    margin-right: 6px;           /* spacing between radio & text */
     transform: scale(0.5);       /* shrink size if needed */
   }
 }
@@ -533,7 +531,6 @@ textarea {
   }
 
   .radio-group input[type="radio"] {
-    margin-right: 6px;           /* spacing between radio & text */
     transform: scale(0.5);       /* shrink size if needed */
   }
 }
