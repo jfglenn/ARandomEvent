@@ -1,6 +1,6 @@
 <template>
   <!-- Initial form shown - enter RSVP code -->
-  <div v-if="false && !guestFound" class="rsvp-widget">
+  <div v-if="!guestFound" class="rsvp-widget">
     <div class="card">
       <h4 style="text-align: left;">Please finalize your RSVP by February 7th, 2026.</h4>
       <h4 style="text-align: left;">We respectfully request an adults-only celebration, with the exception of nursing babies.</h4>
