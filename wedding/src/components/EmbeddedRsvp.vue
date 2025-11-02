@@ -50,7 +50,7 @@
             <input v-model="guest.email" type="email" required placeholder="e.g. SMITH274" style="margin-left:2%">
             
             <label>Attending</label>
-            <div class="radio-group" style="margin-left:2%">
+            <div class="radio-group" style="width:50%; display:flex;justify-content: space-between; margin-left:2%">
               <label class="radio-label">
                 <input v-model="guest.isAttending" type="radio" :value="true" name="attending" required/>
                 Yes
