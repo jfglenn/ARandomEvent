@@ -321,6 +321,7 @@ button {
   display: inline-flex;        /* keep radio + text aligned */
   align-items: center;         /* vertical alignment */
   cursor: pointer;
+  margin-left:2%;
 }
 
 .radio-group input[type="radio"] {
