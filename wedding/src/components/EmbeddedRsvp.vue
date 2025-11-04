@@ -144,6 +144,7 @@ export default {
           // this.showInvitationNotFoundError = true;
           this.$toast.error("Sorry, we could not find your invitation. Make sure you've entered the code from your invitation correctly. Code is case-sensitve.")
           this.setGuestValid(false);
+          this.guestFound = false;
           return;
         }
 
