@@ -215,7 +215,9 @@ export default {
 
         if(this.guest.hasMadeFirstSubmission == false)
           this.guest.hasMadeFirstSubmission = true;
-        
+
+        this.guest.attendingPlusOneCount = Number(this.guest.attendingPlusOneCount);
+        debugger
         await api.updateGuest(this.getGuestDocumentId, this.guest)
         this.$toast.success("RSVP Updated.")
       } catch (error) {
