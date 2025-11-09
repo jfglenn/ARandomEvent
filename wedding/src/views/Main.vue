@@ -34,9 +34,20 @@
         
 
     </section>
-    <!-- <section id="theWeddingPartySection">
-      <TheWeddingParty/>
-    </section> -->
+    <section id="ourStorySection">
+      <div class="image-container">
+        <img :src="`/images-compressed/ourStory.jpg`" style="width:100%">
+      </div>
+    </section>
+    <section id="theWeddingPartySection">
+      <div class="image-container">
+        <img :src="`/images-compressed/weddingParty.jpg`" style="width:100%">
+        <div class="weddingParty-wrapper">
+          <!-- <h1 style="color:black">The Wedding Party</h1> -->
+          <img style="width:80%" :src="require('@/assets/images/menu_black/menu_black_theWeddingParty.png')"/>
+        </div>
+      </div>
+    </section>
     <!-- <a href="https://www.flaticon.com/free-icons/marriage" title="marriage icons">Marriage icons created by smashingstocks - Flaticon</a> -->
   </div>
 </template>
@@ -483,6 +494,19 @@ export default {
   width: 100%;
   color: var(--clr-light-beige);
   font-size: 300%;
+}
+
+.weddingParty-wrapper {
+  position: absolute;
+  top:10%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  /* top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 50%;
+  font-size: 300%; */
 }
 
 
