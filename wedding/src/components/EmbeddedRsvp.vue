@@ -191,7 +191,7 @@ export default {
       }
     },
     async submitRsvp(){
-      this.$toast.error(`Sorry, your RSVP could not be submitted.`);
+      this.$toast.error(`Sorry, your RSVP could not be submitted. Please contact Jessie or Ruben by Friday 13th.`);
       return
       try{
         // debugger
