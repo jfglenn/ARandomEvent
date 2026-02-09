@@ -191,7 +191,7 @@ export default {
       }
     },
     async submitRsvp(){
-      this.$toast.error(`Unfortunately, you reservation status could not be updated as the submission deadline was on February 7th. Please contact Ruben or Jessie to change you reservation status.`)
+      this.$toast.error(`Unfortunately, your reservation status could not be updated as the submission deadline was on February 7th. Please contact Ruben or Jessie to change you reservation status.`)
 
       return
       try{
