@@ -191,6 +191,8 @@ export default {
       }
     },
     async submitRsvp(){
+      this.$toast.error(`Sorry, your RSVP could not be submitted.`);
+      return
       try{
         // debugger
         if(!this.isValidEmail()){
