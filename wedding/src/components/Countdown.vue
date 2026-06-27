@@ -26,7 +26,7 @@ export default {
       const diff = target.getTime() - this.now.getTime();
 
       if (diff <= 0) {
-        return "Time's up!";
+        return "The big day is here!";
       }
 
       const seconds = Math.floor(diff / 1000) % 60;
