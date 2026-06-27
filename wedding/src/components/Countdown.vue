@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span>{{ countdownText }} left until the big day!</span>
+    <span>{{ countdownText }}</span>
   </div>
 </template>
 
@@ -34,7 +34,7 @@ export default {
       const hours   = Math.floor(diff / (1000 * 60 * 60)) % 24;
       const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
 
-      return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      return `${days}d ${hours}h ${minutes}m ${seconds}s left until the big day!`;
     }
   },
   mounted() {
